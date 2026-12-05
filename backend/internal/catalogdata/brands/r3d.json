@@ -1,0 +1,2081 @@
+{
+  "slug": "r3d",
+  "brand": "R3D",
+  "version": "2026.12.04",
+  "materials": [
+    "PLA",
+    "PETG"
+  ],
+  "colors": [
+    {
+      "id": "PLA-1-1-1-1",
+      "material": "PLA",
+      "series": "黑灰白",
+      "finish": "哑光",
+      "name": "黑色",
+      "hex": "#414141",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-1-1-2",
+      "material": "PLA",
+      "series": "黑灰白",
+      "finish": "哑光",
+      "name": "碳黑",
+      "hex": "#3C3E3F",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-1-1-3",
+      "material": "PLA",
+      "series": "黑灰白",
+      "finish": "哑光",
+      "name": "石墨灰",
+      "hex": "#555755",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-1-2-1",
+      "material": "PLA",
+      "series": "黑灰白",
+      "finish": "哑光",
+      "name": "深灰",
+      "hex": "#898B8A",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-1-2-2",
+      "material": "PLA",
+      "series": "黑灰白",
+      "finish": "哑光",
+      "name": "灰色",
+      "hex": "#A9B0B0",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-1-2-3",
+      "material": "PLA",
+      "series": "黑灰白",
+      "finish": "哑光",
+      "name": "冷灰",
+      "hex": "#CBCDC8",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-1-3-1",
+      "material": "PLA",
+      "series": "黑灰白",
+      "finish": "哑光",
+      "name": "鸽灰",
+      "hex": "#C0B7AA",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-1-3-2",
+      "material": "PLA",
+      "series": "黑灰白",
+      "finish": "哑光",
+      "name": "奶昔白",
+      "hex": "#E3C091",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-1-3-3",
+      "material": "PLA",
+      "series": "黑灰白",
+      "finish": "哑光",
+      "name": "鱼肚白",
+      "hex": "#DAE0D2",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-1-4-1",
+      "material": "PLA",
+      "series": "黑灰白",
+      "finish": "哑光",
+      "name": "象牙白",
+      "hex": "#F5F2EA",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-1-4-2",
+      "material": "PLA",
+      "series": "黑灰白",
+      "finish": "哑光",
+      "name": "白色",
+      "hex": "#F7F3ED",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-1-4-3",
+      "material": "PLA",
+      "series": "黑灰白",
+      "finish": "哑光",
+      "name": "瓷白",
+      "hex": "#F7F8F3",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-2-1-1",
+      "material": "PLA",
+      "series": "绿色",
+      "finish": "哑光",
+      "name": "茶褐色",
+      "hex": "#7F732E",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-2-1-2",
+      "material": "PLA",
+      "series": "绿色",
+      "finish": "哑光",
+      "name": "灰绿",
+      "hex": "#6A8988",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-2-1-3",
+      "material": "PLA",
+      "series": "绿色",
+      "finish": "哑光",
+      "name": "苍绿",
+      "hex": "#677758",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-2-2-1",
+      "material": "PLA",
+      "series": "绿色",
+      "finish": "哑光",
+      "name": "军绿",
+      "hex": "#747D56",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-2-2-2",
+      "material": "PLA",
+      "series": "绿色",
+      "finish": "哑光",
+      "name": "祖母绿",
+      "hex": "#136C43",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-2-2-3",
+      "material": "PLA",
+      "series": "绿色",
+      "finish": "哑光",
+      "name": "松绿",
+      "hex": "#27BE62",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-2-3-1",
+      "material": "PLA",
+      "series": "绿色",
+      "finish": "哑光",
+      "name": "葱绿",
+      "hex": "#6EE82C",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-2-3-2",
+      "material": "PLA",
+      "series": "绿色",
+      "finish": "哑光",
+      "name": "湖绿",
+      "hex": "#55EABB",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-2-3-3",
+      "material": "PLA",
+      "series": "绿色",
+      "finish": "哑光",
+      "name": "黄绿",
+      "hex": "#DAF601",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-2-4-1",
+      "material": "PLA",
+      "series": "绿色",
+      "finish": "哑光",
+      "name": "青梅",
+      "hex": "#B9C775",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-2-4-2",
+      "material": "PLA",
+      "series": "绿色",
+      "finish": "哑光",
+      "name": "白绿",
+      "hex": "#ADFAC5",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-2-4-3",
+      "material": "PLA",
+      "series": "绿色",
+      "finish": "哑光",
+      "name": "嫩绿",
+      "hex": "#C3E389",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-1-1",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "酒红",
+      "hex": "#6C3032",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-1-2",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "棕红色",
+      "hex": "#6E3C3F",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-1-3",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "枣红色",
+      "hex": "#A86576",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-2-1",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "蜜桃粉",
+      "hex": "#D07D78",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-2-2",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "中国红",
+      "hex": "#D33244",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-2-3",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "红色",
+      "hex": "#C85867",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-3-1",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "朱砂",
+      "hex": "#D43D5E",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-3-2",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "蔷薇色",
+      "hex": "#ED3B74",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-3-3",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "品红",
+      "hex": "#F34F70",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-4-1",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "桃红",
+      "hex": "#D84EA6",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-4-2",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "玫粉",
+      "hex": "#E492CB",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-4-3",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "芭比粉",
+      "hex": "#EDA5CC",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-5-1",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "荷花粉",
+      "hex": "#FE9ABC",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-5-2",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "杏花粉",
+      "hex": "#FCD2E0",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-3-5-3",
+      "material": "PLA",
+      "series": "红色",
+      "finish": "哑光",
+      "name": "奶油粉",
+      "hex": "#F9D8ED",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-4-1-1",
+      "material": "PLA",
+      "series": "紫色",
+      "finish": "哑光",
+      "name": "葡萄紫",
+      "hex": "#583E72",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-4-1-2",
+      "material": "PLA",
+      "series": "紫色",
+      "finish": "哑光",
+      "name": "紫色",
+      "hex": "#AA80CE",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-4-1-3",
+      "material": "PLA",
+      "series": "紫色",
+      "finish": "哑光",
+      "name": "薰衣草",
+      "hex": "#D493CE",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-4-2-1",
+      "material": "PLA",
+      "series": "紫色",
+      "finish": "哑光",
+      "name": "浅紫",
+      "hex": "#A093AD",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-1-4-2-2",
+      "material": "PLA",
+      "series": "紫色",
+      "finish": "哑光",
+      "name": "烟雾紫",
+      "hex": "#AEA2DD",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-1-1-1",
+      "material": "PLA",
+      "series": "黄色",
+      "finish": "哑光",
+      "name": "沙漠黄",
+      "hex": "#CC9B1F",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-1-1-2",
+      "material": "PLA",
+      "series": "黄色",
+      "finish": "哑光",
+      "name": "橙色",
+      "hex": "#F4661B",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-1-1-3",
+      "material": "PLA",
+      "series": "黄色",
+      "finish": "哑光",
+      "name": "南瓜",
+      "hex": "#F7A000",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-1-2-1",
+      "material": "PLA",
+      "series": "黄色",
+      "finish": "哑光",
+      "name": "柿子黄",
+      "hex": "#FCC301",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-1-2-2",
+      "material": "PLA",
+      "series": "黄色",
+      "finish": "哑光",
+      "name": "奶油黄",
+      "hex": "#F7D749",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-1-2-3",
+      "material": "PLA",
+      "series": "黄色",
+      "finish": "哑光",
+      "name": "柠檬黄",
+      "hex": "#F5F601",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-1-3-1",
+      "material": "PLA",
+      "series": "黄色",
+      "finish": "哑光",
+      "name": "杜瓦特黄",
+      "hex": "#E9D440",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-1-3-2",
+      "material": "PLA",
+      "series": "黄色",
+      "finish": "哑光",
+      "name": "深黄",
+      "hex": "#F2DD10",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-1-3-3",
+      "material": "PLA",
+      "series": "黄色",
+      "finish": "哑光",
+      "name": "黄色",
+      "hex": "#F6F115",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-1-4-1",
+      "material": "PLA",
+      "series": "黄色",
+      "finish": "哑光",
+      "name": "米黄色",
+      "hex": "#E9CAA1",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-1-4-2",
+      "material": "PLA",
+      "series": "黄色",
+      "finish": "哑光",
+      "name": "绒毛黄",
+      "hex": "#EFE7D1",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-1-4-3",
+      "material": "PLA",
+      "series": "黄色",
+      "finish": "哑光",
+      "name": "沙土黄",
+      "hex": "#E4D0A6",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-1-5-1",
+      "material": "PLA",
+      "series": "黄色",
+      "finish": "哑光",
+      "name": "鹅黄",
+      "hex": "#F6F0A2",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-2-1-1",
+      "material": "PLA",
+      "series": "丝绸",
+      "finish": "丝绸",
+      "name": "宝蓝深绿",
+      "hex": "#314F4F",
+      "appearance": "silk"
+    },
+    {
+      "id": "PLA-2-2-1-2",
+      "material": "PLA",
+      "series": "丝绸",
+      "finish": "丝绸",
+      "name": "玫红金",
+      "hex": "#AD3437",
+      "appearance": "silk"
+    },
+    {
+      "id": "PLA-2-2-1-3",
+      "material": "PLA",
+      "series": "丝绸",
+      "finish": "丝绸",
+      "name": "玫红宝蓝",
+      "hex": "#68509A",
+      "appearance": "silk"
+    },
+    {
+      "id": "PLA-2-2-2-1",
+      "material": "PLA",
+      "series": "丝绸",
+      "finish": "丝绸",
+      "name": "蓝绿",
+      "hex": "#2B7660",
+      "appearance": "silk"
+    },
+    {
+      "id": "PLA-2-2-2-2",
+      "material": "PLA",
+      "series": "丝绸",
+      "finish": "丝绸",
+      "name": "香槟暗",
+      "hex": "#B99D6D",
+      "appearance": "silk"
+    },
+    {
+      "id": "PLA-2-2-2-3",
+      "material": "PLA",
+      "series": "丝绸",
+      "finish": "丝绸",
+      "name": "香槟亮",
+      "hex": "#D9C59B",
+      "appearance": "silk"
+    },
+    {
+      "id": "PLA-2-2-3-1",
+      "material": "PLA",
+      "series": "丝绸",
+      "finish": "丝绸",
+      "name": "绿",
+      "hex": "#1F834F",
+      "appearance": "silk"
+    },
+    {
+      "id": "PLA-2-2-3-2",
+      "material": "PLA",
+      "series": "丝绸",
+      "finish": "丝绸",
+      "name": "红",
+      "hex": "#CD3335",
+      "appearance": "silk"
+    },
+    {
+      "id": "PLA-2-2-3-3",
+      "material": "PLA",
+      "series": "丝绸",
+      "finish": "丝绸",
+      "name": "金黄",
+      "hex": "#F1DB8C",
+      "appearance": "silk"
+    },
+    {
+      "id": "PLA-2-2-4-1",
+      "material": "PLA",
+      "series": "丝绸",
+      "finish": "丝绸",
+      "name": "樱花粉",
+      "hex": "#E2C5DB",
+      "appearance": "silk"
+    },
+    {
+      "id": "PLA-2-2-4-2",
+      "material": "PLA",
+      "series": "丝绸",
+      "finish": "丝绸",
+      "name": "浅紫色",
+      "hex": "#D8CAE0",
+      "appearance": "silk"
+    },
+    {
+      "id": "PLA-2-2-4-3",
+      "material": "PLA",
+      "series": "丝绸",
+      "finish": "丝绸",
+      "name": "粉",
+      "hex": "#FDCAD3",
+      "appearance": "silk"
+    },
+    {
+      "id": "PLA-2-2-5-1",
+      "material": "PLA",
+      "series": "丝绸",
+      "finish": "丝绸",
+      "name": "白银",
+      "hex": "#C1C7CC",
+      "appearance": "silk"
+    },
+    {
+      "id": "PLA-2-2-5-2",
+      "material": "PLA",
+      "series": "丝绸",
+      "finish": "丝绸",
+      "name": "白色",
+      "hex": "#F4F3EA",
+      "appearance": "silk"
+    },
+    {
+      "id": "PLA-2-3-1-1",
+      "material": "PLA",
+      "series": "蓝色",
+      "finish": "哑光",
+      "name": "海青",
+      "hex": "#4F5776",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-3-1-2",
+      "material": "PLA",
+      "series": "蓝色",
+      "finish": "哑光",
+      "name": "宝石蓝",
+      "hex": "#2B4DAA",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-3-1-3",
+      "material": "PLA",
+      "series": "蓝色",
+      "finish": "哑光",
+      "name": "钴蓝",
+      "hex": "#146AB0",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-3-2-1",
+      "material": "PLA",
+      "series": "蓝色",
+      "finish": "哑光",
+      "name": "蔚蓝色",
+      "hex": "#38B3D0",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-3-2-2",
+      "material": "PLA",
+      "series": "蓝色",
+      "finish": "哑光",
+      "name": "浅天蓝色",
+      "hex": "#99DDEF",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-3-2-3",
+      "material": "PLA",
+      "series": "蓝色",
+      "finish": "哑光",
+      "name": "翠蓝",
+      "hex": "#71E2D6",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-3-3-1",
+      "material": "PLA",
+      "series": "蓝色",
+      "finish": "哑光",
+      "name": "天空蓝",
+      "hex": "#90DCE1",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-2-3-3-2",
+      "material": "PLA",
+      "series": "蓝色",
+      "finish": "哑光",
+      "name": "冰川蓝",
+      "hex": "#CAF5F2",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-1-1-1",
+      "material": "PLA",
+      "series": "肤色",
+      "finish": "哑光",
+      "name": "檀褐肤",
+      "hex": "#BC8D6C",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-1-1-2",
+      "material": "PLA",
+      "series": "肤色",
+      "finish": "哑光",
+      "name": "陶橙肤",
+      "hex": "#D39781",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-1-1-3",
+      "material": "PLA",
+      "series": "肤色",
+      "finish": "哑光",
+      "name": "肤色",
+      "hex": "#F7BE9C",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-1-2-1",
+      "material": "PLA",
+      "series": "肤色",
+      "finish": "哑光",
+      "name": "丝光肤",
+      "hex": "#EAD6BD",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-1-2-2",
+      "material": "PLA",
+      "series": "肤色",
+      "finish": "哑光",
+      "name": "柔蜜肤",
+      "hex": "#F0DCB6",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-1-2-3",
+      "material": "PLA",
+      "series": "肤色",
+      "finish": "哑光",
+      "name": "琥珀肤",
+      "hex": "#F2D7B5",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-1-3-1",
+      "material": "PLA",
+      "series": "肤色",
+      "finish": "哑光",
+      "name": "柔暖肤",
+      "hex": "#F7DEC7",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-1-3-2",
+      "material": "PLA",
+      "series": "肤色",
+      "finish": "哑光",
+      "name": "薄粉肤",
+      "hex": "#F8D6D5",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-1-3-3",
+      "material": "PLA",
+      "series": "肤色",
+      "finish": "哑光",
+      "name": "雾紫肤",
+      "hex": "#EAD6D8",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-2-1-1",
+      "material": "PLA",
+      "series": "木色",
+      "finish": "哑光",
+      "name": "乌木",
+      "hex": "#605554",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-2-1-2",
+      "material": "PLA",
+      "series": "木色",
+      "finish": "哑光",
+      "name": "红木",
+      "hex": "#A06860",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-2-2-1",
+      "material": "PLA",
+      "series": "木色",
+      "finish": "哑光",
+      "name": "仿木色",
+      "hex": "#E4AF8C",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-2-2-2",
+      "material": "PLA",
+      "series": "木色",
+      "finish": "哑光",
+      "name": "白橡木",
+      "hex": "#ECE5CD",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-3-1-1",
+      "material": "PLA",
+      "series": "棕色",
+      "finish": "哑光",
+      "name": "巧克力",
+      "hex": "#4D3536",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-3-1-2",
+      "material": "PLA",
+      "series": "棕色",
+      "finish": "哑光",
+      "name": "棕色",
+      "hex": "#97664B",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-3-1-3",
+      "material": "PLA",
+      "series": "棕色",
+      "finish": "哑光",
+      "name": "赭石",
+      "hex": "#A2724D",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-3-2-1",
+      "material": "PLA",
+      "series": "棕色",
+      "finish": "哑光",
+      "name": "燕麦",
+      "hex": "#CCB489",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-3-2-2",
+      "material": "PLA",
+      "series": "棕色",
+      "finish": "哑光",
+      "name": "香草",
+      "hex": "#DDC49F",
+      "appearance": "matte"
+    },
+    {
+      "id": "PLA-3-4-1-1",
+      "material": "PLA",
+      "series": "透明",
+      "finish": "透明",
+      "name": "透明棕红",
+      "hex": "#8F4A3D",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PLA-3-4-1-2",
+      "material": "PLA",
+      "series": "透明",
+      "finish": "透明",
+      "name": "透明浅紫色",
+      "hex": "#D4B8DF",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PLA-3-4-1-3",
+      "material": "PLA",
+      "series": "透明",
+      "finish": "透明",
+      "name": "透明翡翠绿",
+      "hex": "#05CF5B",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PLA-3-4-2-1",
+      "material": "PLA",
+      "series": "透明",
+      "finish": "透明",
+      "name": "透明蓝",
+      "hex": "#3FA1E0",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PLA-3-4-2-2",
+      "material": "PLA",
+      "series": "透明",
+      "finish": "透明",
+      "name": "透明浅蓝",
+      "hex": "#B4E5F5",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PLA-3-4-2-3",
+      "material": "PLA",
+      "series": "透明",
+      "finish": "透明",
+      "name": "透明浅粉",
+      "hex": "#FBE1E7",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PLA-3-4-3-1",
+      "material": "PLA",
+      "series": "透明",
+      "finish": "透明",
+      "name": "透明色",
+      "hex": "#F3F4EF",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PLA-3-4-3-2",
+      "material": "PLA",
+      "series": "透明",
+      "finish": "透明",
+      "name": "透明浅黄",
+      "hex": "#F3E873",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PLA-3-4-3-3",
+      "material": "PLA",
+      "series": "透明",
+      "finish": "透明",
+      "name": "透明浅绿",
+      "hex": "#D1FC88",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PLA-3-5-1-1",
+      "material": "PLA",
+      "series": "大理石",
+      "finish": "大理石",
+      "name": "水泥灰",
+      "hex": "#999A98",
+      "appearance": "solid"
+    },
+    {
+      "id": "PLA-3-5-1-2",
+      "material": "PLA",
+      "series": "大理石",
+      "finish": "大理石",
+      "name": "花岗岩",
+      "hex": "#D6DCE0",
+      "appearance": "solid"
+    },
+    {
+      "id": "PLA-3-5-1-3",
+      "material": "PLA",
+      "series": "大理石",
+      "finish": "大理石",
+      "name": "浅蓝色",
+      "hex": "#D6E8E9",
+      "appearance": "solid"
+    },
+    {
+      "id": "PLA-3-5-2-1",
+      "material": "PLA",
+      "series": "大理石",
+      "finish": "大理石",
+      "name": "浅紫色",
+      "hex": "#EAD6E2",
+      "appearance": "solid"
+    },
+    {
+      "id": "PLA-3-5-2-2",
+      "material": "PLA",
+      "series": "大理石",
+      "finish": "大理石",
+      "name": "浅绿",
+      "hex": "#D6EDDE",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-1-1-1",
+      "material": "PETG",
+      "series": "黑灰白",
+      "finish": "普通",
+      "name": "黑色",
+      "hex": "#1D2021",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-1-1-2",
+      "material": "PETG",
+      "series": "黑灰白",
+      "finish": "普通",
+      "name": "灰色",
+      "hex": "#777A7A",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-1-1-3",
+      "material": "PETG",
+      "series": "黑灰白",
+      "finish": "普通",
+      "name": "铅灰",
+      "hex": "#6D6F6F",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-1-2-1",
+      "material": "PETG",
+      "series": "黑灰白",
+      "finish": "普通",
+      "name": "灰绿",
+      "hex": "#7B958E",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-1-2-2",
+      "material": "PETG",
+      "series": "黑灰白",
+      "finish": "普通",
+      "name": "暖灰",
+      "hex": "#BAB6B3",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-1-2-3",
+      "material": "PETG",
+      "series": "黑灰白",
+      "finish": "普通",
+      "name": "海灰",
+      "hex": "#B3BEC4",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-1-3-1",
+      "material": "PETG",
+      "series": "黑灰白",
+      "finish": "普通",
+      "name": "白银",
+      "hex": "#BFC2C7",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-1-3-2",
+      "material": "PETG",
+      "series": "黑灰白",
+      "finish": "普通",
+      "name": "鱼肚白",
+      "hex": "#E1E3D3",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-1-3-3",
+      "material": "PETG",
+      "series": "黑灰白",
+      "finish": "普通",
+      "name": "奶昔白",
+      "hex": "#DFC49F",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-1-4-1",
+      "material": "PETG",
+      "series": "黑灰白",
+      "finish": "普通",
+      "name": "米宝白",
+      "hex": "#EBE7D8",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-1-4-2",
+      "material": "PETG",
+      "series": "黑灰白",
+      "finish": "普通",
+      "name": "冷白",
+      "hex": "#EAEBEF",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-1-4-3",
+      "material": "PETG",
+      "series": "黑灰白",
+      "finish": "普通",
+      "name": "白色",
+      "hex": "#F1F1EB",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-2-1-1",
+      "material": "PETG",
+      "series": "绿色",
+      "finish": "普通",
+      "name": "蓝绿",
+      "hex": "#104D4A",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-2-1-2",
+      "material": "PETG",
+      "series": "绿色",
+      "finish": "普通",
+      "name": "绿松石",
+      "hex": "#056F59",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-2-1-3",
+      "material": "PETG",
+      "series": "绿色",
+      "finish": "普通",
+      "name": "祖母绿",
+      "hex": "#03733C",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-2-2-1",
+      "material": "PETG",
+      "series": "绿色",
+      "finish": "普通",
+      "name": "松绿色",
+      "hex": "#02993D",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-2-2-2",
+      "material": "PETG",
+      "series": "绿色",
+      "finish": "普通",
+      "name": "竹子绿",
+      "hex": "#02CA4E",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-2-2-3",
+      "material": "PETG",
+      "series": "绿色",
+      "finish": "普通",
+      "name": "薄荷色",
+      "hex": "#03BC85",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-2-3-1",
+      "material": "PETG",
+      "series": "绿色",
+      "finish": "普通",
+      "name": "墨绿色",
+      "hex": "#68782C",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-2-3-2",
+      "material": "PETG",
+      "series": "绿色",
+      "finish": "普通",
+      "name": "茶褐色",
+      "hex": "#837B2F",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-2-3-3",
+      "material": "PETG",
+      "series": "绿色",
+      "finish": "普通",
+      "name": "军绿色",
+      "hex": "#6A7344",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-2-4-1",
+      "material": "PETG",
+      "series": "绿色",
+      "finish": "普通",
+      "name": "青梅色",
+      "hex": "#89911E",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-2-4-2",
+      "material": "PETG",
+      "series": "绿色",
+      "finish": "普通",
+      "name": "苹果绿",
+      "hex": "#9ED501",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-2-4-3",
+      "material": "PETG",
+      "series": "绿色",
+      "finish": "普通",
+      "name": "草绿",
+      "hex": "#B9DD02",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-2-5-1",
+      "material": "PETG",
+      "series": "绿色",
+      "finish": "普通",
+      "name": "白绿",
+      "hex": "#AAE777",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-2-5-2",
+      "material": "PETG",
+      "series": "绿色",
+      "finish": "普通",
+      "name": "嫩绿",
+      "hex": "#D0FAA4",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-3-1-1",
+      "material": "PETG",
+      "series": "透明",
+      "finish": "透明",
+      "name": "黑色",
+      "hex": "#232323",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PETG-1-3-1-2",
+      "material": "PETG",
+      "series": "透明",
+      "finish": "透明",
+      "name": "浅黑",
+      "hex": "#313131",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PETG-1-3-1-3",
+      "material": "PETG",
+      "series": "透明",
+      "finish": "透明",
+      "name": "透明灰",
+      "hex": "#454541",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PETG-1-3-2-1",
+      "material": "PETG",
+      "series": "透明",
+      "finish": "透明",
+      "name": "玛瑙红",
+      "hex": "#7A5353",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PETG-1-3-2-2",
+      "material": "PETG",
+      "series": "透明",
+      "finish": "透明",
+      "name": "紫色",
+      "hex": "#712593",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PETG-1-3-2-3",
+      "material": "PETG",
+      "series": "透明",
+      "finish": "透明",
+      "name": "浅紫",
+      "hex": "#D8CAE7",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PETG-1-3-3-1",
+      "material": "PETG",
+      "series": "透明",
+      "finish": "透明",
+      "name": "浅蓝",
+      "hex": "#69D5F2",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PETG-1-3-3-2",
+      "material": "PETG",
+      "series": "透明",
+      "finish": "透明",
+      "name": "冰蓝",
+      "hex": "#B5DCDE",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PETG-1-3-3-3",
+      "material": "PETG",
+      "series": "透明",
+      "finish": "透明",
+      "name": "浅粉",
+      "hex": "#EEC8D8",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PETG-1-3-4-1",
+      "material": "PETG",
+      "series": "透明",
+      "finish": "透明",
+      "name": "浅绿",
+      "hex": "#BDEF98",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PETG-1-3-4-2",
+      "material": "PETG",
+      "series": "透明",
+      "finish": "透明",
+      "name": "浅黄",
+      "hex": "#EAD771",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PETG-1-3-4-3",
+      "material": "PETG",
+      "series": "透明",
+      "finish": "透明",
+      "name": "透明色",
+      "hex": "#F2F2F2",
+      "appearance": "transparent"
+    },
+    {
+      "id": "PETG-1-4-1-1",
+      "material": "PETG",
+      "series": "荧光",
+      "finish": "荧光",
+      "name": "荧光红",
+      "hex": "#DB0401",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-4-1-2",
+      "material": "PETG",
+      "series": "荧光",
+      "finish": "荧光",
+      "name": "荧光橙",
+      "hex": "#ED2604",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-4-1-3",
+      "material": "PETG",
+      "series": "荧光",
+      "finish": "荧光",
+      "name": "荧光橙",
+      "hex": "#FE7F02",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-4-2-1",
+      "material": "PETG",
+      "series": "荧光",
+      "finish": "荧光",
+      "name": "荧光蓝",
+      "hex": "#314287",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-4-2-2",
+      "material": "PETG",
+      "series": "荧光",
+      "finish": "荧光",
+      "name": "荧光绿",
+      "hex": "#02E43D",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-1-4-2-3",
+      "material": "PETG",
+      "series": "荧光",
+      "finish": "荧光",
+      "name": "荧光浅绿",
+      "hex": "#15BC14",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-1-1",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "酒红",
+      "hex": "#5C171D",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-1-2",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "红色",
+      "hex": "#8B0616",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-1-3",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "中国红",
+      "hex": "#B3181B",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-2-1",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "豆沙",
+      "hex": "#903637",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-2-2",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "蜜桃粉",
+      "hex": "#C47871",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-2-3",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "玫红色",
+      "hex": "#C93D5A",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-3-1",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "橙色",
+      "hex": "#EF2C0D",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-3-2",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "橘橙色",
+      "hex": "#FD620C",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-3-3",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "牡丹红",
+      "hex": "#EC257A",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-4-1",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "桃红",
+      "hex": "#98376F",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-4-2",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "粉色",
+      "hex": "#D55FB9",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-4-3",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "玫粉",
+      "hex": "#E29ED2",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-5-1",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "荷花粉",
+      "hex": "#FDA9CE",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-5-2",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "白桃色",
+      "hex": "#F6C8D9",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-1-5-3",
+      "material": "PETG",
+      "series": "红色",
+      "finish": "普通",
+      "name": "奶油粉",
+      "hex": "#ECD5E1",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-2-1-1",
+      "material": "PETG",
+      "series": "蓝色",
+      "finish": "普通",
+      "name": "闪蓝",
+      "hex": "#18256B",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-2-1-2",
+      "material": "PETG",
+      "series": "蓝色",
+      "finish": "普通",
+      "name": "深蓝",
+      "hex": "#114076",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-2-1-3",
+      "material": "PETG",
+      "series": "蓝色",
+      "finish": "普通",
+      "name": "宝蓝色",
+      "hex": "#233892",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-2-2-1",
+      "material": "PETG",
+      "series": "蓝色",
+      "finish": "普通",
+      "name": "青蓝色",
+      "hex": "#2D71AC",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-2-2-2",
+      "material": "PETG",
+      "series": "蓝色",
+      "finish": "普通",
+      "name": "宝石蓝",
+      "hex": "#08A1C4",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-2-2-3",
+      "material": "PETG",
+      "series": "蓝色",
+      "finish": "普通",
+      "name": "浅蓝",
+      "hex": "#6DD8EE",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-2-3-1",
+      "material": "PETG",
+      "series": "蓝色",
+      "finish": "普通",
+      "name": "翠蓝",
+      "hex": "#9EEEDF",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-2-3-2",
+      "material": "PETG",
+      "series": "蓝色",
+      "finish": "普通",
+      "name": "冰川蓝",
+      "hex": "#DAF1EE",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-3-1-1",
+      "material": "PETG",
+      "series": "大理石",
+      "finish": "大理石",
+      "name": "水泥灰",
+      "hex": "#90928E",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-3-1-2",
+      "material": "PETG",
+      "series": "大理石",
+      "finish": "大理石",
+      "name": "青灰色",
+      "hex": "#6C868C",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-3-1-3",
+      "material": "PETG",
+      "series": "大理石",
+      "finish": "大理石",
+      "name": "砖红",
+      "hex": "#A63019",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-3-2-1",
+      "material": "PETG",
+      "series": "大理石",
+      "finish": "大理石",
+      "name": "浅绿",
+      "hex": "#D0ECE0",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-3-2-2",
+      "material": "PETG",
+      "series": "大理石",
+      "finish": "大理石",
+      "name": "浅蓝",
+      "hex": "#D7E5E5",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-3-2-3",
+      "material": "PETG",
+      "series": "大理石",
+      "finish": "大理石",
+      "name": "浅紫",
+      "hex": "#E0D5E2",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-3-3-1",
+      "material": "PETG",
+      "series": "大理石",
+      "finish": "大理石",
+      "name": "奶咖",
+      "hex": "#E1D2D3",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-3-3-2",
+      "material": "PETG",
+      "series": "大理石",
+      "finish": "大理石",
+      "name": "花岗岩",
+      "hex": "#DAE5E6",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-3-3-3",
+      "material": "PETG",
+      "series": "大理石",
+      "finish": "大理石",
+      "name": "白色",
+      "hex": "#E9EEEC",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-4-1-1",
+      "material": "PETG",
+      "series": "闪光",
+      "finish": "闪光",
+      "name": "闪光银",
+      "hex": "#544D47",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-4-1-2",
+      "material": "PETG",
+      "series": "闪光",
+      "finish": "闪光",
+      "name": "闪光灰",
+      "hex": "#7A7C7B",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-4-1-3",
+      "material": "PETG",
+      "series": "闪光",
+      "finish": "闪光",
+      "name": "闪光橙",
+      "hex": "#994C08",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-4-2-1",
+      "material": "PETG",
+      "series": "闪光",
+      "finish": "闪光",
+      "name": "闪光红",
+      "hex": "#552125",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-4-2-2",
+      "material": "PETG",
+      "series": "闪光",
+      "finish": "闪光",
+      "name": "闪光紫",
+      "hex": "#2F2069",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-5-1-1",
+      "material": "PETG",
+      "series": "木色",
+      "finish": "普通",
+      "name": "乌木",
+      "hex": "#645957",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-5-1-2",
+      "material": "PETG",
+      "series": "木色",
+      "finish": "普通",
+      "name": "白橡木",
+      "hex": "#EDE7C7",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-2-5-1-3",
+      "material": "PETG",
+      "series": "木色",
+      "finish": "普通",
+      "name": "仿木色",
+      "hex": "#E6BC9E",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-1-1-1",
+      "material": "PETG",
+      "series": "黄色",
+      "finish": "普通",
+      "name": "肤色",
+      "hex": "#F9B186",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-1-1-2",
+      "material": "PETG",
+      "series": "黄色",
+      "finish": "普通",
+      "name": "金盏黄",
+      "hex": "#E3BA5E",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-1-1-3",
+      "material": "PETG",
+      "series": "黄色",
+      "finish": "普通",
+      "name": "杜瓦特黄",
+      "hex": "#F9D902",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-1-2-1",
+      "material": "PETG",
+      "series": "黄色",
+      "finish": "普通",
+      "name": "金箔色",
+      "hex": "#F5B301",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-1-2-2",
+      "material": "PETG",
+      "series": "黄色",
+      "finish": "普通",
+      "name": "黄色",
+      "hex": "#FDD202",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-1-2-3",
+      "material": "PETG",
+      "series": "黄色",
+      "finish": "普通",
+      "name": "柚子黄",
+      "hex": "#F5DE01",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-1-3-1",
+      "material": "PETG",
+      "series": "黄色",
+      "finish": "普通",
+      "name": "深黄",
+      "hex": "#F6C401",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-1-3-2",
+      "material": "PETG",
+      "series": "黄色",
+      "finish": "普通",
+      "name": "柠檬黄",
+      "hex": "#F4F802",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-1-3-3",
+      "material": "PETG",
+      "series": "黄色",
+      "finish": "普通",
+      "name": "拿坡里黄",
+      "hex": "#F5EE9A",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-1-4-1",
+      "material": "PETG",
+      "series": "黄色",
+      "finish": "普通",
+      "name": "沙土黄",
+      "hex": "#DEC994",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-1-4-2",
+      "material": "PETG",
+      "series": "黄色",
+      "finish": "普通",
+      "name": "绒毛黄",
+      "hex": "#F0E1B4",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-2-1-1",
+      "material": "PETG",
+      "series": "紫色",
+      "finish": "普通",
+      "name": "葡萄紫",
+      "hex": "#49295F",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-2-1-2",
+      "material": "PETG",
+      "series": "紫色",
+      "finish": "普通",
+      "name": "茄子紫",
+      "hex": "#3E1C6B",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-2-1-3",
+      "material": "PETG",
+      "series": "紫色",
+      "finish": "普通",
+      "name": "鸢尾花紫",
+      "hex": "#4B1C83",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-2-2-1",
+      "material": "PETG",
+      "series": "紫色",
+      "finish": "普通",
+      "name": "紫色",
+      "hex": "#6A4D9B",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-2-2-2",
+      "material": "PETG",
+      "series": "紫色",
+      "finish": "普通",
+      "name": "浅紫",
+      "hex": "#CAABDE",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-3-1-1",
+      "material": "PETG",
+      "series": "棕色",
+      "finish": "普通",
+      "name": "巧克力",
+      "hex": "#4E3333",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-3-1-2",
+      "material": "PETG",
+      "series": "棕色",
+      "finish": "普通",
+      "name": "咖啡色",
+      "hex": "#6A3621",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-3-1-3",
+      "material": "PETG",
+      "series": "棕色",
+      "finish": "普通",
+      "name": "红棕",
+      "hex": "#935D4B",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-3-2-1",
+      "material": "PETG",
+      "series": "棕色",
+      "finish": "普通",
+      "name": "赭石",
+      "hex": "#A1613B",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-3-2-2",
+      "material": "PETG",
+      "series": "棕色",
+      "finish": "普通",
+      "name": "拿铁色",
+      "hex": "#B49364",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-4-1-1",
+      "material": "PETG",
+      "series": "闪耀",
+      "finish": "闪耀",
+      "name": "岩灰",
+      "hex": "#686966",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-4-1-2",
+      "material": "PETG",
+      "series": "闪耀",
+      "finish": "闪耀",
+      "name": "暗夜紫",
+      "hex": "#362B3A",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-4-1-3",
+      "material": "PETG",
+      "series": "闪耀",
+      "finish": "闪耀",
+      "name": "葡萄紫",
+      "hex": "#402D33",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-4-2-1",
+      "material": "PETG",
+      "series": "闪耀",
+      "finish": "闪耀",
+      "name": "香槟",
+      "hex": "#514333",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-4-2-2",
+      "material": "PETG",
+      "series": "闪耀",
+      "finish": "闪耀",
+      "name": "古铜",
+      "hex": "#7B432D",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-4-2-3",
+      "material": "PETG",
+      "series": "闪耀",
+      "finish": "闪耀",
+      "name": "乌金",
+      "hex": "#927A46",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-5-1-1",
+      "material": "PETG",
+      "series": "玻璃纤维",
+      "finish": "玻璃纤维",
+      "name": "咖啡",
+      "hex": "#673A2C",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-5-1-2",
+      "material": "PETG",
+      "series": "玻璃纤维",
+      "finish": "玻璃纤维",
+      "name": "橙色",
+      "hex": "#ED9501",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-5-2-1",
+      "material": "PETG",
+      "series": "玻璃纤维",
+      "finish": "玻璃纤维",
+      "name": "薄荷色",
+      "hex": "#03BC74",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-5-2-2",
+      "material": "PETG",
+      "series": "玻璃纤维",
+      "finish": "玻璃纤维",
+      "name": "玫粉",
+      "hex": "#C762AB",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-6-1-1",
+      "material": "PETG",
+      "series": "铜色",
+      "finish": "铜色",
+      "name": "古铜",
+      "hex": "#946849",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-6-1-2",
+      "material": "PETG",
+      "series": "铜色",
+      "finish": "铜色",
+      "name": "紫铜色",
+      "hex": "#A1603A",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-6-2-1",
+      "material": "PETG",
+      "series": "铜色",
+      "finish": "铜色",
+      "name": "青铜",
+      "hex": "#7D8659",
+      "appearance": "solid"
+    },
+    {
+      "id": "PETG-3-6-2-2",
+      "material": "PETG",
+      "series": "铜色",
+      "finish": "铜色",
+      "name": "鎏金",
+      "hex": "#9F7B30",
+      "appearance": "solid"
+    }
+  ]
+}

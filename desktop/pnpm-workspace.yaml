@@ -1,0 +1,10 @@
+# pnpm v11 构建脚本白名单配置，放行 electron 及打包工具所需的本地二进制安装。
+allowBuilds:
+  electron: true
+  electron-winstaller: true
+  esbuild: true
+  app-builder-bin: true
+  dmg-builder: true
+
+overrides:
+  "@electron/get": "3.1.0"

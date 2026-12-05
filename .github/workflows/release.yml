@@ -1,0 +1,64 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: mac-arm64
+            os: macos-latest
+            script: package:mac
+            artifact_glob: desktop/release/*.dmg
+          - name: win-x64
+            os: windows-latest
+            script: package:win
+            artifact_glob: desktop/release/*.zip
+
+    name: 构建桌面端 (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      - name: 安装依赖
+        run: |
+          pnpm --dir frontend install --frozen-lockfile
+          pnpm --dir desktop install --frozen-lockfile
+
+      - name: 打包 ${{ matrix.name }}
+        run: pnpm --dir desktop ${{ matrix.script }}
+
+      - name: 上传构建产物 (Actions Artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: filament-vault-${{ matrix.name }}
+          path: ${{ matrix.artifact_glob }}
+
+      - name: 发布至 GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: ${{ matrix.artifact_glob }}

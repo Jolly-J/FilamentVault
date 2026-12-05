@@ -1,0 +1,43 @@
+# 文件职责：极空间 Z4 NAS 专用双容器编排（无需本机 Docker，直接挂载交叉编译产物与前端 dist）。
+# 所属模块：deploy
+# 宿主机路径说明：极空间文件管理池路径 `/nvme13/my/data/filament-vault` 对应的 Docker 宿主机真实路径为
+# `/tmp/zfsv3/<池名>/<你的极空间账号ID或文件夹ID>/data/filament-vault`（可在极空间 Docker 任意现有容器的挂载路径中查看，或通过 ZSPACE_DATA_DIR 注入）。
+
+services:
+  filament-backend:
+    image: nginx:alpine
+    container_name: filament-vault-backend
+    restart: unless-stopped
+    entrypoint: []
+    # 文件接口上传的二进制可能无 +x 权限，启动时复制到容器 /tmp 并赋权后运行，同时保留宿主机 :ro 只读挂载；
+    # 复用 nginx:alpine 可直接利用 NAS 已有镜像并自带 CA 证书，支持 HTTPS 色库同步。
+    command: ["sh", "-c", "cp /app/filament-server /tmp/filament-server && chmod +x /tmp/filament-server && exec /tmp/filament-server"]
+    environment:
+      APP_RUNTIME_MODE: "docker"
+      APP_ADDR: ":8080"
+      APP_DB_PATH: "/data/filament_vault.db"
+      GIN_MODE: "release"
+      TZ: "Asia/Shanghai"
+    volumes:
+      - ${ZSPACE_DATA_DIR:-/tmp/zfsv3/nvme13/<your-zspace-id>/data/filament-vault}/bin/filament-server:/app/filament-server:ro
+      - ${ZSPACE_DATA_DIR:-/tmp/zfsv3/nvme13/<your-zspace-id>/data/filament-vault}/data:/data
+    networks:
+      - filament-net
+
+  filament-frontend:
+    image: nginx:alpine
+    container_name: filament-vault-web
+    restart: unless-stopped
+    depends_on:
+      - filament-backend
+    ports:
+      - "18080:80"
+    volumes:
+      - ${ZSPACE_DATA_DIR:-/tmp/zfsv3/nvme13/<your-zspace-id>/data/filament-vault}/web:/usr/share/nginx/html:ro
+      - ${ZSPACE_DATA_DIR:-/tmp/zfsv3/nvme13/<your-zspace-id>/data/filament-vault}/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - filament-net
+
+networks:
+  filament-net:
+    driver: bridge

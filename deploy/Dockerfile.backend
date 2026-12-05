@@ -1,0 +1,25 @@
+# 文件职责：Go 后端多阶段构建 Dockerfile，产出纯静态无 CGO 可执行文件（自动匹配构建主机架构，支持 amd64/arm64）。
+# 所属模块：deploy
+
+FROM golang:1.26-alpine AS builder
+WORKDIR /src
+
+COPY backend/go.mod backend/go.sum ./
+RUN go mod download
+
+COPY backend/ ./
+RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/filament-server ./cmd/server
+
+FROM alpine:3.21
+RUN apk add --no-cache tzdata ca-certificates
+WORKDIR /app
+
+COPY --from=builder /out/filament-server /app/filament-server
+ENV APP_ADDR=":8080" \
+    APP_DB_PATH="/data/filament_vault.db" \
+    GIN_MODE="release" \
+    TZ="Asia/Shanghai"
+
+EXPOSE 8080
+VOLUME ["/data"]
+ENTRYPOINT ["/app/filament-server"]

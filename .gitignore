@@ -1,0 +1,34 @@
+# 系统与编辑器文件
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# 后端本地运行数据与构建产物
+backend/data/
+backend/tmp/
+backend/filament-server
+
+# 前端依赖与构建产物
+frontend/node_modules/
+frontend/dist/
+
+# 部署打包输出目录
+deploy/dist/
+deploy/release/
+
+# Electron 桌面壳构建与产物目录
+desktop/node_modules/
+desktop/resources/
+desktop/build/
+desktop/release/
+
+# 本地私有文档与 Agent 工程规范（不提交至公开仓库）
+docs/
+AGENTS.md
+
+# 环境变量、日志与根目录依赖兜底
+.env
+.env.*
+*.log
+node_modules/

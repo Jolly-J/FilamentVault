@@ -1,0 +1,20 @@
+{
+  "name": "filament-vault-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "耗材库 · Electron 桌面客户端薄壳（内置 Go 后端与 React 前端）",
+  "author": "耗材库",
+  "main": "src/main.cjs",
+  "scripts": {
+    "prepare:icons": "node scripts/prepare-icons.mjs",
+    "prepare:sidecar": "node scripts/prepare-sidecar.mjs",
+    "start": "node scripts/prepare-sidecar.mjs && electron .",
+    "package:mac": "node scripts/prepare-icons.mjs && node scripts/prepare-sidecar.mjs --target=mac-arm64 && electron-builder --mac --arm64 --config electron-builder.yml",
+    "package:mac:x64": "node scripts/prepare-icons.mjs && node scripts/prepare-sidecar.mjs --target=mac-x64 && electron-builder --mac --x64 --config electron-builder.yml",
+    "package:win": "node scripts/prepare-icons.mjs && node scripts/prepare-sidecar.mjs --target=win-x64 && electron-builder --win --x64 --config electron-builder.yml"
+  },
+  "devDependencies": {
+    "electron": "35.1.5",
+    "electron-builder": "^26.18.0"
+  }
+}

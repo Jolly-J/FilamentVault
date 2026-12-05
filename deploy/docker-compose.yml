@@ -1,0 +1,40 @@
+# 文件职责：标准 Docker Compose 双容器编排（适用于具备本地 Docker 或 CI 构建镜像的环境）。
+# 所属模块：deploy
+
+services:
+  filament-backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    container_name: filament-vault-backend
+    restart: unless-stopped
+    environment:
+      APP_RUNTIME_MODE: "docker"
+      APP_ADDR: ":8080"
+      APP_DB_PATH: "/data/filament_vault.db"
+      GIN_MODE: "release"
+      TZ: "Asia/Shanghai"
+    volumes:
+      - filament-data:/data
+    networks:
+      - filament-net
+
+  filament-frontend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.frontend
+    container_name: filament-vault-web
+    restart: unless-stopped
+    depends_on:
+      - filament-backend
+    ports:
+      - "18080:80"
+    networks:
+      - filament-net
+
+volumes:
+  filament-data:
+
+networks:
+  filament-net:
+    driver: bridge

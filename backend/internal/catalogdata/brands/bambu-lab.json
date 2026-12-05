@@ -1,0 +1,4923 @@
+{
+  "slug": "bambu-lab",
+  "brand": "Bambu Lab",
+  "version": "2026.12.04.1",
+  "materials": [
+    "PLA",
+    "PETG",
+    "ABS",
+    "TPU",
+    "ASA",
+    "PA",
+    "PC",
+    "PET",
+    "PPA",
+    "PPS",
+    "PVA",
+    "支撑材料"
+  ],
+  "colors": [
+    {
+      "id": "ABS-abs-beige",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "卡其色 (Beige)",
+      "official_code": "40401",
+      "hex": "#DFD1A7",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#DFD1A7FF"
+      ]
+    },
+    {
+      "id": "studio-40601",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "天蓝色 (Azure)",
+      "official_code": "40601",
+      "hex": "#489FDF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#489FDFFF"
+      ]
+    },
+    {
+      "id": "ABS-abs-bambu_green",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "拓竹绿 (Bambu Green)",
+      "official_code": "40500",
+      "hex": "#00AE42",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#00AE42FF"
+      ]
+    },
+    {
+      "id": "studio-40502",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "橄榄绿 (Olive)",
+      "official_code": "40502",
+      "hex": "#789D4A",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#789D4AFF"
+      ]
+    },
+    {
+      "id": "studio-40402",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "橘黄 (Tangerine Yellow)",
+      "official_code": "40402",
+      "hex": "#FFC72C",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFC72CFF"
+      ]
+    },
+    {
+      "id": "studio-40300",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "橙色 (Orange)",
+      "official_code": "40300",
+      "hex": "#FF6A13",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FF6A13FF"
+      ]
+    },
+    {
+      "id": "studio-40100",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "白色 (White)",
+      "official_code": "40100",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-40700",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "紫色 (Purple)",
+      "official_code": "40700",
+      "hex": "#AF1685",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#AF1685FF"
+      ]
+    },
+    {
+      "id": "studio-40200",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "红色 (Red)",
+      "official_code": "40200",
+      "hex": "#D32941",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#D32941FF"
+      ]
+    },
+    {
+      "id": "studio-40600",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "蓝色 (Blue)",
+      "official_code": "40600",
+      "hex": "#0A2CA5",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#0A2CA5FF"
+      ]
+    },
+    {
+      "id": "studio-40701",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "薰衣草紫 (Lavender)",
+      "official_code": "40701",
+      "hex": "#7248BD",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#7248BDFF"
+      ]
+    },
+    {
+      "id": "studio-40602",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "藏青色 (Navy Blue)",
+      "official_code": "40602",
+      "hex": "#0C2340",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#0C2340FF"
+      ]
+    },
+    {
+      "id": "studio-40102",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "银色 (Silver)",
+      "official_code": "40102",
+      "hex": "#87909A",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#87909AFF"
+      ]
+    },
+    {
+      "id": "studio-40501",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "青色 (Mint)",
+      "official_code": "40501",
+      "hex": "#7AE1BF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#7AE1BFFF"
+      ]
+    },
+    {
+      "id": "studio-40400",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "黄色 (Yellow)",
+      "official_code": "40400",
+      "hex": "#FCE900",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FCE900FF"
+      ]
+    },
+    {
+      "id": "ABS-abs-black",
+      "material": "ABS",
+      "series": "ABS",
+      "name": "黑色 (Black)",
+      "official_code": "40101",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-41300",
+      "material": "ABS",
+      "series": "ABS-GF",
+      "name": "橙色 (Orange)",
+      "official_code": "41300",
+      "hex": "#F48438",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F48438FF"
+      ]
+    },
+    {
+      "id": "studio-41102",
+      "material": "ABS",
+      "series": "ABS-GF",
+      "name": "灰色 (Gray)",
+      "official_code": "41102",
+      "hex": "#C6C6C6",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#C6C6C6FF"
+      ]
+    },
+    {
+      "id": "studio-41100",
+      "material": "ABS",
+      "series": "ABS-GF",
+      "name": "白色 (White)",
+      "official_code": "41100",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-41200",
+      "material": "ABS",
+      "series": "ABS-GF",
+      "name": "红色 (Red)",
+      "official_code": "41200",
+      "hex": "#E83100",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#E83100FF"
+      ]
+    },
+    {
+      "id": "studio-41500",
+      "material": "ABS",
+      "series": "ABS-GF",
+      "name": "绿色 (Green)",
+      "official_code": "41500",
+      "hex": "#61BF36",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#61BF36FF"
+      ]
+    },
+    {
+      "id": "studio-41600",
+      "material": "ABS",
+      "series": "ABS-GF",
+      "name": "蓝色 (Blue)",
+      "official_code": "41600",
+      "hex": "#0C3B95",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#0C3B95FF"
+      ]
+    },
+    {
+      "id": "studio-41400",
+      "material": "ABS",
+      "series": "ABS-GF",
+      "name": "黄色 (Yellow)",
+      "official_code": "41400",
+      "hex": "#FFE133",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFE133FF"
+      ]
+    },
+    {
+      "id": "studio-41101",
+      "material": "ABS",
+      "series": "ABS-GF",
+      "name": "黑色 (Black)",
+      "official_code": "41101",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-45102",
+      "material": "ASA",
+      "series": "ASA",
+      "name": "灰色 (Gray)",
+      "official_code": "45102",
+      "hex": "#8A949E",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#8A949EFF"
+      ]
+    },
+    {
+      "id": "studio-45100",
+      "material": "ASA",
+      "series": "ASA",
+      "name": "白色 (White)",
+      "official_code": "45100",
+      "hex": "#FFFAF2",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFAF2FF"
+      ]
+    },
+    {
+      "id": "studio-45200",
+      "material": "ASA",
+      "series": "ASA",
+      "name": "红色 (Red)",
+      "official_code": "45200",
+      "hex": "#E02928",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#E02928FF"
+      ]
+    },
+    {
+      "id": "studio-45500",
+      "material": "ASA",
+      "series": "ASA",
+      "name": "绿色 (Green)",
+      "official_code": "45500",
+      "hex": "#00A6A0",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#00A6A0FF"
+      ]
+    },
+    {
+      "id": "studio-45600",
+      "material": "ASA",
+      "series": "ASA",
+      "name": "蓝色 (Blue)",
+      "official_code": "45600",
+      "hex": "#2140B4",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#2140B4FF"
+      ]
+    },
+    {
+      "id": "studio-45101",
+      "material": "ASA",
+      "series": "ASA",
+      "name": "黑色 (Black)",
+      "official_code": "45101",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-46100",
+      "material": "ASA",
+      "series": "ASA Aero",
+      "name": "白色 (White)",
+      "official_code": "46100",
+      "hex": "#F5F1DD",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F5F1DDFF"
+      ]
+    },
+    {
+      "id": "studio-46101",
+      "material": "ASA",
+      "series": "ASA-CF",
+      "name": "黑色 (Black)",
+      "official_code": "46101",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-72100",
+      "material": "PA",
+      "series": "PA6-CF",
+      "name": "黑色 (Black)",
+      "official_code": "72100",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-72500",
+      "material": "PA",
+      "series": "PA6-GF",
+      "name": "柠檬绿 (Lime)",
+      "official_code": "72500",
+      "hex": "#C5ED48",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#C5ED48FF"
+      ]
+    },
+    {
+      "id": "studio-72800",
+      "material": "PA",
+      "series": "PA6-GF",
+      "name": "棕色 (Brown)",
+      "official_code": "72800",
+      "hex": "#5B492F",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#5B492FFF"
+      ]
+    },
+    {
+      "id": "studio-72200",
+      "material": "PA",
+      "series": "PA6-GF",
+      "name": "橙色 (Orange)",
+      "official_code": "72200",
+      "hex": "#FF4800",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FF4800FF"
+      ]
+    },
+    {
+      "id": "studio-72103",
+      "material": "PA",
+      "series": "PA6-GF",
+      "name": "灰色 (Gray)",
+      "official_code": "72103",
+      "hex": "#353533",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#353533FF"
+      ]
+    },
+    {
+      "id": "studio-72102",
+      "material": "PA",
+      "series": "PA6-GF",
+      "name": "白色 (White)",
+      "official_code": "72102",
+      "hex": "#EAEAE4",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#EAEAE4FF"
+      ]
+    },
+    {
+      "id": "studio-72600",
+      "material": "PA",
+      "series": "PA6-GF",
+      "name": "蓝色 (Blue)",
+      "official_code": "72600",
+      "hex": "#75AED8",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#75AED8FF"
+      ]
+    },
+    {
+      "id": "studio-72400",
+      "material": "PA",
+      "series": "PA6-GF",
+      "name": "黄色 (Yellow)",
+      "official_code": "72400",
+      "hex": "#FFCE00",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFCE00FF"
+      ]
+    },
+    {
+      "id": "studio-72104",
+      "material": "PA",
+      "series": "PA6-GF",
+      "name": "黑色 (Black)",
+      "official_code": "72104",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-70100",
+      "material": "PA",
+      "series": "PAHT-CF",
+      "name": "黑色 (Black)",
+      "official_code": "70100",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-60100",
+      "material": "PC",
+      "series": "PC",
+      "name": "白色 (White)",
+      "official_code": "60100",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-60103",
+      "material": "PC",
+      "series": "PC",
+      "name": "透明 (Transparent)",
+      "official_code": "60103",
+      "hex": "#FFFFFF",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#00000000"
+      ]
+    },
+    {
+      "id": "studio-60102",
+      "material": "PC",
+      "series": "PC",
+      "name": "透明黑 (Clear Black)",
+      "official_code": "60102",
+      "hex": "#686865",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#68686580"
+      ]
+    },
+    {
+      "id": "studio-60101",
+      "material": "PC",
+      "series": "PC",
+      "name": "黑色 (Black)",
+      "official_code": "60101",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-63102",
+      "material": "PC",
+      "series": "PC FR",
+      "name": "灰色 (Gray)",
+      "official_code": "63102",
+      "hex": "#A8A8AA",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#A8A8AAFF"
+      ]
+    },
+    {
+      "id": "studio-63101",
+      "material": "PC",
+      "series": "PC FR",
+      "name": "白色 (White)",
+      "official_code": "63101",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-63100",
+      "material": "PC",
+      "series": "PC FR",
+      "name": "黑色 (Black)",
+      "official_code": "63100",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-71100",
+      "material": "PET",
+      "series": "PET-CF",
+      "name": "黑色 (Black)",
+      "official_code": "71100",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-30503",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "墨绿色 (Pine Green)",
+      "official_code": "30503",
+      "hex": "#034638",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#034638FF"
+      ]
+    },
+    {
+      "id": "studio-30301",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "橙色 (Orange)",
+      "official_code": "30301",
+      "hex": "#FF671F",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FF671FFF"
+      ]
+    },
+    {
+      "id": "studio-30800",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "深棕色 (Dark Brown)",
+      "official_code": "30800",
+      "hex": "#4f2c1d",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#4f2c1dFF"
+      ]
+    },
+    {
+      "id": "studio-30403",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "深米色 (Dark Beige)",
+      "official_code": "30403",
+      "hex": "#dbc8b6",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#dbc8b6FF"
+      ]
+    },
+    {
+      "id": "studio-30603",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "深蓝色 (Reflex Blue)",
+      "official_code": "30603",
+      "hex": "#001489",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#001489FF"
+      ]
+    },
+    {
+      "id": "studio-30604",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "湖蓝色 (Navy Blue)",
+      "official_code": "30604",
+      "hex": "#0086d6",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#0086d6FF"
+      ]
+    },
+    {
+      "id": "studio-30107",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "灰色 (Gray)",
+      "official_code": "30107",
+      "hex": "#7F7E83",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#7F7E83FF"
+      ]
+    },
+    {
+      "id": "studio-30106",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "白色 (White)",
+      "official_code": "30106",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-30702",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "粉紫色 (Hot Pink)",
+      "official_code": "30702",
+      "hex": "#F277C6",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F277C6FF"
+      ]
+    },
+    {
+      "id": "studio-30701",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "紫色 (Purple)",
+      "official_code": "30701",
+      "hex": "#8A75D1",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#8A75D1FF"
+      ]
+    },
+    {
+      "id": "studio-30201",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "红色 (Red)",
+      "official_code": "30201",
+      "hex": "#D6001C",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#D6001CFF"
+      ]
+    },
+    {
+      "id": "studio-30502",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "绿色 (Green)",
+      "official_code": "30502",
+      "hex": "#009639",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#009639FF"
+      ]
+    },
+    {
+      "id": "studio-30404",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "芒果橙 (Sunflower Yellow)",
+      "official_code": "30404",
+      "hex": "#FFB81C",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFB81CFF"
+      ]
+    },
+    {
+      "id": "studio-30504",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "苹果绿 (Bright Green)",
+      "official_code": "30504",
+      "hex": "#97D700",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#97D700FF"
+      ]
+    },
+    {
+      "id": "studio-30108",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "蓝灰色 (Misty Blue)",
+      "official_code": "30108",
+      "hex": "#688197",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#688197FF"
+      ]
+    },
+    {
+      "id": "studio-30402",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "黄色 (Yellow)",
+      "official_code": "30402",
+      "hex": "#FCE300",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FCE300FF"
+      ]
+    },
+    {
+      "id": "studio-30105",
+      "material": "PETG",
+      "series": "PETG Basic",
+      "name": "黑色 (Black)",
+      "official_code": "30105",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-33502",
+      "material": "PETG",
+      "series": "PETG HF",
+      "name": "丛林绿 (Forest Green)",
+      "official_code": "33502",
+      "hex": "#39541A",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#39541AFF"
+      ]
+    },
+    {
+      "id": "studio-33401",
+      "material": "PETG",
+      "series": "PETG HF",
+      "name": "奶油白 (Cream)",
+      "official_code": "33401",
+      "hex": "#F9DFB9",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F9DFB9FF"
+      ]
+    },
+    {
+      "id": "studio-33501",
+      "material": "PETG",
+      "series": "PETG HF",
+      "name": "柠檬绿 (Lime Green)",
+      "official_code": "33501",
+      "hex": "#6EE53C",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#6EE53CFF"
+      ]
+    },
+    {
+      "id": "studio-33300",
+      "material": "PETG",
+      "series": "PETG HF",
+      "name": "橙色 (Orange)",
+      "official_code": "33300",
+      "hex": "#F75403",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F75403FF"
+      ]
+    },
+    {
+      "id": "studio-33103",
+      "material": "PETG",
+      "series": "PETG HF",
+      "name": "深灰 (Dark Gray)",
+      "official_code": "33103",
+      "hex": "#515151",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#515151FF"
+      ]
+    },
+    {
+      "id": "studio-33601",
+      "material": "PETG",
+      "series": "PETG HF",
+      "name": "湖蓝 (Lake Blue)",
+      "official_code": "33601",
+      "hex": "#1F79E5",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#1F79E5FF"
+      ]
+    },
+    {
+      "id": "PETG-hf-gray",
+      "material": "PETG",
+      "series": "PETG HF",
+      "name": "灰色 (Gray)",
+      "official_code": "33101",
+      "hex": "#ADB1B2",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#ADB1B2FF"
+      ]
+    },
+    {
+      "id": "studio-33100",
+      "material": "PETG",
+      "series": "PETG HF",
+      "name": "白色 (White)",
+      "official_code": "33100",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-33200",
+      "material": "PETG",
+      "series": "PETG HF",
+      "name": "红色 (Red)",
+      "official_code": "33200",
+      "hex": "#BC0900",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#BC0900FF"
+      ]
+    },
+    {
+      "id": "PETG-hf-green",
+      "material": "PETG",
+      "series": "PETG HF",
+      "name": "绿色 (Green)",
+      "official_code": "33500",
+      "hex": "#00AE42",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#00AE42FF"
+      ]
+    },
+    {
+      "id": "studio-33801",
+      "material": "PETG",
+      "series": "PETG HF",
+      "name": "花生棕 (Peanut Brown)",
+      "official_code": "33801",
+      "hex": "#875718",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#875718FF"
+      ]
+    },
+    {
+      "id": "PETG-hf-blue",
+      "material": "PETG",
+      "series": "PETG HF",
+      "name": "蓝色 (Blue)",
+      "official_code": "33600",
+      "hex": "#002E96",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#002E96FF"
+      ]
+    },
+    {
+      "id": "studio-33400",
+      "material": "PETG",
+      "series": "PETG HF",
+      "name": "黄色 (Yellow)",
+      "official_code": "33400",
+      "hex": "#FFD00B",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFD00BFF"
+      ]
+    },
+    {
+      "id": "PETG-hf-black",
+      "material": "PETG",
+      "series": "PETG HF",
+      "name": "黑色 (Black)",
+      "official_code": "33102",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-35801",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "奶茶色 (Caramel)",
+      "official_code": "35801",
+      "hex": "#bf9474",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#bf9474FF"
+      ]
+    },
+    {
+      "id": "studio-35300",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "橙色 (Orange)",
+      "official_code": "35300",
+      "hex": "#FF671F",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FF671FFF"
+      ]
+    },
+    {
+      "id": "studio-35600",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "浅蓝色 (Baby Blue)",
+      "official_code": "35600",
+      "hex": "#B9D9EB",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#B9D9EBFF"
+      ]
+    },
+    {
+      "id": "studio-35602",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "深蓝色 (Dark Blue)",
+      "official_code": "35602",
+      "hex": "#003087",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#003087FF"
+      ]
+    },
+    {
+      "id": "studio-35102",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "灰色 (Gray)",
+      "official_code": "35102",
+      "hex": "#7F7E83",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#7F7E83FF"
+      ]
+    },
+    {
+      "id": "studio-35501",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "牛油果绿 (Avocado Green)",
+      "official_code": "35501",
+      "hex": "#bce194",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#bce194FF"
+      ]
+    },
+    {
+      "id": "studio-35703",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "玫粉色 (Hot Pink)",
+      "official_code": "35703",
+      "hex": "#EF4A81",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#EF4A81FF"
+      ]
+    },
+    {
+      "id": "studio-35100",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "白色 (White)",
+      "official_code": "35100",
+      "hex": "#FFFFFF",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-35701",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "米玫瑰 (Rose Beige)",
+      "official_code": "35701",
+      "hex": "#F0BDA5",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F0BDA5FF"
+      ]
+    },
+    {
+      "id": "studio-35700",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "粉色 (Pink)",
+      "official_code": "35700",
+      "hex": "#FABBCB",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FABBCBFF"
+      ]
+    },
+    {
+      "id": "studio-35702",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "紫罗兰 (Violet)",
+      "official_code": "35702",
+      "hex": "#A7A4E0",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#A7A4E0FF"
+      ]
+    },
+    {
+      "id": "studio-35200",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "红色 (Red)",
+      "official_code": "35200",
+      "hex": "#D6001C",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#D6001CFF"
+      ]
+    },
+    {
+      "id": "studio-35603",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "翠绿 (Turquoise)",
+      "official_code": "35603",
+      "hex": "#00c7b1",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#00c7b1FF"
+      ]
+    },
+    {
+      "id": "studio-35601",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "蓝色 (Cyan)",
+      "official_code": "35601",
+      "hex": "#00a9e0",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#00a9e0FF"
+      ]
+    },
+    {
+      "id": "studio-35500",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "黄绿色 (Lime)",
+      "official_code": "35500",
+      "hex": "#c0df16",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#c0df16FF"
+      ]
+    },
+    {
+      "id": "studio-35400",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "黄色 (Yellow)",
+      "official_code": "35400",
+      "hex": "#FFD100",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFD100FF"
+      ]
+    },
+    {
+      "id": "studio-35101",
+      "material": "PETG",
+      "series": "PETG Matte",
+      "name": "黑色 (Black)",
+      "official_code": "35101",
+      "hex": "#000000",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "PETG-translucent-clear",
+      "material": "PETG",
+      "series": "PETG Translucent",
+      "name": "透明 (Clear)",
+      "official_code": "32101",
+      "hex": "#FFFFFF",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#00000000"
+      ]
+    },
+    {
+      "id": "studio-32500",
+      "material": "PETG",
+      "series": "PETG Translucent",
+      "name": "透明橄榄绿 (Translucent Olive)",
+      "official_code": "32500",
+      "hex": "#748C45",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#748C4580"
+      ]
+    },
+    {
+      "id": "studio-32300",
+      "material": "PETG",
+      "series": "PETG Translucent",
+      "name": "透明橘 (Translucent Orange)",
+      "official_code": "32300",
+      "hex": "#FF911A",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FF911A80"
+      ]
+    },
+    {
+      "id": "studio-32501",
+      "material": "PETG",
+      "series": "PETG Translucent",
+      "name": "透明浅绿 (Translucent Teal)",
+      "official_code": "32501",
+      "hex": "#77EDD7",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#77EDD780"
+      ]
+    },
+    {
+      "id": "PETG-translucent-translucent_light_blue",
+      "material": "PETG",
+      "series": "PETG Translucent",
+      "name": "透明浅蓝 (Translucent Light Blue)",
+      "official_code": "32600",
+      "hex": "#61B0FF",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#61B0FF80"
+      ]
+    },
+    {
+      "id": "PETG-translucent-translucent_gray",
+      "material": "PETG",
+      "series": "PETG Translucent",
+      "name": "透明灰 (Translucent Gray)",
+      "official_code": "32100",
+      "hex": "#8E8E8E",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#8E8E8E80"
+      ]
+    },
+    {
+      "id": "studio-32200",
+      "material": "PETG",
+      "series": "PETG Translucent",
+      "name": "透明粉 (Translucent Pink)",
+      "official_code": "32200",
+      "hex": "#F9C1BD",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F9C1BD80"
+      ]
+    },
+    {
+      "id": "studio-32700",
+      "material": "PETG",
+      "series": "PETG Translucent",
+      "name": "透明紫 (Translucent Purple)",
+      "official_code": "32700",
+      "hex": "#D6ABFF",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#D6ABFF80"
+      ]
+    },
+    {
+      "id": "PETG-translucent-translucent_brown",
+      "material": "PETG",
+      "series": "PETG Translucent",
+      "name": "透明茶色 (Translucent Brown)",
+      "official_code": "32800",
+      "hex": "#C9A381",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#C9A38180"
+      ]
+    },
+    {
+      "id": "studio-31500",
+      "material": "PETG",
+      "series": "PETG-CF",
+      "name": "孔雀绿 (Malachite Green)",
+      "official_code": "31500",
+      "hex": "#16b08e",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#16b08eFF"
+      ]
+    },
+    {
+      "id": "studio-31200",
+      "material": "PETG",
+      "series": "PETG-CF",
+      "name": "砖红色 (Brick Red)",
+      "official_code": "31200",
+      "hex": "#9f332a",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#9f332aFF"
+      ]
+    },
+    {
+      "id": "studio-31700",
+      "material": "PETG",
+      "series": "PETG-CF",
+      "name": "紫罗兰色 (Violet Purple)",
+      "official_code": "31700",
+      "hex": "#583061",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#583061FF"
+      ]
+    },
+    {
+      "id": "studio-31101",
+      "material": "PETG",
+      "series": "PETG-CF",
+      "name": "钛灰色 (Titan Gray)",
+      "official_code": "31101",
+      "hex": "#565656",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#565656FF"
+      ]
+    },
+    {
+      "id": "studio-31600",
+      "material": "PETG",
+      "series": "PETG-CF",
+      "name": "靛蓝色 (Indigo Blue)",
+      "official_code": "31600",
+      "hex": "#324585",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#324585FF"
+      ]
+    },
+    {
+      "id": "studio-31100",
+      "material": "PETG",
+      "series": "PETG-CF",
+      "name": "黑色 (Black)",
+      "official_code": "31100",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-14104",
+      "material": "PLA",
+      "series": "PLA Aero",
+      "name": "灰色 (Gray)",
+      "official_code": "14104",
+      "hex": "#CDCECA",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#CDCECAFF"
+      ]
+    },
+    {
+      "id": "studio-14102",
+      "material": "PLA",
+      "series": "PLA Aero",
+      "name": "白色 (White)",
+      "official_code": "14102",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-14103",
+      "material": "PLA",
+      "series": "PLA Aero",
+      "name": "黑色 (Black)",
+      "official_code": "14103",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-10301",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "南瓜橙 (Pumpkin Orange)",
+      "official_code": "10301",
+      "hex": "#FF9016",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FF9016FF"
+      ]
+    },
+    {
+      "id": "studio-10802",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "可可棕 (Cocoa Brown)",
+      "official_code": "10802",
+      "hex": "#6F5034",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#6F5034FF"
+      ]
+    },
+    {
+      "id": "studio-10202",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "品红 (Magenta)",
+      "official_code": "10202",
+      "hex": "#EC008C",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#EC008CFF"
+      ]
+    },
+    {
+      "id": "studio-10502",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "圣诞绿 (Mistletoe Green)",
+      "official_code": "10502",
+      "hex": "#3F8E43",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#3F8E43FF"
+      ]
+    },
+    {
+      "id": "studio-10907",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "多巴胺（粉蓝渐变） (Cotton Candy Cloud)",
+      "official_code": "10907",
+      "hex": "#E7C1D5",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#E7C1D5",
+        "#8EC9E9"
+      ],
+      "studio_rgba": [
+        "#E7C1D5FF",
+        "#8EC9E9FF"
+      ]
+    },
+    {
+      "id": "PLA-basic-bambu_green",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "拓竹绿 (Bambu Green)",
+      "official_code": "10501",
+      "hex": "#00AE42",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#00AE42FF"
+      ]
+    },
+    {
+      "id": "studio-10906",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "日落橙 (Dusk Glare)",
+      "official_code": "10906",
+      "hex": "#CE4406",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#CE4406",
+        "#ED9558"
+      ],
+      "studio_rgba": [
+        "#CE4406FF",
+        "#ED9558FF"
+      ]
+    },
+    {
+      "id": "studio-10402",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "暖黄色 (Sunflower Yellow)",
+      "official_code": "10402",
+      "hex": "#FEC600",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FEC600FF"
+      ]
+    },
+    {
+      "id": "PLA-basic-beige",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "杏色 (Beige)",
+      "official_code": "10201",
+      "hex": "#F7E6DE",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F7E6DEFF"
+      ]
+    },
+    {
+      "id": "studio-10605",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "松石绿 (Turquoise)",
+      "official_code": "10605",
+      "hex": "#00B1B7",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#00B1B7FF"
+      ]
+    },
+    {
+      "id": "studio-10204",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "桃红色 (Hot Pink)",
+      "official_code": "10204",
+      "hex": "#F5547C",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F5547CFF"
+      ]
+    },
+    {
+      "id": "PLA-basic-brown",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "棕色 (Brown)",
+      "official_code": "10800",
+      "hex": "#9D432C",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#9D432CFF"
+      ]
+    },
+    {
+      "id": "studio-10300",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "橙色 (Orange)",
+      "official_code": "10300",
+      "hex": "#FF6A13",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FF6A13FF"
+      ]
+    },
+    {
+      "id": "studio-10905",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "泡泡紫 (Blueberry Bubblegum)",
+      "official_code": "10905",
+      "hex": "#6FCAEF",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#6FCAEF",
+        "#8573DD"
+      ],
+      "studio_rgba": [
+        "#6FCAEFFF",
+        "#8573DDFF"
+      ]
+    },
+    {
+      "id": "studio-10104",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "浅灰 (Light Gray)",
+      "official_code": "10104",
+      "hex": "#D1D3D5",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#D1D3D5FF"
+      ]
+    },
+    {
+      "id": "studio-10105",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "深灰 (Dark Gray)",
+      "official_code": "10105",
+      "hex": "#545454",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#545454FF"
+      ]
+    },
+    {
+      "id": "PLA-basic-gray",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "灰色 (Gray)",
+      "official_code": "10103",
+      "hex": "#8E9089",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#8E9089FF"
+      ]
+    },
+    {
+      "id": "studio-10100",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "玉石白 (Jade White)",
+      "official_code": "10100",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-10203",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "粉色 (Pink)",
+      "official_code": "10203",
+      "hex": "#F55A74",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F55A74FF"
+      ]
+    },
+    {
+      "id": "studio-10700",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "紫色 (Purple)",
+      "official_code": "10700",
+      "hex": "#5E43B7",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#5E43B7FF"
+      ]
+    },
+    {
+      "id": "studio-10901",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "红白渐变 (Solar Breeze)",
+      "official_code": "10901",
+      "hex": "#E94B3C",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#E94B3C",
+        "#FFFFFF"
+      ],
+      "studio_rgba": [
+        "#E94B3CFF",
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-10200",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "红色 (Red)",
+      "official_code": "10200",
+      "hex": "#C12E1F",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#C12E1FFF"
+      ]
+    },
+    {
+      "id": "studio-10701",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "绀紫色 (Indigo Purple)",
+      "official_code": "10701",
+      "hex": "#482960",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#482960FF"
+      ]
+    },
+    {
+      "id": "PLA-basic-green",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "official_code": "",
+      "name": "绿色 (Green)",
+      "hex": "#003B44",
+      "appearance": "solid",
+      "hex_source": "legacy_catalog"
+    },
+    {
+      "id": "studio-10205",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "胭脂红 (Maroon Red)",
+      "official_code": "10205",
+      "hex": "#9D2235",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#9D2235FF"
+      ]
+    },
+    {
+      "id": "studio-10503",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "苹果绿 (Bright Green)",
+      "official_code": "10503",
+      "hex": "#BECF00",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#BECF00FF"
+      ]
+    },
+    {
+      "id": "studio-10602",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "蓝灰 (Blue Gray)",
+      "official_code": "10602",
+      "hex": "#5B6579",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#5B6579FF"
+      ]
+    },
+    {
+      "id": "studio-10900",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "蓝白渐变 (Arctic Whisper)",
+      "official_code": "10900",
+      "hex": "#9CDBD9",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#9CDBD9",
+        "#FFFFFF"
+      ],
+      "studio_rgba": [
+        "#9CDBD9FF",
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-10902",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "蓝绿渐变 (Ocean to Meadow)",
+      "official_code": "10902",
+      "hex": "#307FE2",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#307FE2",
+        "#54FF9B"
+      ],
+      "studio_rgba": [
+        "#307FE2FF",
+        "#54FF9BFF"
+      ]
+    },
+    {
+      "id": "PLA-basic-blue",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "蓝色 (Blue)",
+      "official_code": "10601",
+      "hex": "#0A2989",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#0A2989FF"
+      ]
+    },
+    {
+      "id": "PLA-basic-gold",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "金色 (Gold)",
+      "official_code": "10401",
+      "hex": "#E4BD68",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#E4BD68FF"
+      ]
+    },
+    {
+      "id": "PLA-basic-cobalt_blue",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "钴蓝色 (Cobalt Blue)",
+      "official_code": "10604",
+      "hex": "#0056B8",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#0056B8FF"
+      ]
+    },
+    {
+      "id": "studio-10102",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "银色 (Silver)",
+      "official_code": "10102",
+      "hex": "#A6A9AA",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#A6A9AAFF"
+      ]
+    },
+    {
+      "id": "studio-10903",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "霞光粉 (Pink Citrus)",
+      "official_code": "10903",
+      "hex": "#F78F77",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#F78F77",
+        "#E4505A"
+      ],
+      "studio_rgba": [
+        "#F78F77FF",
+        "#E4505AFF"
+      ]
+    },
+    {
+      "id": "studio-10904",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "青柠绿 (Mint Lime)",
+      "official_code": "10904",
+      "hex": "#B6FF43",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#B6FF43",
+        "#4EC939"
+      ],
+      "studio_rgba": [
+        "#B6FF43FF",
+        "#4EC939FF"
+      ]
+    },
+    {
+      "id": "PLA-basic-cyan",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "青色 (Cyan)",
+      "official_code": "10603",
+      "hex": "#0086D6",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#0086D6FF"
+      ]
+    },
+    {
+      "id": "studio-10801",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "青铜 (Bronze)",
+      "official_code": "10801",
+      "hex": "#847D48",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#847D48FF"
+      ]
+    },
+    {
+      "id": "studio-10400",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "黄色 (Yellow)",
+      "official_code": "10400",
+      "hex": "#F4EE2A",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F4EE2AFF"
+      ]
+    },
+    {
+      "id": "PLA-basic-black",
+      "material": "PLA",
+      "series": "PLA Basic",
+      "name": "黑色 (Black)",
+      "official_code": "10101",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-15100",
+      "material": "PLA",
+      "series": "PLA Dynamic",
+      "name": "光变-白变粉 (UV Color Changing - White to Coral)",
+      "official_code": "15100",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-13504",
+      "material": "PLA",
+      "series": "PLA Galaxy",
+      "name": "星云色 (Nebulae)",
+      "official_code": "13504",
+      "hex": "#424379",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#424379FF"
+      ]
+    },
+    {
+      "id": "studio-13203",
+      "material": "PLA",
+      "series": "PLA Galaxy",
+      "name": "星河棕 (Brown)",
+      "official_code": "13203",
+      "hex": "#684A43",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#684A43FF"
+      ]
+    },
+    {
+      "id": "studio-13602",
+      "material": "PLA",
+      "series": "PLA Galaxy",
+      "name": "星河紫 (Purple)",
+      "official_code": "13602",
+      "hex": "#594177",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#594177FF"
+      ]
+    },
+    {
+      "id": "studio-13503",
+      "material": "PLA",
+      "series": "PLA Galaxy",
+      "name": "星河绿 (Green)",
+      "official_code": "13503",
+      "hex": "#3B665E",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#3B665EFF"
+      ]
+    },
+    {
+      "id": "studio-15300",
+      "material": "PLA",
+      "series": "PLA Glow",
+      "name": "夜光橙 (Glow Orange)",
+      "official_code": "15300",
+      "hex": "#FF9D5B",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FF9D5BFF"
+      ]
+    },
+    {
+      "id": "studio-15200",
+      "material": "PLA",
+      "series": "PLA Glow",
+      "name": "夜光粉 (Glow Pink)",
+      "official_code": "15200",
+      "hex": "#F17B8F",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F17B8FFF"
+      ]
+    },
+    {
+      "id": "studio-15500",
+      "material": "PLA",
+      "series": "PLA Glow",
+      "name": "夜光绿 (Glow Green)",
+      "official_code": "15500",
+      "hex": "#A1FFAC",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#A1FFACFF"
+      ]
+    },
+    {
+      "id": "studio-15600",
+      "material": "PLA",
+      "series": "PLA Glow",
+      "name": "夜光蓝 (Glow Blue)",
+      "official_code": "15600",
+      "hex": "#7AC0E9",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#7AC0E9FF"
+      ]
+    },
+    {
+      "id": "studio-15400",
+      "material": "PLA",
+      "series": "PLA Glow",
+      "name": "夜光黄 (Glow Yellow)",
+      "official_code": "15400",
+      "hex": "#F8FF80",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F8FF80FF"
+      ]
+    },
+    {
+      "id": "studio-16600",
+      "material": "PLA",
+      "series": "PLA Lite",
+      "name": "天蓝色 (Cyan)",
+      "official_code": "16600",
+      "hex": "#4DAFDA",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#4DAFDAFF"
+      ]
+    },
+    {
+      "id": "studio-16800",
+      "material": "PLA",
+      "series": "PLA Lite",
+      "name": "棕色 (Cocoa Brown)",
+      "official_code": "16800",
+      "hex": "#745335",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#745335FF"
+      ]
+    },
+    {
+      "id": "studio-16301",
+      "material": "PLA",
+      "series": "PLA Lite",
+      "name": "橙色 (Orange)",
+      "official_code": "16301",
+      "hex": "#FF671F",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FF671FFF"
+      ]
+    },
+    {
+      "id": "studio-16401",
+      "material": "PLA",
+      "series": "PLA Lite",
+      "name": "橙黄色 (Sunflower Yellow)",
+      "official_code": "16401",
+      "hex": "#FFB549",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFB549FF"
+      ]
+    },
+    {
+      "id": "studio-16700",
+      "material": "PLA",
+      "series": "PLA Lite",
+      "name": "浅肤色 (Matte Beige)",
+      "official_code": "16700",
+      "hex": "#ECC3B2",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#ECC3B2FF"
+      ]
+    },
+    {
+      "id": "studio-16102",
+      "material": "PLA",
+      "series": "PLA Lite",
+      "name": "深灰 (Dark Gray)",
+      "official_code": "16102",
+      "hex": "#8c8b8c",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#8c8b8cFF"
+      ]
+    },
+    {
+      "id": "studio-16200",
+      "material": "PLA",
+      "series": "PLA Lite",
+      "name": "深红色 (Red)",
+      "official_code": "16200",
+      "hex": "#C6001A",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#C6001AFF"
+      ]
+    },
+    {
+      "id": "studio-16101",
+      "material": "PLA",
+      "series": "PLA Lite",
+      "name": "灰色 (Gray)",
+      "official_code": "16101",
+      "hex": "#999D9D",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#999D9DFF"
+      ]
+    },
+    {
+      "id": "studio-16103",
+      "material": "PLA",
+      "series": "PLA Lite",
+      "name": "白色 (White)",
+      "official_code": "16103",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-16501",
+      "material": "PLA",
+      "series": "PLA Lite",
+      "name": "绿色 (Green)",
+      "official_code": "16501",
+      "hex": "#00BB31",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#00BB31FF"
+      ]
+    },
+    {
+      "id": "studio-16601",
+      "material": "PLA",
+      "series": "PLA Lite",
+      "name": "蓝色 (Blue)",
+      "official_code": "16601",
+      "hex": "#004EA8",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#004EA8FF"
+      ]
+    },
+    {
+      "id": "studio-16400",
+      "material": "PLA",
+      "series": "PLA Lite",
+      "name": "黄色 (Yellow)",
+      "official_code": "16400",
+      "hex": "#EFE255",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#EFE255FF"
+      ]
+    },
+    {
+      "id": "studio-16100",
+      "material": "PLA",
+      "series": "PLA Lite",
+      "name": "黑色 (Black)",
+      "official_code": "16100",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-13103",
+      "material": "PLA",
+      "series": "PLA Marble",
+      "name": "大理石 (White Marble)",
+      "official_code": "13103",
+      "hex": "#F7F3F0",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F7F3F0FF"
+      ]
+    },
+    {
+      "id": "studio-13201",
+      "material": "PLA",
+      "series": "PLA Marble",
+      "name": "砖红 (Red Granite)",
+      "official_code": "13201",
+      "hex": "#AD4E38",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#AD4E38FF"
+      ]
+    },
+    {
+      "id": "studio-11700",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "丁香紫 (Lilac Purple)",
+      "official_code": "11700",
+      "hex": "#AE96D4",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#AE96D4FF"
+      ]
+    },
+    {
+      "id": "PLA-matte-ice_blue",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "冰蓝 (Ice Blue)",
+      "official_code": "11601",
+      "hex": "#A3D8E1",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#A3D8E1FF"
+      ]
+    },
+    {
+      "id": "studio-11603",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "天蓝色 (Sky Blue)",
+      "official_code": "11603",
+      "hex": "#56B7E6",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#56B7E6FF"
+      ]
+    },
+    {
+      "id": "PLA-matte-ash_gray",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "岩石灰 (Ash Gray)",
+      "official_code": "11102",
+      "hex": "#9B9EA0",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#9B9EA0FF"
+      ]
+    },
+    {
+      "id": "studio-11800",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "拿铁褐 (Latte Brown)",
+      "official_code": "11800",
+      "hex": "#D3B7A7",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#D3B7A7FF"
+      ]
+    },
+    {
+      "id": "PLA-matte-dark_brown",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "暗夜棕 (Dark Brown)",
+      "official_code": "11801",
+      "hex": "#7D6556",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#7D6556FF"
+      ]
+    },
+    {
+      "id": "studio-11202",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "暗夜红 (Dark Red)",
+      "official_code": "11202",
+      "hex": "#BB3D43",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#BB3D43FF"
+      ]
+    },
+    {
+      "id": "studio-11501",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "暗夜绿 (Dark Green)",
+      "official_code": "11501",
+      "hex": "#68724D",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#68724DFF"
+      ]
+    },
+    {
+      "id": "studio-11602",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "暗夜蓝 (Dark Blue)",
+      "official_code": "11602",
+      "hex": "#042F56",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#042F56FF"
+      ]
+    },
+    {
+      "id": "studio-11502",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "果绿色 (Apple Green)",
+      "official_code": "11502",
+      "hex": "#C2E189",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#C2E189FF"
+      ]
+    },
+    {
+      "id": "studio-11104",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "枪灰色 (Nardo Gray)",
+      "official_code": "11104",
+      "hex": "#757575",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#757575FF"
+      ]
+    },
+    {
+      "id": "PLA-matte-lemon_yellow",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "柠檬黄 (Lemon Yellow)",
+      "official_code": "11400",
+      "hex": "#F7D959",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F7D959FF"
+      ]
+    },
+    {
+      "id": "PLA-matte-sakura_pink",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "樱花粉 (Sakura Pink)",
+      "official_code": "11201",
+      "hex": "#E8AFCF",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#E8AFCFFF"
+      ]
+    },
+    {
+      "id": "studio-11300",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "橘橙 (Mandarin Orange)",
+      "official_code": "11300",
+      "hex": "#F99963",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F99963FF"
+      ]
+    },
+    {
+      "id": "studio-11803",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "沙棕色 (Caramel)",
+      "official_code": "11803",
+      "hex": "#AE835B",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#AE835BFF"
+      ]
+    },
+    {
+      "id": "studio-11401",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "沙漠黄 (Desert Tan)",
+      "official_code": "11401",
+      "hex": "#E8DBB7",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#E8DBB7FF"
+      ]
+    },
+    {
+      "id": "studio-11600",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "海蓝 (Marine Blue)",
+      "official_code": "11600",
+      "hex": "#0078BF",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#0078BFFF"
+      ]
+    },
+    {
+      "id": "studio-11802",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "深棕色 (Dark Chocolate)",
+      "official_code": "11802",
+      "hex": "#4D3324",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#4D3324FF"
+      ]
+    },
+    {
+      "id": "PLA-matte-charcoal",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "炭黑 (Charcoal)",
+      "official_code": "11101",
+      "hex": "#000000",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "PLA-matte-scarlet_red",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "猩红 (Scarlet Red)",
+      "official_code": "11200",
+      "hex": "#DE4343",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#DE4343FF"
+      ]
+    },
+    {
+      "id": "studio-11203",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "砖红色 (Terracotta)",
+      "official_code": "11203",
+      "hex": "#B15533",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#B15533FF"
+      ]
+    },
+    {
+      "id": "studio-11500",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "草绿 (Grass Green)",
+      "official_code": "11500",
+      "hex": "#61C680",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#61C680FF"
+      ]
+    },
+    {
+      "id": "studio-11204",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "莓果紫 (Plum)",
+      "official_code": "11204",
+      "hex": "#950051",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#950051FF"
+      ]
+    },
+    {
+      "id": "PLA-matte-ivory_white",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "象牙白 (Ivory White)",
+      "official_code": "11100",
+      "hex": "#FFFFFF",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-11103",
+      "material": "PLA",
+      "series": "PLA Matte",
+      "name": "骨白 (Bone White)",
+      "official_code": "11103",
+      "hex": "#CBC6B8",
+      "appearance": "matte",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#CBC6B8FF"
+      ]
+    },
+    {
+      "id": "studio-13600",
+      "material": "PLA",
+      "series": "PLA Metal",
+      "name": "典雅蓝 (Cobalt Blue Metallic)",
+      "official_code": "13600",
+      "hex": "#39699E",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#39699EFF"
+      ]
+    },
+    {
+      "id": "studio-13800",
+      "material": "PLA",
+      "series": "PLA Metal",
+      "name": "咖啡金 (Copper Brown Metallic)",
+      "official_code": "13800",
+      "hex": "#AA6443",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#AA6443FF"
+      ]
+    },
+    {
+      "id": "studio-13500",
+      "material": "PLA",
+      "series": "PLA Metal",
+      "name": "极光绿 (Oxide Green Metallic)",
+      "official_code": "13500",
+      "hex": "#1D7C6A",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#1D7C6AFF"
+      ]
+    },
+    {
+      "id": "studio-13100",
+      "material": "PLA",
+      "series": "PLA Metal",
+      "name": "深空灰 (Iron Gray Metallic)",
+      "official_code": "13100",
+      "hex": "#43403D",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#43403DFF"
+      ]
+    },
+    {
+      "id": "studio-13400",
+      "material": "PLA",
+      "series": "PLA Metal",
+      "name": "香槟金 (Iridium Gold Metallic)",
+      "official_code": "13400",
+      "hex": "#B39B84",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#B39B84FF"
+      ]
+    },
+    {
+      "id": "studio-18200",
+      "material": "PLA",
+      "series": "PLA Palette",
+      "name": "品红 (Magenta)",
+      "official_code": "18200",
+      "hex": "#E24585",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#E24585FF"
+      ]
+    },
+    {
+      "id": "studio-18100",
+      "material": "PLA",
+      "series": "PLA Palette",
+      "name": "白色 (White)",
+      "official_code": "18100",
+      "hex": "#ffffff",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#ffffffFF"
+      ]
+    },
+    {
+      "id": "studio-18600",
+      "material": "PLA",
+      "series": "PLA Palette",
+      "name": "青色 (Cyan)",
+      "official_code": "18600",
+      "hex": "#0090da",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#0090daFF"
+      ]
+    },
+    {
+      "id": "studio-18400",
+      "material": "PLA",
+      "series": "PLA Palette",
+      "name": "黄色 (Yellow)",
+      "official_code": "18400",
+      "hex": "#fce300",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#fce300FF"
+      ]
+    },
+    {
+      "id": "studio-18101",
+      "material": "PLA",
+      "series": "PLA Palette",
+      "name": "黑色 (Key)",
+      "official_code": "18101",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-17300",
+      "material": "PLA",
+      "series": "PLA Pure",
+      "name": "杏子黄 (Apricot)",
+      "official_code": "17300",
+      "hex": "#ffb673",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#ffb673FF"
+      ]
+    },
+    {
+      "id": "studio-17200",
+      "material": "PLA",
+      "series": "PLA Pure",
+      "name": "水玉粉 (Milky Pink)",
+      "official_code": "17200",
+      "hex": "#f7ced7",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#f7ced7FF"
+      ]
+    },
+    {
+      "id": "studio-17100",
+      "material": "PLA",
+      "series": "PLA Pure",
+      "name": "纯净白 (Pure White)",
+      "official_code": "17100",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-17101",
+      "material": "PLA",
+      "series": "PLA Pure",
+      "name": "纯净黑 (Absolute Black)",
+      "official_code": "17101",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-17600",
+      "material": "PLA",
+      "series": "PLA Pure",
+      "name": "雪山蓝 (Baby Blue)",
+      "official_code": "17600",
+      "hex": "#a4dbe8",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#a4dbe8FF"
+      ]
+    },
+    {
+      "id": "studio-13913",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "北极光 (Mystic Magenta)",
+      "official_code": "13913",
+      "hex": "#720062",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#720062",
+        "#3a913f"
+      ],
+      "studio_rgba": [
+        "#720062FF",
+        "#3a913fFF"
+      ]
+    },
+    {
+      "id": "studio-13916",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "幻影蓝 (Phantom Blue)",
+      "official_code": "13916",
+      "hex": "#00629b",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#00629b",
+        "#000000"
+      ],
+      "studio_rgba": [
+        "#00629bFF",
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-13909",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "星云紫 (Aurora Purple)",
+      "official_code": "13909",
+      "hex": "#7F3696",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#7F3696",
+        "#006EC9"
+      ],
+      "studio_rgba": [
+        "#7F3696FF",
+        "#006EC9FF"
+      ]
+    },
+    {
+      "id": "studio-13912",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "浅彩虹 (Dawn Radiance)",
+      "official_code": "13912",
+      "hex": "#EC984C",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#EC984C",
+        "#6CD4BC",
+        "#A66EB9",
+        "#D87694"
+      ],
+      "studio_rgba": [
+        "#EC984CFF",
+        "#6CD4BCFF",
+        "#A66EB9FF",
+        "#D87694FF"
+      ]
+    },
+    {
+      "id": "studio-13905",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "灰烬红 (Velvet Eclipse (Black-Red))",
+      "official_code": "13905",
+      "hex": "#000000",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#000000",
+        "#A34342"
+      ],
+      "studio_rgba": [
+        "#000000FF",
+        "#A34342FF"
+      ]
+    },
+    {
+      "id": "studio-13105",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "白色 (White)",
+      "official_code": "13105",
+      "hex": "#FFFFFF",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-13202",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "粉色 (Pink)",
+      "official_code": "13202",
+      "hex": "#EEB1C1",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#EEB1C1FF"
+      ]
+    },
+    {
+      "id": "studio-13701",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "紫色 (Purple)",
+      "official_code": "13701",
+      "hex": "#854CE4",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#854CE4FF"
+      ]
+    },
+    {
+      "id": "studio-13502",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "绿色 (Green)",
+      "official_code": "13502",
+      "hex": "#4CE4A0",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#4CE4A0FF"
+      ]
+    },
+    {
+      "id": "studio-13903",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "蓝粉双色 (Neon City)",
+      "official_code": "13903",
+      "hex": "#0047BB",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#0047BB",
+        "#BB22A3"
+      ],
+      "studio_rgba": [
+        "#0047BBFF",
+        "#BB22A3FF"
+      ]
+    },
+    {
+      "id": "studio-13902",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "蓝红双色 (Midnight Blaze)",
+      "official_code": "13902",
+      "hex": "#0047BB",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#0047BB",
+        "#7D1B49"
+      ],
+      "studio_rgba": [
+        "#0047BBFF",
+        "#7D1B49FF"
+      ]
+    },
+    {
+      "id": "studio-13904",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "蓝绿双色 (Blue Hawaii)",
+      "official_code": "13904",
+      "hex": "#418FDE",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#418FDE",
+        "#70C884"
+      ],
+      "studio_rgba": [
+        "#418FDEFF",
+        "#70C884FF"
+      ]
+    },
+    {
+      "id": "studio-13601",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "蓝色 (Blue)",
+      "official_code": "13601",
+      "hex": "#147BD1",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#147BD1FF"
+      ]
+    },
+    {
+      "id": "studio-13901",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "金粉双色 (Gilded Rose)",
+      "official_code": "13901",
+      "hex": "#FF9425",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#FF9425",
+        "#C16784"
+      ],
+      "studio_rgba": [
+        "#FF9425FF",
+        "#C16784FF"
+      ]
+    },
+    {
+      "id": "studio-13401",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "金色 (Gold)",
+      "official_code": "13401",
+      "hex": "#E5B03D",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#E5B03DFF"
+      ]
+    },
+    {
+      "id": "studio-13300",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "铜色 (Copper)",
+      "official_code": "13300",
+      "hex": "#5E4B3C",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#5E4B3CFF"
+      ]
+    },
+    {
+      "id": "studio-13104",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "银色 (Silver)",
+      "official_code": "13104",
+      "hex": "#EAECEB",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#EAECEBFF"
+      ]
+    },
+    {
+      "id": "studio-13906",
+      "material": "PLA",
+      "series": "PLA Silk",
+      "name": "马卡龙 (South Beach)",
+      "official_code": "13906",
+      "hex": "#F772A4",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#F772A4",
+        "#00918B"
+      ],
+      "studio_rgba": [
+        "#F772A4FF",
+        "#00918BFF"
+      ]
+    },
+    {
+      "id": "studio-13110",
+      "material": "PLA",
+      "series": "PLA Silk+",
+      "name": "丝绸白 (White)",
+      "official_code": "13110",
+      "hex": "#FFFFFF",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "PLA-silk+-pink",
+      "material": "PLA",
+      "series": "PLA Silk+",
+      "name": "丝绸粉 (Pink)",
+      "official_code": "13207",
+      "hex": "#F7ADA6",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F7ADA6FF"
+      ]
+    },
+    {
+      "id": "PLA-silk+-purple",
+      "material": "PLA",
+      "series": "PLA Silk+",
+      "name": "丝绸紫 (Purple)",
+      "official_code": "13702",
+      "hex": "#8671CB",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#8671CBFF"
+      ]
+    },
+    {
+      "id": "PLA-silk+-blue",
+      "material": "PLA",
+      "series": "PLA Silk+",
+      "name": "丝绸蓝 (Blue)",
+      "official_code": "13604",
+      "hex": "#008BDA",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#008BDAFF"
+      ]
+    },
+    {
+      "id": "PLA-silk+-gold",
+      "material": "PLA",
+      "series": "PLA Silk+",
+      "name": "丝绸金 (Gold)",
+      "official_code": "13405",
+      "hex": "#F4A925",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F4A925FF"
+      ]
+    },
+    {
+      "id": "studio-13109",
+      "material": "PLA",
+      "series": "PLA Silk+",
+      "name": "丝绸银 (Silver)",
+      "official_code": "13109",
+      "hex": "#C8C8C8",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#C8C8C8FF"
+      ]
+    },
+    {
+      "id": "studio-13603",
+      "material": "PLA",
+      "series": "PLA Silk+",
+      "name": "天空蓝 (Baby Blue)",
+      "official_code": "13603",
+      "hex": "#A8C6EE",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#A8C6EEFF"
+      ]
+    },
+    {
+      "id": "studio-13206",
+      "material": "PLA",
+      "series": "PLA Silk+",
+      "name": "烟粉色 (Rose Gold)",
+      "official_code": "13206",
+      "hex": "#BA9594",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#BA9594FF"
+      ]
+    },
+    {
+      "id": "studio-13205",
+      "material": "PLA",
+      "series": "PLA Silk+",
+      "name": "糖果红 (Candy Red)",
+      "official_code": "13205",
+      "hex": "#D02727",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#D02727FF"
+      ]
+    },
+    {
+      "id": "studio-13506",
+      "material": "PLA",
+      "series": "PLA Silk+",
+      "name": "糖果绿 (Candy Green)",
+      "official_code": "13506",
+      "hex": "#018814",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#018814FF"
+      ]
+    },
+    {
+      "id": "studio-13507",
+      "material": "PLA",
+      "series": "PLA Silk+",
+      "name": "薄荷绿 (Mint)",
+      "official_code": "13507",
+      "hex": "#96DCB9",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#96DCB9FF"
+      ]
+    },
+    {
+      "id": "studio-13108",
+      "material": "PLA",
+      "series": "PLA Silk+",
+      "name": "钛灰色 (Titan Gray)",
+      "official_code": "13108",
+      "hex": "#5F6367",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#5F6367FF"
+      ]
+    },
+    {
+      "id": "studio-13404",
+      "material": "PLA",
+      "series": "PLA Silk+",
+      "name": "香槟色 (Champagne)",
+      "official_code": "13404",
+      "hex": "#F3CFB2",
+      "appearance": "silk",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F3CFB2FF"
+      ]
+    },
+    {
+      "id": "studio-13700",
+      "material": "PLA",
+      "series": "PLA Sparkle",
+      "name": "深蓝 (Royal Purple Sparkle)",
+      "official_code": "13700",
+      "hex": "#483D8B",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#483D8BFF"
+      ]
+    },
+    {
+      "id": "studio-13102",
+      "material": "PLA",
+      "series": "PLA Sparkle",
+      "name": "灰色 (Slate Gray Sparkle)",
+      "official_code": "13102",
+      "hex": "#8E9089",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#8E9089FF"
+      ]
+    },
+    {
+      "id": "studio-13200",
+      "material": "PLA",
+      "series": "PLA Sparkle",
+      "name": "红色 (Crimson Red Sparkle)",
+      "official_code": "13200",
+      "hex": "#792B36",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#792B36FF"
+      ]
+    },
+    {
+      "id": "studio-13501",
+      "material": "PLA",
+      "series": "PLA Sparkle",
+      "name": "绿色 (Alpine Green Sparkle)",
+      "official_code": "13501",
+      "hex": "#3F5443",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#3F5443FF"
+      ]
+    },
+    {
+      "id": "studio-13402",
+      "material": "PLA",
+      "series": "PLA Sparkle",
+      "name": "金色 (Classic Gold Sparkle)",
+      "official_code": "13402",
+      "hex": "#CEA629",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#CEA629FF"
+      ]
+    },
+    {
+      "id": "studio-13101",
+      "material": "PLA",
+      "series": "PLA Sparkle",
+      "name": "黑色 (Onyx Black Sparkle)",
+      "official_code": "13101",
+      "hex": "#2D2B28",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#2D2B28FF"
+      ]
+    },
+    {
+      "id": "studio-12200",
+      "material": "PLA",
+      "series": "PLA Tough",
+      "name": "朱砂红 (Vermilion Red)",
+      "official_code": "12200",
+      "hex": "#DD3C22",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#DD3C22FF"
+      ]
+    },
+    {
+      "id": "studio-12500",
+      "material": "PLA",
+      "series": "PLA Tough",
+      "name": "松绿 (Pine Green)",
+      "official_code": "12500",
+      "hex": "#00482B",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#00482BFF"
+      ]
+    },
+    {
+      "id": "studio-12300",
+      "material": "PLA",
+      "series": "PLA Tough",
+      "name": "橙色 (Orange)",
+      "official_code": "12300",
+      "hex": "#FF7F41",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FF7F41FF"
+      ]
+    },
+    {
+      "id": "studio-12600",
+      "material": "PLA",
+      "series": "PLA Tough",
+      "name": "浅蓝 (Light Blue)",
+      "official_code": "12600",
+      "hex": "#0085AD",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#0085ADFF"
+      ]
+    },
+    {
+      "id": "studio-12102",
+      "material": "PLA",
+      "series": "PLA Tough",
+      "name": "灰色 (Gray)",
+      "official_code": "12102",
+      "hex": "#515A6C",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#515A6CFF"
+      ]
+    },
+    {
+      "id": "studio-12100",
+      "material": "PLA",
+      "series": "PLA Tough",
+      "name": "白色 (White)",
+      "official_code": "12100",
+      "hex": "#F9F7F4",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F9F7F4FF"
+      ]
+    },
+    {
+      "id": "studio-12700",
+      "material": "PLA",
+      "series": "PLA Tough",
+      "name": "薰衣草紫 (Lavender Blue)",
+      "official_code": "12700",
+      "hex": "#6667AB",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#6667ABFF"
+      ]
+    },
+    {
+      "id": "studio-12103",
+      "material": "PLA",
+      "series": "PLA Tough",
+      "name": "银色 (Silver)",
+      "official_code": "12103",
+      "hex": "#898D8D",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#898D8DFF"
+      ]
+    },
+    {
+      "id": "studio-12400",
+      "material": "PLA",
+      "series": "PLA Tough",
+      "name": "黄色 (Yellow)",
+      "official_code": "12400",
+      "hex": "#FEDB00",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FEDB00FF"
+      ]
+    },
+    {
+      "id": "studio-12101",
+      "material": "PLA",
+      "series": "PLA Tough",
+      "name": "黑色 (Black)",
+      "official_code": "12101",
+      "hex": "#25282A",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#25282AFF"
+      ]
+    },
+    {
+      "id": "studio-12401",
+      "material": "PLA",
+      "series": "PLA Tough+",
+      "name": "亮黄色 (Yellow)",
+      "official_code": "12401",
+      "hex": "#F4D53F",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F4D53FFF"
+      ]
+    },
+    {
+      "id": "studio-12601",
+      "material": "PLA",
+      "series": "PLA Tough+",
+      "name": "天蓝色 (Cyan)",
+      "official_code": "12601",
+      "hex": "#009BD8",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#009BD8FF"
+      ]
+    },
+    {
+      "id": "studio-12301",
+      "material": "PLA",
+      "series": "PLA Tough+",
+      "name": "橙色 (Orange)",
+      "official_code": "12301",
+      "hex": "#DC3A27",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#DC3A27FF"
+      ]
+    },
+    {
+      "id": "studio-12105",
+      "material": "PLA",
+      "series": "PLA Tough+",
+      "name": "浅灰色 (Gray)",
+      "official_code": "12105",
+      "hex": "#AFB1AE",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#AFB1AEFF"
+      ]
+    },
+    {
+      "id": "studio-12107",
+      "material": "PLA",
+      "series": "PLA Tough+",
+      "name": "白色 (White)",
+      "official_code": "12107",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-12106",
+      "material": "PLA",
+      "series": "PLA Tough+",
+      "name": "银色 (Silver)",
+      "official_code": "12106",
+      "hex": "#959698",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#959698FF"
+      ]
+    },
+    {
+      "id": "studio-12104",
+      "material": "PLA",
+      "series": "PLA Tough+",
+      "name": "黑色 (Black)",
+      "official_code": "12104",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-13610",
+      "material": "PLA",
+      "series": "PLA Translucent",
+      "name": "冰蓝 (Ice Blue)",
+      "official_code": "13610",
+      "hex": "#B8CDE9",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#B8CDE980"
+      ]
+    },
+    {
+      "id": "studio-13211",
+      "material": "PLA",
+      "series": "PLA Translucent",
+      "name": "果冻粉 (Cherry Pink)",
+      "official_code": "13211",
+      "hex": "#F5B6CD",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F5B6CD80"
+      ]
+    },
+    {
+      "id": "studio-13510",
+      "material": "PLA",
+      "series": "PLA Translucent",
+      "name": "浅青玉 (Light Jade)",
+      "official_code": "13510",
+      "hex": "#96D8AF",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#96D8AF80"
+      ]
+    },
+    {
+      "id": "studio-13711",
+      "material": "PLA",
+      "series": "PLA Translucent",
+      "name": "紫罗兰 (Lavender)",
+      "official_code": "13711",
+      "hex": "#B8ACD6",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#B8ACD680"
+      ]
+    },
+    {
+      "id": "studio-13612",
+      "material": "PLA",
+      "series": "PLA Translucent",
+      "name": "蓝绿色 (Teal)",
+      "official_code": "13612",
+      "hex": "#009FA1",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#009FA180"
+      ]
+    },
+    {
+      "id": "studio-13301",
+      "material": "PLA",
+      "series": "PLA Translucent",
+      "name": "透明橙 (Orange)",
+      "official_code": "13301",
+      "hex": "#F74E02",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F74E0280"
+      ]
+    },
+    {
+      "id": "studio-13710",
+      "material": "PLA",
+      "series": "PLA Translucent",
+      "name": "透明紫 (Purple)",
+      "official_code": "13710",
+      "hex": "#8344B0",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#8344B080"
+      ]
+    },
+    {
+      "id": "studio-13210",
+      "material": "PLA",
+      "series": "PLA Translucent",
+      "name": "透明红 (Red)",
+      "official_code": "13210",
+      "hex": "#B50011",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#B5001180"
+      ]
+    },
+    {
+      "id": "studio-13611",
+      "material": "PLA",
+      "series": "PLA Translucent",
+      "name": "透明蓝 (Blue)",
+      "official_code": "13611",
+      "hex": "#0047BB",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#0047BB80"
+      ]
+    },
+    {
+      "id": "studio-13410",
+      "material": "PLA",
+      "series": "PLA Translucent",
+      "name": "黄水晶 (Mellow Yellow)",
+      "official_code": "13410",
+      "hex": "#F5DBAB",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F5DBAB80"
+      ]
+    },
+    {
+      "id": "studio-13106",
+      "material": "PLA",
+      "series": "PLA Wood",
+      "name": "白橡木 (White Oak)",
+      "official_code": "13106",
+      "hex": "#D6CCA3",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#D6CCA3FF"
+      ]
+    },
+    {
+      "id": "studio-13204",
+      "material": "PLA",
+      "series": "PLA Wood",
+      "name": "红木 (Rosewood)",
+      "official_code": "13204",
+      "hex": "#4C241C",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#4C241CFF"
+      ]
+    },
+    {
+      "id": "studio-13505",
+      "material": "PLA",
+      "series": "PLA Wood",
+      "name": "经典桦木 (Classic Birch)",
+      "official_code": "13505",
+      "hex": "#918669",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#918669FF"
+      ]
+    },
+    {
+      "id": "studio-13403",
+      "material": "PLA",
+      "series": "PLA Wood",
+      "name": "赭石黄 (Ochre Yellow)",
+      "official_code": "13403",
+      "hex": "#C98935",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#C98935FF"
+      ]
+    },
+    {
+      "id": "studio-13801",
+      "material": "PLA",
+      "series": "PLA Wood",
+      "name": "陶土褐 (Clay Brown)",
+      "official_code": "13801",
+      "hex": "#995F11",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#995F11FF"
+      ]
+    },
+    {
+      "id": "studio-13107",
+      "material": "PLA",
+      "series": "PLA Wood",
+      "name": "黑胡桃 (Black Walnut)",
+      "official_code": "13107",
+      "hex": "#4F3F24",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#4F3F24FF"
+      ]
+    },
+    {
+      "id": "studio-14200",
+      "material": "PLA",
+      "series": "PLA-CF",
+      "name": "勃艮第红 (Burgundy Red)",
+      "official_code": "14200",
+      "hex": "#951e23",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#951e23FF"
+      ]
+    },
+    {
+      "id": "studio-14500",
+      "material": "PLA",
+      "series": "PLA-CF",
+      "name": "抹茶绿 (Matcha Green)",
+      "official_code": "14500",
+      "hex": "#5c9748",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#5c9748FF"
+      ]
+    },
+    {
+      "id": "studio-14101",
+      "material": "PLA",
+      "series": "PLA-CF",
+      "name": "熔岩灰 (Lava Gray)",
+      "official_code": "14101",
+      "hex": "#4d5054",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#4d5054FF"
+      ]
+    },
+    {
+      "id": "studio-14600",
+      "material": "PLA",
+      "series": "PLA-CF",
+      "name": "牛仔蓝 (Jeans Blue)",
+      "official_code": "14600",
+      "hex": "#6e88bc",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#6e88bcFF"
+      ]
+    },
+    {
+      "id": "studio-14601",
+      "material": "PLA",
+      "series": "PLA-CF",
+      "name": "皇家蓝 (Royal Blue)",
+      "official_code": "14601",
+      "hex": "#2842AD",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#2842ADFF"
+      ]
+    },
+    {
+      "id": "studio-14700",
+      "material": "PLA",
+      "series": "PLA-CF",
+      "name": "鸢尾花紫 (Iris Purple)",
+      "official_code": "14700",
+      "hex": "#69398E",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#69398EFF"
+      ]
+    },
+    {
+      "id": "studio-14100",
+      "material": "PLA",
+      "series": "PLA-CF",
+      "name": "黑色 (Black)",
+      "official_code": "14100",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-73100",
+      "material": "PPA",
+      "series": "PPA-CF",
+      "name": "黑色 (Black)",
+      "official_code": "73100",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-76100",
+      "material": "PPS",
+      "series": "PPS-CF",
+      "name": "黑色 (Black)",
+      "official_code": "76100",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-66400",
+      "material": "PVA",
+      "series": "PVA",
+      "name": "透明浅黄色 (Clear)",
+      "official_code": "66400",
+      "hex": "#F0F1A8",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F0F1A880"
+      ]
+    },
+    {
+      "id": "studio-56401",
+      "material": "TPU",
+      "series": "TPU 75A (2.85mm)",
+      "name": "奶油黄 (Dark Ivory)",
+      "official_code": "56401",
+      "hex": "#f1e6b2",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#f1e6b2FF"
+      ]
+    },
+    {
+      "id": "studio-56600",
+      "material": "TPU",
+      "series": "TPU 75A (2.85mm)",
+      "name": "晴空蓝 (Cyan)",
+      "official_code": "56600",
+      "hex": "#00a3e1",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#00a3e1FF"
+      ]
+    },
+    {
+      "id": "studio-56400",
+      "material": "TPU",
+      "series": "TPU 75A (2.85mm)",
+      "name": "柠檬黄 (Lemon Yellow)",
+      "official_code": "56400",
+      "hex": "#fbdb65",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#fbdb65FF"
+      ]
+    },
+    {
+      "id": "studio-56500",
+      "material": "TPU",
+      "series": "TPU 75A (2.85mm)",
+      "name": "橄榄绿 (Dark Green)",
+      "official_code": "56500",
+      "hex": "#617354",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#617354FF"
+      ]
+    },
+    {
+      "id": "studio-56300",
+      "material": "TPU",
+      "series": "TPU 75A (2.85mm)",
+      "name": "橙色 (Mandarin Orange)",
+      "official_code": "56300",
+      "hex": "#ffa06a",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#ffa06aFF"
+      ]
+    },
+    {
+      "id": "studio-56701",
+      "material": "TPU",
+      "series": "TPU 75A (2.85mm)",
+      "name": "粉色 (Pink)",
+      "official_code": "56701",
+      "hex": "#fabbcb",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#fabbcbFF"
+      ]
+    },
+    {
+      "id": "studio-56700",
+      "material": "TPU",
+      "series": "TPU 75A (2.85mm)",
+      "name": "紫色 (Purple)",
+      "official_code": "56700",
+      "hex": "#ad96dc",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#ad96dcFF"
+      ]
+    },
+    {
+      "id": "studio-56200",
+      "material": "TPU",
+      "series": "TPU 75A (2.85mm)",
+      "name": "红色 (Red)",
+      "official_code": "56200",
+      "hex": "#e4002b",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#e4002bFF"
+      ]
+    },
+    {
+      "id": "studio-56501",
+      "material": "TPU",
+      "series": "TPU 75A (2.85mm)",
+      "name": "草绿色 (Grass Green)",
+      "official_code": "56501",
+      "hex": "#7ccc6c",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#7ccc6cFF"
+      ]
+    },
+    {
+      "id": "studio-56100",
+      "material": "TPU",
+      "series": "TPU 75A (2.85mm)",
+      "name": "黑色 (Black)",
+      "official_code": "56100",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-51305",
+      "material": "TPU",
+      "series": "TPU 85A",
+      "name": "暖橙色 (Neon Orange)",
+      "official_code": "51305",
+      "hex": "#F68B1B",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F68B1BFF"
+      ]
+    },
+    {
+      "id": "studio-51201",
+      "material": "TPU",
+      "series": "TPU 85A",
+      "name": "肤色 (Rose Beige/Flesh)",
+      "official_code": "51201",
+      "hex": "#F3CFB2",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F3CFB2FF"
+      ]
+    },
+    {
+      "id": "studio-51500",
+      "material": "TPU",
+      "series": "TPU 85A",
+      "name": "苍青色 (Light Cyan)",
+      "official_code": "51500",
+      "hex": "#C3E2D6",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#C3E2D6FF"
+      ]
+    },
+    {
+      "id": "studio-51501",
+      "material": "TPU",
+      "series": "TPU 85A",
+      "name": "苹果绿 (Lime Green)",
+      "official_code": "51501",
+      "hex": "#CDEA80",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#CDEA80FF"
+      ]
+    },
+    {
+      "id": "studio-51107",
+      "material": "TPU",
+      "series": "TPU 85A",
+      "name": "黑色 (Black)",
+      "official_code": "51107",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-51900",
+      "material": "TPU",
+      "series": "TPU 90A",
+      "name": "冰封蓝 (Frozen)",
+      "official_code": "51900",
+      "hex": "#40B6E4",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#40B6E4",
+        "#FFFFFF"
+      ],
+      "studio_rgba": [
+        "#40B6E4FF",
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-51700",
+      "material": "TPU",
+      "series": "TPU 90A",
+      "name": "果冻紫 (Grape Jelly)",
+      "official_code": "51700",
+      "hex": "#D6ABFF",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#D6ABFF80"
+      ]
+    },
+    {
+      "id": "studio-51601",
+      "material": "TPU",
+      "series": "TPU 90A",
+      "name": "水晶蓝 (Crystal Blue)",
+      "official_code": "51601",
+      "hex": "#7eb4e1",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#7eb4e180"
+      ]
+    },
+    {
+      "id": "studio-51106",
+      "material": "TPU",
+      "series": "TPU 90A",
+      "name": "水银色 (Quicksilver)",
+      "official_code": "51106",
+      "hex": "#9ea2a2",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#9ea2a2FF"
+      ]
+    },
+    {
+      "id": "studio-51105",
+      "material": "TPU",
+      "series": "TPU 90A",
+      "name": "白色 (White)",
+      "official_code": "51105",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-51800",
+      "material": "TPU",
+      "series": "TPU 90A",
+      "name": "皮革棕 (Cocoa Brown)",
+      "official_code": "51800",
+      "hex": "#5C4738",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#5C4738FF"
+      ]
+    },
+    {
+      "id": "studio-51901",
+      "material": "TPU",
+      "series": "TPU 90A",
+      "name": "西瓜红 (Blaze)",
+      "official_code": "51901",
+      "hex": "#D21B3C",
+      "appearance": "multicolor",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "component_hexes": [
+        "#D21B3C",
+        "#F1AAA8"
+      ],
+      "studio_rgba": [
+        "#D21B3CFF",
+        "#F1AAA8FF"
+      ]
+    },
+    {
+      "id": "studio-51103",
+      "material": "TPU",
+      "series": "TPU 90A",
+      "name": "黑色 (Black)",
+      "official_code": "51103",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-50100",
+      "material": "TPU",
+      "series": "TPU 95A",
+      "name": "白色 (White)",
+      "official_code": "50100",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-50101",
+      "material": "TPU",
+      "series": "TPU 95A",
+      "name": "黑色 (Black)",
+      "official_code": "50101",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-51101",
+      "material": "TPU",
+      "series": "TPU 95A HF",
+      "name": "灰色 (Gray)",
+      "official_code": "51101",
+      "hex": "#898D8D",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#898D8DFF"
+      ]
+    },
+    {
+      "id": "studio-51102",
+      "material": "TPU",
+      "series": "TPU 95A HF",
+      "name": "白色 (White)",
+      "official_code": "51102",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-51200",
+      "material": "TPU",
+      "series": "TPU 95A HF",
+      "name": "红色 (Red)",
+      "official_code": "51200",
+      "hex": "#C8102E",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#C8102EFF"
+      ]
+    },
+    {
+      "id": "TPU-95a_hf-blue",
+      "material": "TPU",
+      "series": "TPU 95A HF",
+      "name": "蓝色 (Blue)",
+      "official_code": "51600",
+      "hex": "#0072CE",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#0072CEFF"
+      ]
+    },
+    {
+      "id": "studio-51400",
+      "material": "TPU",
+      "series": "TPU 95A HF",
+      "name": "黄色 (Yellow)",
+      "official_code": "51400",
+      "hex": "#F3E600",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F3E600FF"
+      ]
+    },
+    {
+      "id": "TPU-95a_hf-black",
+      "material": "TPU",
+      "series": "TPU 95A HF",
+      "name": "黑色 (Black)",
+      "official_code": "51100",
+      "hex": "#101820",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#101820FF"
+      ]
+    },
+    {
+      "id": "studio-53102",
+      "material": "TPU",
+      "series": "TPU for AMS",
+      "name": "灰色 (Gray)",
+      "official_code": "53102",
+      "hex": "#939393",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#939393FF"
+      ]
+    },
+    {
+      "id": "studio-53100",
+      "material": "TPU",
+      "series": "TPU for AMS",
+      "name": "白色 (White)",
+      "official_code": "53100",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-53200",
+      "material": "TPU",
+      "series": "TPU for AMS",
+      "name": "红色 (Red)",
+      "official_code": "53200",
+      "hex": "#ED0000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#ED0000FF"
+      ]
+    },
+    {
+      "id": "studio-53500",
+      "material": "TPU",
+      "series": "TPU for AMS",
+      "name": "荧光绿 (Neon Green)",
+      "official_code": "53500",
+      "hex": "#90FF1A",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#90FF1AFF"
+      ]
+    },
+    {
+      "id": "studio-53600",
+      "material": "TPU",
+      "series": "TPU for AMS",
+      "name": "蓝色 (Blue)",
+      "official_code": "53600",
+      "hex": "#5898DD",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#5898DDFF"
+      ]
+    },
+    {
+      "id": "studio-53400",
+      "material": "TPU",
+      "series": "TPU for AMS",
+      "name": "黄色 (Yellow)",
+      "official_code": "53400",
+      "hex": "#F9EF41",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#F9EF41FF"
+      ]
+    },
+    {
+      "id": "studio-53101",
+      "material": "TPU",
+      "series": "TPU for AMS",
+      "name": "黑色 (Black)",
+      "official_code": "53101",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    },
+    {
+      "id": "studio-66100",
+      "material": "支撑材料",
+      "series": "Support for ABS",
+      "name": "白色 (White)",
+      "official_code": "66100",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-65500",
+      "material": "支撑材料",
+      "series": "Support for PA/PET",
+      "name": "绿色 (Green)",
+      "official_code": "65500",
+      "hex": "#C0DF16",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#C0DF16FF"
+      ]
+    },
+    {
+      "id": "studio-65104",
+      "material": "支撑材料",
+      "series": "Support for PLA",
+      "name": "白色 (White)",
+      "official_code": "65104",
+      "hex": "#FFFFFF",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#FFFFFFFF"
+      ]
+    },
+    {
+      "id": "studio-65102",
+      "material": "支撑材料",
+      "series": "Support for PLA/PETG",
+      "name": "半透明 (Nature)",
+      "official_code": "65102",
+      "hex": "#FFFFFF",
+      "appearance": "transparent",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#00000000"
+      ]
+    },
+    {
+      "id": "studio-65103",
+      "material": "支撑材料",
+      "series": "Support for PLA/PETG",
+      "name": "黑色 (Black)",
+      "official_code": "65103",
+      "hex": "#000000",
+      "appearance": "solid",
+      "code_type": "manufacturer_color_code",
+      "hex_source": "manufacturer_studio",
+      "studio_rgba": [
+        "#000000FF"
+      ]
+    }
+  ]
+}

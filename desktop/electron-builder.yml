@@ -1,0 +1,72 @@
+appId: com.filamentvault.desktop
+productName: 耗材库
+copyright: Copyright © 2026 FilamentVault Contributors
+
+directories:
+  buildResources: build
+  output: release
+
+files:
+  - src/**/*
+  - package.json
+
+# 将预编译好的 Go 后端静态二进制放入 Resources/bin，不打进 asar 以便直接拉起执行
+extraResources:
+  - from: resources/bin
+    to: bin
+    filter:
+      - "**/*"
+
+afterPack: scripts/after-pack.cjs
+
+mac:
+  category: public.app-category.utilities
+  icon: build/icon.icns
+  # 个人发布无苹果付费开发者证书：关闭官方签名与公证，由 after-pack 执行免费 ad-hoc 签名
+  identity: null
+  artifactName: FilamentVault-${version}-mac-${arch}.${ext}
+  target:
+    - target: dmg
+      arch:
+        - arm64
+
+dmg:
+  title: FilamentVault ${version}
+  artifactName: FilamentVault-${version}-mac-${arch}.${ext}
+  window:
+    width: 580
+    height: 400
+  contents:
+    - x: 165
+      y: 135
+      type: file
+    - x: 415
+      y: 135
+      type: link
+      path: /Applications
+    - x: 165
+      y: 285
+      type: file
+      path: guides/首次打开说明.pdf
+      name: 首次打开说明.pdf
+    - x: 415
+      y: 285
+      type: file
+      path: guides/First-Open-Guide.pdf
+      name: First-Open-Guide.pdf
+
+win:
+  icon: build/icon.ico
+  # 无微软付费代码签名证书时跳过可触发签名的可执行文件修改
+  signAndEditExecutable: false
+  artifactName: FilamentVault-${version}-win-${arch}.${ext}
+  # 将中英文首次打开说明直接放入 Windows ZIP 根目录，解压即见
+  extraFiles:
+    - from: guides
+      to: .
+      filter:
+        - "*.pdf"
+  target:
+    - target: zip
+      arch:
+        - x64

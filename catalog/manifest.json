@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "version": "2026.12.04.1",
+  "updated_at": "2026-12-04T08:37:30Z",
+  "brands": [
+    {
+      "slug": "bambu-lab",
+      "brand": "Bambu Lab",
+      "file": "brands/bambu-lab.json",
+      "count": 343,
+      "version": "2026.12.04.1"
+    },
+    {
+      "slug": "r3d",
+      "brand": "R3D",
+      "file": "brands/r3d.json",
+      "count": 230,
+      "version": "2026.12.04"
+    },
+    {
+      "slug": "esun",
+      "brand": "eSUN / 易生",
+      "file": "brands/esun.json",
+      "count": 843,
+      "version": "2026.12.04.1"
+    },
+    {
+      "slug": "polymaker",
+      "brand": "Polymaker",
+      "file": "brands/polymaker.json",
+      "count": 794,
+      "version": "2026.12.04.1"
+    },
+    {
+      "slug": "sunlu",
+      "brand": "SUNLU / 三绿",
+      "file": "brands/sunlu.json",
+      "count": 405,
+      "version": "2026.12.04.1"
+    },
+    {
+      "slug": "tinmorry",
+      "brand": "TINMORRY / 天瑞",
+      "file": "brands/tinmorry.json",
+      "count": 113,
+      "version": "2026.12.04.1"
+    }
+  ]
+}

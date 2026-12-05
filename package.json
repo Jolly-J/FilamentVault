@@ -1,0 +1,17 @@
+{
+  "name": "filament-vault",
+  "private": true,
+  "description": "耗材库 · 个人 3D 打印耗材全栈管理应用",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "pnpm --dir frontend dev",
+    "dev:api": "node scripts/dev.mjs --api-only",
+    "build": "pnpm --dir frontend build",
+    "typecheck": "pnpm --dir frontend typecheck",
+    "test": "cd backend && go test -v ./...",
+    "desktop:install": "pnpm --dir desktop install",
+    "desktop:start": "pnpm --dir desktop start",
+    "desktop:build:mac": "pnpm --dir desktop package:mac",
+    "desktop:build:win": "pnpm --dir desktop package:win"
+  }
+}
