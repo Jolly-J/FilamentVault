@@ -6,6 +6,7 @@
 import { useEffect, useRef } from 'react';
 import { RefreshCw, WifiOff } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion, type Variants } from 'motion/react';
+import { AccessoryProvider } from '@/app/AccessoryContext';
 import { AppShell } from '@/app/AppShell';
 import { I18nProvider, useI18n } from '@/i18n/I18nContext';
 import { ThemeProvider } from '@/app/ThemeContext';
@@ -14,8 +15,13 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { GlassSurface } from '@/components/GlassSurface';
 import { Button } from '@/components/ui/button';
 import { Toaster } from '@/components/ui/toast';
+import { AccessoryDetailDrawer } from '@/features/accessories/AccessoryDetailDrawer';
+import { AccessoryFormModal } from '@/features/accessories/AccessoryFormModal';
+import { AccessoryRestockModal } from '@/features/accessories/AccessoryRestockModal';
+import { AccessoryStockAdjuster } from '@/features/accessories/AccessoryStockAdjuster';
 import { FilamentDetailDrawer } from '@/features/filaments/FilamentDetailDrawer';
 import { FilamentFormModal } from '@/features/filaments/FilamentFormModal';
+import { AccessoriesPage } from '@/pages/AccessoriesPage';
 import { LibraryPage } from '@/pages/LibraryPage';
 import { OverviewPage } from '@/pages/OverviewPage';
 import { SettingsPage } from '@/pages/SettingsPage';
@@ -26,8 +32,9 @@ import { EASE_OUT_FAST, SPRING_GENTLE } from '@/utils/motionPresets';
 const TAB_ORDER: Record<NavTab, number> = {
   overview: 0,
   library: 1,
-  stats: 2,
-  settings: 3,
+  accessories: 2,
+  stats: 3,
+  settings: 4,
 };
 
 /** 行业通用的 Shared Axis（共享轴）纯 GPU 过渡：仅驱动 opacity 与 transform，零重排开销且无空白闪烁。 */
@@ -124,6 +131,7 @@ function VaultWorkspace() {
               >
                 {activeTab === 'overview' && <OverviewPage />}
                 {activeTab === 'library' && <LibraryPage />}
+                {activeTab === 'accessories' && <AccessoriesPage />}
                 {activeTab === 'stats' && <StatsPage />}
                 {activeTab === 'settings' && <SettingsPage />}
               </motion.div>
@@ -134,6 +142,10 @@ function VaultWorkspace() {
 
       <FilamentDetailDrawer />
       <FilamentFormModal />
+      <AccessoryDetailDrawer />
+      <AccessoryFormModal />
+      <AccessoryRestockModal />
+      <AccessoryStockAdjuster />
 
       <ConfirmDialog
         open={confirmRequest !== null}
@@ -158,7 +170,9 @@ export function App() {
       <I18nProvider>
         <ThemeProvider>
           <VaultProvider>
-            <VaultWorkspace />
+            <AccessoryProvider>
+              <VaultWorkspace />
+            </AccessoryProvider>
           </VaultProvider>
         </ThemeProvider>
       </I18nProvider>

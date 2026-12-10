@@ -29,4 +29,17 @@ export const statsEn = {
   statsDistEmpty: 'No in-stock data yet',
   statsDistSpecsCount: '{count} {count|spec|specs}',
   statsDistSpoolsPct: '{spools} {spools|roll|rolls} ({pct}%)',
+
+  statsTabFilament: 'Filaments',
+  statsTabAccessories: 'Accessories',
+  statsCombinedTotal: 'Combined 3D Printing Spend: {total} (Filaments {filament} + Hardware {accessory})',
+  statsAccDistCatTitle: 'Hardware Category Breakdown',
+  statsAccDistCatSub: 'Tracked item varieties and spend by accessory category',
+  statsAccDistLocTitle: 'Storage Bin Distribution',
+  statsAccDistLocSub: 'Items organized across bins and drawers',
+  statsAccLowStockTitle: 'Restock Watchlist',
+  statsAccLowStockSub: 'Items at or below alert threshold',
+  statsAccLowStockEmpty: 'All accessories are sufficiently stocked',
+  statsAccGoLibrary: 'Open Accessories',
+  statsAccCatPct: '{items} {items|item|items} ({spend})',
 } as const;

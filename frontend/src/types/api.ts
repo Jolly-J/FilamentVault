@@ -14,6 +14,7 @@ export interface ApiResponse<T> {
 /** GET /api/v1/health 响应数据体。 */
 export interface HealthStatus {
   app_name: string;
+  version?: string;
   status: 'ok' | 'degraded';
   database: 'connected' | 'disconnected';
   timestamp: string;
@@ -116,7 +117,7 @@ export interface VaultStats {
 }
 
 export type ThemeMode = 'system' | 'light' | 'dark';
-export type NavTab = 'overview' | 'library' | 'stats' | 'settings';
+export type NavTab = 'overview' | 'library' | 'accessories' | 'stats' | 'settings';
 export type OverviewViewMode =
   | 'cards'
   | 'color_groups'

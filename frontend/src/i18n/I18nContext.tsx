@@ -5,6 +5,8 @@
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
+  displayAccessoryCategory,
+  displayAccessoryUnit,
   displayAppearance,
   displayBrand,
   displayChannel,
@@ -49,6 +51,8 @@ interface I18nContextValue {
   labelPackaging: (value: string) => string;
   labelAppearance: (value: string) => string;
   labelColorName: (value: string) => string;
+  labelAccessoryCategory: (value: string) => string;
+  labelAccessoryUnit: (value: string) => string;
 }
 
 const I18nContext = createContext<I18nContextValue | null>(null);
@@ -193,6 +197,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       labelPackaging: (v) => displayPackaging(v, locale),
       labelAppearance: (v) => displayAppearance(v, locale),
       labelColorName: (v) => displayColorName(v, locale),
+      labelAccessoryCategory: (v) => displayAccessoryCategory(v, locale),
+      labelAccessoryUnit: (v) => displayAccessoryUnit(v, locale),
     }),
     [
       localePreference,

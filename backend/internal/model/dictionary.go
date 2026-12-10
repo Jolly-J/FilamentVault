@@ -33,6 +33,7 @@ type CreateOptionRequest struct {
 // HealthStatus 表示健康检查接口返回的服务与数据库状态。
 type HealthStatus struct {
 	AppName   string `json:"app_name"`
+	Version   string `json:"version"`
 	Status    string `json:"status"`
 	Database  string `json:"database"`
 	Timestamp string `json:"timestamp"`

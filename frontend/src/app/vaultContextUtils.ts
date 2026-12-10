@@ -9,7 +9,7 @@ import type { LibraryViewMode, NavTab } from '@/types/api';
 
 export const TAB_STORAGE_KEY = 'filament_vault_active_tab';
 
-const VALID_TABS: ReadonlySet<NavTab> = new Set(['overview', 'library', 'stats', 'settings']);
+const VALID_TABS: ReadonlySet<NavTab> = new Set(['overview', 'library', 'accessories', 'stats', 'settings']);
 
 /** 解析初始导航页签与耗材库子视图，兼容历史 #purchases 路径自动切入「采购流水」。 */
 export function getInitialNavState(): { tab: NavTab; libraryView: LibraryViewMode } {

@@ -212,10 +212,13 @@ func writeServiceError(c *gin.Context, err error) {
 	case errors.Is(err, repository.ErrSpecNotFound),
 		errors.Is(err, repository.ErrBatchNotFound),
 		errors.Is(err, repository.ErrOptionNotFound),
-		errors.Is(err, repository.ErrCatalogColorNotFound):
+		errors.Is(err, repository.ErrCatalogColorNotFound),
+		errors.Is(err, repository.ErrAccessoryNotFound),
+		errors.Is(err, repository.ErrAccessoryBatchNotFound):
 		c.JSON(http.StatusNotFound, model.NewErrorResponse(model.CodeNotFound, err.Error()))
 	case errors.Is(err, repository.ErrNoUnopenedSpool),
 		errors.Is(err, repository.ErrNoAvailableSpools),
+		errors.Is(err, repository.ErrNegativeStock),
 		errors.Is(err, service.ErrDockerLanUnsupported):
 		c.JSON(http.StatusConflict, model.NewErrorResponse(model.CodeStateConflict, err.Error()))
 	default:

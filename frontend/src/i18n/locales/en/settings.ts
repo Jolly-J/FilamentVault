@@ -123,7 +123,7 @@ export const settingsEn = {
   hierarchyRemoveAria: 'Remove {value}',
 
   dataTitle: 'Data & Backup',
-  dataSummaryPrefix: '{specs} {specs|spec|specs} · {batches} purchase {batches|batch|batches} · ',
+  dataSummaryPrefix: '{specs} filament {specs|spec|specs} · {batches} filament {batches|batch|batches} · {accItems} {accItems|accessory|accessories} · {accBatches} hardware {accBatches|order|orders} · ',
   dataStorageSqlite: 'Persisted in local SQLite database',
   dataStorageLocal: 'Stored in browser localStorage',
   dataExportBtn: 'Export JSON Backup',

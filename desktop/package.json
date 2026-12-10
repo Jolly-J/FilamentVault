@@ -1,6 +1,6 @@
 {
   "name": "filament-vault-desktop",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "耗材库 · Electron 桌面客户端薄壳（内置 Go 后端与 React 前端）",
   "author": "耗材库",

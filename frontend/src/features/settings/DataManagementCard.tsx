@@ -1,20 +1,30 @@
 /**
- * 文件职责：设置页数据管理卡片，支持导出当前全部耗材与批次 JSON 备份，离线演示态支持恢复初始示例。
+ * 文件职责：设置页数据管理卡片，支持导出全量耗材与配件 JSON 备份，离线演示态支持同步重置初始示例。
  * 所属模块：frontend/src/features/settings
- * 依赖边界：复用 VaultContext、GlassSurface 与 shadcn Button。
+ * 依赖边界：复用 VaultContext、AccessoryContext、GlassSurface 与 shadcn Button。
  */
 import { Download, RotateCcw } from 'lucide-react';
+import { useAccessories } from '@/app/AccessoryContext';
+import { useVault } from '@/app/VaultContext';
 import { GlassSurface } from '@/components/GlassSurface';
 import { Button } from '@/components/ui/button';
-import { useVault } from '@/app/VaultContext';
 import { useI18n } from '@/i18n/I18nContext';
 
 export function DataManagementCard() {
   const { data, backendConnected, requestConfirm, resetAllToSeed } = useVault();
+  const { data: accData, resetDemoAccessories } = useAccessories();
   const { t } = useI18n();
 
   const handleExport = () => {
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const payload = {
+      schema_version: 2,
+      app_version: '0.2.0',
+      exported_at: new Date().toISOString(),
+      ...data,
+      accessory_items: accData.items,
+      accessory_batches: accData.batches,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -28,7 +38,12 @@ export function DataManagementCard() {
       <div>
         <h2 className="text-base font-semibold">{t('dataTitle')}</h2>
         <p className="mt-0.5 text-xs text-muted-foreground">
-          {t('dataSummaryPrefix', { specs: data.specs.length, batches: data.batches.length })}
+          {t('dataSummaryPrefix', {
+            specs: data.specs.length,
+            batches: data.batches.length,
+            accItems: accData.items.length,
+            accBatches: accData.batches.length,
+          })}
           {backendConnected ? t('dataStorageSqlite') : t('dataStorageLocal')}
         </p>
       </div>
@@ -47,7 +62,10 @@ export function DataManagementCard() {
                 title: t('dataResetTitle'),
                 description: t('dataResetDesc'),
                 confirmLabel: t('dataResetConfirm'),
-                onConfirm: resetAllToSeed,
+                onConfirm: () => {
+                  resetAllToSeed();
+                  resetDemoAccessories();
+                },
               })
             }
           >

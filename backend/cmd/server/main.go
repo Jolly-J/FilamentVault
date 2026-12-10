@@ -43,11 +43,13 @@ func main() {
 	// 按 Repository → Service → Handler → Router 顺序装配全部业务域。
 	healthRepo := repository.NewHealthRepository(db)
 	vaultRepo := repository.NewVaultRepository(db)
+	accessoryRepo := repository.NewAccessoryRepository(db)
 	catalogRepo := repository.NewCatalogRepository(db)
 	settingsRepo := repository.NewSettingsRepository(db)
 
 	healthSvc := service.NewHealthService(healthRepo)
 	vaultSvc := service.NewVaultService(vaultRepo)
+	accessorySvc := service.NewAccessoryService(accessoryRepo)
 	catalogSvc := service.NewCatalogService(catalogRepo, settingsRepo)
 
 	// 从持久化配置恢复桌面便携版的局域网访问开关（默认关闭）。
@@ -59,10 +61,11 @@ func main() {
 	// 使用延迟初始化包装保证 RuntimeService 拿到真实 manager，避免路由初始化循环依赖。
 	rtAdapter := &lazyRuntimeService{}
 	engine := router.New(cfg, router.Handlers{
-		Health:  handler.NewHealthHandler(healthSvc),
-		Vault:   handler.NewVaultHandler(vaultSvc),
-		Catalog: handler.NewCatalogHandler(catalogSvc),
-		Runtime: handler.NewRuntimeHandler(rtAdapter),
+		Health:    handler.NewHealthHandler(healthSvc),
+		Vault:     handler.NewVaultHandler(vaultSvc),
+		Accessory: handler.NewAccessoryHandler(accessorySvc),
+		Catalog:   handler.NewCatalogHandler(catalogSvc),
+		Runtime:   handler.NewRuntimeHandler(rtAdapter),
 	})
 
 	manager := runtime.NewServerManager(cfg, engine)

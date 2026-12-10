@@ -16,10 +16,11 @@ import (
 
 // Handlers 聚合各业务域控制器，便于路由层统一注入。
 type Handlers struct {
-	Health  *handler.HealthHandler
-	Vault   *handler.VaultHandler
-	Catalog *handler.CatalogHandler
-	Runtime *handler.RuntimeHandler
+	Health    *handler.HealthHandler
+	Vault     *handler.VaultHandler
+	Accessory *handler.AccessoryHandler
+	Catalog   *handler.CatalogHandler
+	Runtime   *handler.RuntimeHandler
 }
 
 // New 创建并配置 Gin 路由引擎。
@@ -45,6 +46,17 @@ func New(cfg config.Config, handlers Handlers) *gin.Engine {
 		v1.DELETE("/batches/:id", handlers.Vault.DeleteBatch)
 		v1.POST("/options", handlers.Vault.AddOption)
 		v1.DELETE("/options/:id", handlers.Vault.DeleteOption)
+
+		if handlers.Accessory != nil {
+			v1.GET("/accessories/snapshot", handlers.Accessory.GetSnapshot)
+			v1.POST("/accessories", handlers.Accessory.CreateItem)
+			v1.PUT("/accessories/:id", handlers.Accessory.UpdateItem)
+			v1.POST("/accessories/:id/adjust-stock", handlers.Accessory.AdjustStock)
+			v1.POST("/accessories/batch-delete", handlers.Accessory.DeleteItems)
+			v1.POST("/accessories/batches", handlers.Accessory.AddBatch)
+			v1.PUT("/accessories/batches/:id", handlers.Accessory.UpdateBatch)
+			v1.DELETE("/accessories/batches/:id", handlers.Accessory.DeleteBatch)
+		}
 
 		v1.GET("/catalog", handlers.Catalog.GetState)
 		v1.POST("/catalog/check", handlers.Catalog.CheckRemote)

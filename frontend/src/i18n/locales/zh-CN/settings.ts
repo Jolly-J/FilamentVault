@@ -123,7 +123,7 @@ export const settingsZhCN = {
   hierarchyRemoveAria: '移除 {value}',
 
   dataTitle: '数据管理与备份',
-  dataSummaryPrefix: '当前共 {specs} 种规格、{batches} 笔采购批次，',
+  dataSummaryPrefix: '当前共 {specs} 种耗材、{batches} 笔线材批次、{accItems} 种配件与 {accBatches} 笔配件采购，',
   dataStorageSqlite: '实时持久化保存至 SQLite 数据库',
   dataStorageLocal: '实时保存于浏览器本地存储',
   dataExportBtn: '导出 JSON 备份',

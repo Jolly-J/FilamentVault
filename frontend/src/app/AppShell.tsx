@@ -4,8 +4,9 @@
  * 依赖边界：仅负责导航外观与视口布局编排，页面内容通过 children 注入。
  */
 import type { ReactNode } from 'react';
-import { BarChart3, Home, Layers, Plus, Settings } from 'lucide-react';
+import { BarChart3, Home, Layers, Plus, Settings, Wrench } from 'lucide-react';
 import { motion } from 'motion/react';
+import { useAccessories } from '@/app/AccessoryContext';
 import { useVault } from '@/app/VaultContext';
 import { SpringNumber } from '@/components/MotionPrimitives';
 import { Button } from '@/components/ui/button';
@@ -24,6 +25,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { id: 'overview', labelKey: 'navOverview', icon: Home },
   { id: 'library', labelKey: 'navLibrary', icon: Layers },
+  { id: 'accessories', labelKey: 'navAccessories', icon: Wrench },
   { id: 'stats', labelKey: 'navStats', icon: BarChart3 },
   { id: 'settings', labelKey: 'navSettings', icon: Settings },
 ];
@@ -35,6 +37,7 @@ const isMacDesktop =
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { activeTab, setActiveTab, stats, openCreateModal } = useVault();
+  const { stats: accStats, openCreateModal: openCreateAccessoryModal } = useAccessories();
   const { t } = useI18n();
 
   return (
@@ -107,6 +110,19 @@ export function AppShell({ children }: { children: ReactNode }) {
               <SpringNumber value={stats.in_stock_colors} suffix={t('unitColorSuffix')} />
             </span>
           </div>
+          <div className="mt-1.5 flex items-center justify-between border-t border-border/40 pt-1.5 text-muted-foreground">
+            <span>{t('sidebarAccessories')}</span>
+            <span className="font-medium text-foreground">
+              <SpringNumber value={accStats.in_stock_items} suffix={t('unitItemSuffix')} />
+            </span>
+          </div>
+          {accStats.low_stock_items + accStats.out_of_stock_items > 0 && (
+            <p className="mt-1 text-right text-[10px] font-medium text-amber-600 dark:text-amber-400">
+              {t('sidebarLowStockBadge', {
+                count: accStats.low_stock_items + accStats.out_of_stock_items,
+              })}
+            </p>
+          )}
         </div>
       </aside>
 
@@ -128,8 +144,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
           <Button
             size="icon"
-            onClick={openCreateModal}
-            aria-label={t('addFilamentBtn')}
+            onClick={activeTab === 'accessories' ? openCreateAccessoryModal : openCreateModal}
+            aria-label={activeTab === 'accessories' ? t('accAddBtn') : t('addFilamentBtn')}
             className={cn(isMacDesktop && 'desktop-no-drag')}
           >
             <Plus className="h-5 w-5" />

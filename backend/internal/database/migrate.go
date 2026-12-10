@@ -10,8 +10,16 @@ import (
 	"strings"
 )
 
+// currentSchemaVersion 表示当前后端支持的数据库结构版本（v1 为原线材库，v2 增量加入配件库）。
+const currentSchemaVersion = 2
+
 // Migrate 执行核心表结构初始化、旧表结构升级与默认数据写入（完全幂等，重复启动安全）。
 func Migrate(db *sql.DB) error {
+	// 若检测到存在旧版表结构且版本低于目标版本，必须在开启迁移事务之前用 VACUUM INTO 生成一致性备份。
+	if err := backupBeforeSchemaUpgrade(db, currentSchemaVersion); err != nil {
+		return err
+	}
+
 	statements := []string{
 		// 1. 耗材规格表：材质与产品系列独立存储。
 		`CREATE TABLE IF NOT EXISTS filament_specs (
@@ -92,6 +100,41 @@ func Migrate(db *sql.DB) error {
 			value      TEXT NOT NULL,
 			updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
 		);`,
+
+		// 6. 五金/配件规格档案表（v0.2.0 新增，独立于线材表，对旧表零侵入）。
+		`CREATE TABLE IF NOT EXISTS accessory_items (
+			id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+			category            TEXT    NOT NULL,
+			name                TEXT    NOT NULL,
+			spec_size           TEXT    NOT NULL DEFAULT '',
+			material_finish     TEXT    NOT NULL DEFAULT '',
+			unit                TEXT    NOT NULL DEFAULT '颗',
+			quantity            INTEGER NOT NULL DEFAULT 0 CHECK (quantity >= 0),
+			low_stock_threshold INTEGER NOT NULL DEFAULT 0 CHECK (low_stock_threshold >= 0),
+			location            TEXT    NOT NULL DEFAULT '',
+			purchase_url        TEXT    NOT NULL DEFAULT '',
+			notes               TEXT    NOT NULL DEFAULT '',
+			created_at          TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+			updated_at          TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+		);`,
+		`CREATE INDEX IF NOT EXISTS idx_accessory_items_category ON accessory_items (category, location);`,
+
+		// 7. 五金/配件采购补货记录表（记录整单总价，编辑/删除历史账单不反向变动当前库存）。
+		`CREATE TABLE IF NOT EXISTS accessory_batches (
+			id            INTEGER PRIMARY KEY AUTOINCREMENT,
+			item_id       INTEGER NOT NULL,
+			purchase_date TEXT    NOT NULL DEFAULT '',
+			channel       TEXT    NOT NULL DEFAULT '',
+			quantity      INTEGER NOT NULL CHECK (quantity > 0),
+			total_price   REAL,
+			currency      TEXT    NOT NULL DEFAULT 'CNY',
+			notes         TEXT    NOT NULL DEFAULT '',
+			created_at    TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+			updated_at    TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+			FOREIGN KEY (item_id) REFERENCES accessory_items(id) ON DELETE CASCADE
+		);`,
+		`CREATE INDEX IF NOT EXISTS idx_accessory_batches_item ON accessory_batches (item_id);`,
+		`CREATE INDEX IF NOT EXISTS idx_accessory_batches_date ON accessory_batches (purchase_date DESC);`,
 	}
 
 	tx, err := db.Begin()
@@ -118,6 +161,9 @@ func Migrate(db *sql.DB) error {
 		return err
 	}
 	if err := seedEmbeddedCatalog(tx); err != nil {
+		return err
+	}
+	if err := recordSchemaVersion(tx, currentSchemaVersion); err != nil {
 		return err
 	}
 

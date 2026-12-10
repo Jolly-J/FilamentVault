@@ -1,0 +1,132 @@
+/**
+ * 文件职责：配件库网格卡片，醒目呈现规格尺寸、收纳位置、库存状态与快捷 -1/补货操作。
+ * 所属模块：frontend/src/features/accessories
+ * 依赖边界：复用 GlassSurface、AccessoryCategoryIcon、Badge、Button 与 useI18n。
+ */
+import { MapPin, Minus, Plus, SlidersHorizontal } from 'lucide-react';
+import { motion } from 'motion/react';
+import { GlassSurface } from '@/components/GlassSurface';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { AccessoryCategoryIcon } from '@/features/accessories/AccessoryCategoryIcon';
+import { useI18n } from '@/i18n/I18nContext';
+import type { AccessoryItemSummary } from '@/types/accessory';
+import { SPRING_SNAPPY } from '@/utils/motionPresets';
+
+export interface AccessoryCardProps {
+  summary: AccessoryItemSummary;
+  onSelect: (itemId: number) => void;
+  onQuickMinus: (itemId: number) => void;
+  onAdjust: (itemId: number) => void;
+  onRestock: (itemId: number) => void;
+}
+
+export function AccessoryCard({
+  summary,
+  onSelect,
+  onQuickMinus,
+  onAdjust,
+  onRestock,
+}: AccessoryCardProps) {
+  const { t, formatPrice, labelAccessoryCategory, labelAccessoryUnit } = useI18n();
+  const { item, status, latest_unit_price } = summary;
+  const unitLabel = labelAccessoryUnit(item.unit);
+
+  return (
+    <motion.div layout="position" transition={SPRING_SNAPPY}>
+      <GlassSurface
+        variant="card"
+        className="flex h-full flex-col justify-between gap-3 p-4 transition-colors hover:ring-1 hover:ring-primary/30"
+      >
+        <button
+          type="button"
+          onClick={() => onSelect(item.id)}
+          className="flex flex-col gap-2.5 text-left"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <AccessoryCategoryIcon category={item.category} size="md" />
+            {status === 'out_of_stock' ? (
+              <Badge variant="destructive" className="text-[10px]">
+                {t('accStatusBadgeOut')}
+              </Badge>
+            ) : status === 'low_stock' ? (
+              <Badge variant="outline" className="border-amber-500/50 text-[10px] text-amber-600 dark:text-amber-400">
+                {t('accStatusBadgeLow', { threshold: item.low_stock_threshold })}
+              </Badge>
+            ) : (
+              <Badge variant="secondary" className="text-[10px]">
+                {labelAccessoryCategory(item.category)}
+              </Badge>
+            )}
+          </div>
+
+          <div className="min-w-0">
+            {item.spec_size && (
+              <p className="truncate font-mono text-sm font-bold tracking-tight text-primary">
+                {item.spec_size}
+              </p>
+            )}
+            <p className="truncate text-sm font-semibold">{item.name}</p>
+            <p className="mt-0.5 truncate text-xs text-muted-foreground">
+              {item.material_finish || labelAccessoryCategory(item.category)}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+            <span className="inline-flex items-center gap-1 rounded-md bg-muted/70 px-1.5 py-0.5 font-medium text-foreground/85">
+              <MapPin className="h-3 w-3 text-primary/80" />
+              {item.location || t('accNoLocation')}
+            </span>
+            {latest_unit_price !== null && (
+              <span className="tabular-nums">
+                {t('accUnitPriceFmt', { price: formatPrice(latest_unit_price), unit: unitLabel })}
+              </span>
+            )}
+          </div>
+        </button>
+
+        <div className="flex items-center justify-between gap-2 border-t border-border/50 pt-2.5">
+          <button
+            type="button"
+            onClick={() => onSelect(item.id)}
+            className="text-left"
+          >
+            <span className="text-lg font-bold tabular-nums">{item.quantity}</span>
+            <span className="ml-1 text-xs text-muted-foreground">{unitLabel}</span>
+          </button>
+
+          <div className="flex items-center gap-1">
+            <Button
+              size="icon"
+              variant="outline"
+              className="h-7 w-7"
+              disabled={item.quantity <= 0}
+              title={t('accQuickMinusOne')}
+              onClick={() => onQuickMinus(item.id)}
+            >
+              <Minus className="h-3.5 w-3.5" />
+            </Button>
+            <Button
+              size="icon"
+              variant="outline"
+              className="h-7 w-7"
+              title={t('accQuickAdjust')}
+              onClick={() => onAdjust(item.id)}
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+            </Button>
+            <Button
+              size="icon"
+              variant="secondary"
+              className="h-7 w-7"
+              title={t('accQuickRestock')}
+              onClick={() => onRestock(item.id)}
+            >
+              <Plus className="h-3.5 w-3.5" />
+            </Button>
+          </div>
+        </div>
+      </GlassSurface>
+    </motion.div>
+  );
+}

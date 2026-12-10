@@ -4,6 +4,7 @@
  * 依赖边界：仅依赖 zh-CN 键名类型与本目录下 5 个英文词条文件。
  */
 import type { TranslationBundle } from '@/i18n/locales/zh-CN';
+import { accessoriesEn } from '@/i18n/locales/en/accessories';
 import { commonEn } from '@/i18n/locales/en/common';
 import { filamentsEn } from '@/i18n/locales/en/filaments';
 import { purchasesEn } from '@/i18n/locales/en/purchases';
@@ -14,6 +15,7 @@ export const enMessages = {
   ...commonEn,
   ...filamentsEn,
   ...purchasesEn,
+  ...accessoriesEn,
   ...statsEn,
   ...settingsEn,
 } satisfies TranslationBundle;

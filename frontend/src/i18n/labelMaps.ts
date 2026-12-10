@@ -50,6 +50,29 @@ const PACKAGING_EN: Record<string, string> = {
   '无盘装（Refill）': 'Refill',
 };
 
+const ACCESSORY_CATEGORY_EN: Record<string, string> = {
+  螺丝与紧固件: 'Screws & Fasteners',
+  热熔螺母: 'Heat-Set Inserts',
+  磁铁: 'Magnets',
+  轴承与机械件: 'Bearings & Hardware',
+  电子与功能件: 'Electronics & Kits',
+  打印易损件: 'Printer Consumables',
+  辅助耗材与工具: 'Tools & Supplies',
+  其他: 'Other',
+};
+
+const ACCESSORY_UNIT_EN: Record<string, string> = {
+  颗: 'pcs',
+  个: 'pcs',
+  根: 'rods',
+  米: 'm',
+  盒: 'boxes',
+  套: 'sets',
+  支: 'tubes',
+  瓶: 'btls',
+  包: 'packs',
+};
+
 const APPEARANCE_ZH: Record<string, string> = {
   solid: '标准',
   matte: '哑光',
@@ -213,6 +236,18 @@ export function displayColorName(name: string, locale: LocaleCode): string {
   return trimmed;
 }
 
+/** 映射配件分类显示名。 */
+export function displayAccessoryCategory(value: string, locale: LocaleCode): string {
+  if (!value || locale === 'zh-CN') return value;
+  return ACCESSORY_CATEGORY_EN[value] ?? value;
+}
+
+/** 映射配件单位显示名。 */
+export function displayAccessoryUnit(value: string, locale: LocaleCode): string {
+  if (!value || locale === 'zh-CN') return value;
+  return ACCESSORY_UNIT_EN[value] ?? value;
+}
+
 /** 返回某个字段值在中英双语下可能用于搜索匹配的所有关键词，提升英文筛选命中率。 */
 export function getSearchableAliases(value: string): string {
   if (!value) return '';
@@ -224,6 +259,8 @@ export function getSearchableAliases(value: string): string {
     BRAND_EN[value],
     CHANNEL_EN[value],
     PACKAGING_EN[value],
+    ACCESSORY_CATEGORY_EN[value],
+    ACCESSORY_UNIT_EN[value],
     QUICK_COLOR_EN[value],
   ].filter(Boolean);
   return extras.length > 0 ? `${value} ${extras.join(' ')}` : value;

@@ -29,4 +29,17 @@ export const statsZhCN = {
   statsDistEmpty: '暂无在库数据',
   statsDistSpecsCount: '{count} 规格',
   statsDistSpoolsPct: '{spools} 卷（{pct}%）',
+
+  statsTabFilament: '打印线材',
+  statsTabAccessories: '五金配件',
+  statsCombinedTotal: '3D 打印总花销：{total}（线材 {filament} + 配件 {accessory}）',
+  statsAccDistCatTitle: '配件分类分布',
+  statsAccDistCatSub: '按五金与工具分类统计当前品种数与支出占比',
+  statsAccDistLocTitle: '收纳位置分布',
+  statsAccDistLocSub: '各零件盒与抽屉的存放品种及库存分布',
+  statsAccLowStockTitle: '待补货预警清单',
+  statsAccLowStockSub: '当前库存已低于预设阈值或已缺货的配件',
+  statsAccLowStockEmpty: '全部配件库存充足',
+  statsAccGoLibrary: '前往配件库处理',
+  statsAccCatPct: '{items} 项（{spend}）',
 } as const;
