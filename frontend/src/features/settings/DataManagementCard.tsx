@@ -18,12 +18,14 @@ export function DataManagementCard() {
 
   const handleExport = () => {
     const payload = {
-      schema_version: 3,
+      schema_version: 4,
       app_version: '0.2.0',
       exported_at: new Date().toISOString(),
       ...data,
       accessory_items: accData.items,
       accessory_batches: accData.batches,
+      accessory_stock_events: accData.stock_events ?? [],
+      accessory_stock_boxes: accData.stock_boxes ?? [],
       accessory_boxes: accData.boxes ?? [],
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });

@@ -44,9 +44,30 @@ export interface AccessoryBatch {
   updated_at: string;
 }
 
+/** 库存操作保留当时的名称、规格、单位，盘点与领用分开统计。 */
+export interface StockEvent {
+  id: number;
+  item_id: number;
+  name: string;
+  spec_size: string;
+  unit: string;
+  mode: 'set' | 'delta';
+  before_qty: number;
+  after_qty: number;
+  created_at: string;
+  undone_at: string;
+  can_undo: boolean;
+}
+
+/** 卡片页面的分组依据。 */
+export type AccessoryGroup = 'all' | 'category' | 'size' | 'location' | 'kit';
+
 /** 后端配件库完整快照。 */
 export interface AccessorySnapshotData {
   boxes?: BoxPlan[];
+  stock_boxes?: BoxPlan[];
+  stock_events?: StockEvent[];
+  adjustment_id?: number;
   items: AccessoryItem[];
   batches: AccessoryBatch[];
 }
@@ -66,6 +87,9 @@ export interface AccessoryItemSummary {
 
 /** 配件筛选条件。 */
 export interface AccessoryFilters {
+  family?: string;
+  dimension?: string;
+  unlocated?: boolean;
   keyword: string;
   category: string;
   location: string;

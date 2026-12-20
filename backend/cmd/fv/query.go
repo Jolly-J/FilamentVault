@@ -90,7 +90,8 @@ func (c client) query(op, search string) (any, error) {
 	case "purchases":
 		return map[string]any{"filament_batches": v.Batches, "accessory_batches": a.Batches, "accessory_boxes": a.Boxes}, nil
 	case "backup":
-		return map[string]any{"schema_version": 3, "exported_at": time.Now().UTC(), "specs": v.Specs, "options": v.Options, "batches": v.Batches,
+		return map[string]any{"schema_version": 4, "exported_at": time.Now().UTC(), "specs": v.Specs, "options": v.Options, "batches": v.Batches,
+			"accessory_stock_events": a.Events, "accessory_stock_boxes": a.StockBoxes,
 			"accessory_items": a.Items, "accessory_batches": a.Batches, "accessory_boxes": a.Boxes}, nil
 	}
 	// 采购单价按整批卷数累计，盒装仅取一次实付，不同计量单位不相加。

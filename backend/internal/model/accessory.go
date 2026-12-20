@@ -35,11 +35,29 @@ type AccessoryBatch struct {
 	UpdatedAt    string   `json:"updated_at"`
 }
 
+// AccessoryEvent 保存实际库存变化，撤销时间为空表示仍计入历史。
+type AccessoryEvent struct {
+	ID        int64  `json:"id"`
+	ItemID    int64  `json:"item_id"`
+	Name      string `json:"name"`
+	Spec      string `json:"spec_size"`
+	Unit      string `json:"unit"`
+	Mode      string `json:"mode"`
+	Before    int    `json:"before_qty"`
+	After     int    `json:"after_qty"`
+	CreatedAt string `json:"created_at"`
+	UndoneAt  string `json:"undone_at"`
+	CanUndo   bool   `json:"can_undo"`
+}
+
 // AccessorySnapshot 为前端返回全量配件规格与采购补货历史快照。
 type AccessorySnapshot struct {
-	Boxes   []BoxPlan        `json:"boxes"`
-	Items   []AccessoryItem  `json:"items"`
-	Batches []AccessoryBatch `json:"batches"`
+	Events       []AccessoryEvent `json:"stock_events"`
+	AdjustmentID int64            `json:"adjustment_id,omitempty"`
+	StockBoxes   []BoxPlan        `json:"stock_boxes"` // 仅入库，不能混入已记账采购
+	Boxes        []BoxPlan        `json:"boxes"`
+	Items        []AccessoryItem  `json:"items"`
+	Batches      []AccessoryBatch `json:"batches"`
 }
 
 // CreateAccessoryRequest 新增配件规格（可选同时记录首批采购账单）的请求体。

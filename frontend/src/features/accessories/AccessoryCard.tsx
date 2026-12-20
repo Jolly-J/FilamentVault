@@ -40,7 +40,7 @@ export function AccessoryCard({
     <motion.div layout="position" transition={SPRING_SNAPPY}>
       <GlassSurface
         variant="card"
-        className="flex h-full flex-col justify-between gap-3 p-3 sm:p-4 transition-colors hover:ring-1 hover:ring-primary/30"
+        className="flex h-full flex-col justify-between gap-2 p-2.5 md:gap-3 md:p-3.5 transition-colors hover:ring-1 hover:ring-primary/30"
       >
         <button
           type="button"
@@ -58,7 +58,7 @@ export function AccessoryCard({
                 {t('accStatusBadgeLow', { threshold: item.low_stock_threshold })}
               </Badge>
             ) : (
-              <Badge variant="secondary" className="max-w-full px-1.5 text-[10px]">
+              <Badge variant="secondary" className="hidden md:inline-flex max-w-full px-1.5 text-[10px]">
                 {labelAccessoryCategory(item.category)}
               </Badge>
             )}
@@ -76,17 +76,17 @@ export function AccessoryCard({
               </p>
             )}
             {item.material_finish && (
-              <p className="mt-0.5 truncate text-xs text-muted-foreground">{item.material_finish}</p>
+              <p className="mt-0.5 hidden md:block truncate text-xs text-muted-foreground">{item.material_finish}</p>
             )}
           </div>
 
           <div className="mt-auto flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
-            <span className="inline-flex items-center gap-1 rounded-md bg-muted/70 px-1.5 py-0.5 font-medium text-foreground/85">
+            {item.location && <span className="inline-flex max-w-full items-center gap-1 rounded-md bg-muted/70 px-1.5 py-0.5 font-medium text-foreground/85">
               <MapPin className="h-3 w-3 text-primary/80" />
-              {item.location || t('accNoLocation')}
-            </span>
+              <span className="truncate">{item.location}</span>
+            </span>}
             {latest_unit_price !== null && (
-              <span className="tabular-nums">
+              <span className="hidden md:inline tabular-nums">
                 {t('accUnitPriceFmt', { price: formatPrice(latest_unit_price), unit: unitLabel })}
               </span>
             )}
@@ -103,7 +103,11 @@ export function AccessoryCard({
             <span className="ml-1 text-xs text-muted-foreground">{unitLabel}</span>
           </button>
 
-          <div className="flex items-center gap-1">
+          <Button className="md:hidden min-h-9 px-3" variant="secondary" size="sm"
+            onClick={() => item.quantity ? onAdjust(item.id) : onRestock(item.id)}>
+            {t(item.quantity ? 'accIssue' : 'accQuickRestock')}
+          </Button>
+          <div className="hidden md:flex items-center gap-1">
             <Button
               size="icon"
               variant="outline"

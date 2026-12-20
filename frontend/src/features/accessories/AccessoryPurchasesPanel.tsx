@@ -3,8 +3,8 @@
  * 所属模块：frontend/src/features/accessories
  * 依赖边界：复用 GlassSurface、ChannelLogo、TablePaginationFooter 与 useAccessories/useVault。
  */
-import { useMemo, useState, type ReactNode } from 'react';
-import { Edit3, RotateCcw, Search } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Edit3 } from 'lucide-react';
 import { useAccessories } from '@/app/AccessoryContext';
 import { useVault } from '@/app/VaultContext';
 import { ChannelLogo } from '@/components/ChannelLogo';
@@ -12,7 +12,8 @@ import { EmptyState } from '@/components/EmptyState';
 import { GlassSurface } from '@/components/GlassSurface';
 import { TablePaginationFooter } from '@/components/TablePaginationFooter';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { ResponsiveFilterBar } from '@/components/ResponsiveFilterBar';
+import { useCompactLayout } from '@/components/useCompactLayout';
 import {
   Select,
   SelectContent,
@@ -36,7 +37,8 @@ import { accessoryHeading, getUnitPriceFromBatch, normalizeSpecSearch } from '@/
 const ALL = '__all__';
 
 /** 按采购单展示整盒及单件流水。 */
-export function AccessoryPurchasesPanel({ viewSwitch }: { viewSwitch: ReactNode }) {
+export function AccessoryPurchasesPanel() {
+  const compact = useCompactLayout();
   const { data, openDetail, openEditBatchModal } = useAccessories();
   const { getOptionsByCategory } = useVault();
   const { t, formatMoney, formatPrice, labelChannel, labelAccessoryUnit } = useI18n();
@@ -100,80 +102,76 @@ export function AccessoryPurchasesPanel({ viewSwitch }: { viewSwitch: ReactNode 
 
   return (
     <div className="flex flex-col gap-4">
-      <GlassSurface className="flex flex-col gap-3 p-3.5 sm:p-4">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="relative flex min-w-[200px] flex-1 items-center">
-            <Search className="pointer-events-none absolute left-3.5 z-10 h-4 w-4 text-muted-foreground" />
-            <Input
-              type="search"
-              value={keyword}
-              onChange={(e) => {
-                setKeyword(e.target.value);
-                setPage(1);
-              }}
-              placeholder={t('accLedgerSearchPlaceholder')}
-              className="pl-9"
-            />
-          </div>
-          {viewSwitch}
-        </div>
+      <ResponsiveFilterBar keyword={keyword}
+        placeholder={t('accLedgerSearchPlaceholder')} searchLabel={t('librarySearchPurchases')}
+        onSearch={(value) => { setKeyword(value); setPage(1); }}
+        active={Boolean(channelFilter)}
+        onReset={() => { setKeyword(''); setChannelFilter(''); setPage(1); }}>
+        <Select
+          value={channelFilter || ALL}
+          onValueChange={(v) => {
+            setChannelFilter(v === ALL ? '' : v);
+            setPage(1);
+          }}
+        >
+          <SelectTrigger className="h-8 min-w-[130px] text-xs">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectItem value={ALL}>{t('accLedgerChannelAll')}</SelectItem>
+              {channels.map((c) => (
+                <SelectItem key={c} value={c}>
+                  {labelChannel(c)}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          </SelectContent>
+        </Select>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <Select
-              value={channelFilter || ALL}
-              onValueChange={(v) => {
-                setChannelFilter(v === ALL ? '' : v);
-                setPage(1);
-              }}
-            >
-              <SelectTrigger className="h-8 min-w-[130px] text-xs">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  <SelectItem value={ALL}>{t('accLedgerChannelAll')}</SelectItem>
-                  {channels.map((c) => (
-                    <SelectItem key={c} value={c}>
-                      {labelChannel(c)}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-
-            {(keyword || channelFilter) && (
-              <Button
-                size="sm"
-                variant="ghost"
-                className="h-8 px-2.5 text-xs"
-                onClick={() => {
-                  setKeyword('');
-                  setChannelFilter('');
-                  setPage(1);
-                }}
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                {t('btnReset')}
-              </Button>
-            )}
-          </div>
-
-          <p className="text-xs text-muted-foreground tabular-nums">
-            {t('accLedgerSummary', {
-              rows: rows.length,
-              qty: summary.totalQty,
-              spend: formatMoney(summary.totalAmount),
-            })}
-            {summary.missingCount > 0 ? t('accLedgerMissing', { count: summary.missingCount }) : ''}
-          </p>
-        </div>
-      </GlassSurface>
+      </ResponsiveFilterBar>
+      <p className="text-xs text-muted-foreground tabular-nums">
+        {t('accLedgerSummary', {
+          rows: rows.length,
+          qty: summary.totalQty,
+          spend: formatMoney(summary.totalAmount),
+        })}
+        {summary.missingCount > 0 ? t('accLedgerMissing', { count: summary.missingCount }) : ''}
+      </p>
 
       {rows.length === 0 ? (
         <EmptyState title={t('accLedgerEmptyTitle')} description={t('accLedgerEmptyDesc')} />
       ) : (
         <>
+          {compact ? (
+            <div className="flex flex-col gap-2.5">
+              {pageRows.map(({ batch, item, box }) => (
+                <GlassSurface key={box?.request_id ?? batch.id} variant="card" className="p-3 text-xs">
+                  {box ? (
+                    <details>
+                      <summary className="cursor-pointer font-semibold">{item.name} · {t('boxCount', {
+                        count: box.rows.length, qty: box.total_qty,
+                      })}</summary>
+                      <p className="mt-1">{box.rows.map((r) => r.spec_size + ' × ' + r.quantity).join(' · ')}</p>
+                    </details>
+                  ) : 'id' in item && (
+                    <div className="flex items-center gap-2">
+                      <AccessoryCategoryIcon item={item} size="sm" />
+                      <button className="min-w-0 flex-1 text-left font-semibold" onClick={() => openDetail(item.id)}>
+                        {accessoryHeading(item).label} · {batch.quantity} {labelAccessoryUnit(item.unit)}
+                      </button>
+                      {'item_id' in batch && <Button size="icon" variant="ghost" aria-label={t('btnEdit')}
+                        onClick={() => openEditBatchModal(batch)}><Edit3 /></Button>}
+                    </div>
+                  )}
+                  <div className="mt-2 flex flex-wrap justify-between gap-2 border-t pt-2 text-muted-foreground">
+                    <span>{[batch.purchase_date, labelChannel(batch.channel)].filter(Boolean).join(' · ')}</span>
+                    <strong>{batch.total_price === null ? t('accPriceNone') : formatMoney(batch.total_price)}</strong>
+                  </div>
+                </GlassSurface>
+              ))}
+            </div>
+          ) : (
           <GlassSurface className="overflow-hidden">
             <Table className="table-fixed">
               <TableHeader className="bg-muted/40">
@@ -265,6 +263,7 @@ export function AccessoryPurchasesPanel({ viewSwitch }: { viewSwitch: ReactNode 
               </TableBody>
             </Table>
           </GlassSurface>
+          )}
 
           <TablePaginationFooter
             totalLabel={t('accPaginationTotal', { count: rows.length })}

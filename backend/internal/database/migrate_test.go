@@ -105,9 +105,9 @@ func TestUpgradeFromV1PreservesDataAndCreatesBackup(t *testing.T) {
 		}
 	}
 
-	// 执行 v3 迁移。
+	// 执行 v4 迁移。
 	if err := Migrate(db); err != nil {
-		t.Fatalf("v1 -> v3 迁移失败: %v", err)
+		t.Fatalf("v1 -> v4 迁移失败: %v", err)
 	}
 
 	// 1. 校验同目录是否生成了可读取的一致性备份。
@@ -143,8 +143,8 @@ func TestUpgradeFromV1PreservesDataAndCreatesBackup(t *testing.T) {
 	if err := db.QueryRow(`SELECT value FROM app_settings WHERE key = 'lan_access_enabled'`).Scan(&lanVal); err != nil || lanVal != "1" {
 		t.Fatalf("app_settings 受损: %q, err=%v", lanVal, err)
 	}
-	if err := db.QueryRow(`SELECT value FROM app_settings WHERE key = 'schema_version'`).Scan(&schemaVer); err != nil || schemaVer != "3" {
-		t.Fatalf("schema_version = %q, err=%v, want 3", schemaVer, err)
+	if err := db.QueryRow(`SELECT value FROM app_settings WHERE key = 'schema_version'`).Scan(&schemaVer); err != nil || schemaVer != "4" {
+		t.Fatalf("schema_version = %q, err=%v, want 4", schemaVer, err)
 	}
 
 	// 3. 校验新表与外键级联删除可用。

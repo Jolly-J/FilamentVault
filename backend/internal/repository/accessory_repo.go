@@ -26,7 +26,8 @@ type AccessoryRepository interface {
 	GetSnapshot(ctx context.Context) (model.AccessorySnapshot, error)
 	CreateItem(ctx context.Context, req model.CreateAccessoryRequest) (int64, error)
 	UpdateItem(ctx context.Context, itemID int64, req model.UpdateAccessoryRequest) error
-	AdjustStock(ctx context.Context, itemID int64, mode string, delta int, targetQty int) error
+	AdjustStock(ctx context.Context, itemID int64, mode string, delta int, targetQty int) (int64, error)
+	UndoStock(ctx context.Context, eventID int64) error
 	DeleteItems(ctx context.Context, itemIDs []int64) error
 	AddBatch(ctx context.Context, req model.AddAccessoryBatchRequest) error
 	UpdateBatch(ctx context.Context, batchID int64, req model.UpdateAccessoryBatchRequest) error
@@ -54,7 +55,15 @@ func (r *accessoryRepo) GetSnapshot(ctx context.Context) (model.AccessorySnapsho
 	if err != nil {
 		return snapshot, err
 	}
-	snapshot.Boxes, err = readBoxes(ctx, tx)
+	snapshot.Events, err = readAccessoryEvents(ctx, tx)
+	if err != nil {
+		return snapshot, err
+	}
+	snapshot.StockBoxes, err = readBoxes(ctx, tx, false)
+	if err != nil {
+		return snapshot, err
+	}
+	snapshot.Boxes, err = readBoxes(ctx, tx, true)
 	if err != nil {
 		return snapshot, err
 	}
@@ -141,42 +150,6 @@ func (r *accessoryRepo) UpdateItem(ctx context.Context, itemID int64, req model.
 		return ErrAccessoryNotFound
 	}
 	return nil
-}
-
-func (r *accessoryRepo) AdjustStock(ctx context.Context, itemID int64, mode string, delta int, targetQty int) error {
-	tx, err := r.db.BeginTx(ctx, nil)
-	if err != nil {
-		return fmt.Errorf("开启库存调整事务失败: %w", err)
-	}
-	defer func() { _ = tx.Rollback() }()
-
-	var currentQty int
-	if err := tx.QueryRowContext(ctx, `SELECT quantity FROM accessory_items WHERE id = ?`, itemID).Scan(&currentQty); err != nil {
-		if errors.Is(err, sql.ErrNoRows) {
-			return ErrAccessoryNotFound
-		}
-		return fmt.Errorf("读取当前配件库存失败: %w", err)
-	}
-
-	var nextQty int
-	if mode == "set" {
-		if targetQty < 0 {
-			return ErrNegativeStock
-		}
-		nextQty = targetQty
-	} else {
-		// 高频领用按数量扣减时启用防负库存钳位保护，避免用户连点 -4/-10 报错打断操作。
-		nextQty = currentQty + delta
-		if nextQty < 0 {
-			nextQty = 0
-		}
-	}
-
-	now := time.Now().UTC().Format(time.RFC3339)
-	if _, err := tx.ExecContext(ctx, `UPDATE accessory_items SET quantity = ?, updated_at = ? WHERE id = ?`, nextQty, now, itemID); err != nil {
-		return fmt.Errorf("更新配件库存失败: %w", err)
-	}
-	return tx.Commit()
 }
 
 func (r *accessoryRepo) DeleteItems(ctx context.Context, itemIDs []int64) error {

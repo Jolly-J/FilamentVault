@@ -72,6 +72,7 @@ interface AccessoryContextValue {
   closeEditBatchModal: () => void;
   createAccessory: (input: CreateAccessoryInput) => Promise<boolean>;
   updateAccessory: (itemId: number, input: UpdateAccessoryInput) => Promise<boolean>;
+  undoStock: (id: number) => Promise<void>;
   adjustStock: (itemId: number, input: AdjustAccessoryStockInput) => Promise<void>;
   deleteAccessories: (itemIds: number[]) => Promise<void>;
   addRestockBatch: (input: AddAccessoryBatchInput) => Promise<boolean>;
@@ -137,7 +138,13 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
   const commitOffline = useCallback(
     (label: string, next: AccessorySnapshotData, allowUndo = true) => {
       undoRef.current = allowUndo ? data : null;
-      setData(next);
+      // 离线数据同样在后续补货、编辑数量或删除后取消旧流水的撤销资格。
+      const stock_events = next.stock_events?.map((event) => {
+        const item = next.items.find((i) => i.id === event.item_id);
+        return event.can_undo && (item?.quantity !== event.after_qty || item.unit !== event.unit)
+          ? { ...event, can_undo: false } : event;
+      });
+      setData({ ...next, stock_events });
       const id = toast.add({
         title: label,
         type: 'success',
@@ -146,7 +153,7 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
               children: t('btnUndo'),
               onClick: () => {
                 toast.close(id);
-                if (!undoRef.current) return;
+                if (undoRef.current !== data) return;
                 setData(undoRef.current);
                 undoRef.current = null;
                 toast.add({ title: t('toastUndone'), type: 'info' });

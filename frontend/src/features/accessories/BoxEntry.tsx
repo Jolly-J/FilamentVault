@@ -24,7 +24,7 @@ import { useI18n } from '@/i18n/I18nContext';
 import type { BoxPlan } from '@/types/accessory';
 import { localDate } from '@/utils/accessoryHelpers';
 
-const lengths = [4, 6, 8, 10, 12, 14, 16, 18, 20, 25, 30];
+const lengths = [4, 6, 8, 10, 12, 14, 16, 18, 20, 25, 30, 40, 50];
 
 /** 只有服务端可以对整盒执行事务，离线演示不模拟写入。 */
 export function BoxEntry() {
@@ -40,7 +40,8 @@ export function BoxEntry() {
   );
 }
 
-function BoxDraft({ close }: { close: () => void }) {
+/** 桌面独立入口和手机新增菜单共用同一份整盒草稿。 */
+export function BoxDraft({ close }: { close: () => void }) {
   const { t, currencySymbol, formatMoney } = useI18n();
   const { previewBox, commitBox } = useAccessories();
   const [name, setName] = useState(t('accScrew'));

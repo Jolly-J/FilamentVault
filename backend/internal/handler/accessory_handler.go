@@ -69,6 +69,21 @@ func (h *AccessoryHandler) UpdateItem(c *gin.Context) {
 	c.JSON(http.StatusOK, model.NewSuccessResponse(snap))
 }
 
+// UndoStock 按操作编号撤销，数量由服务端核对原始记录。
+func (h *AccessoryHandler) UndoStock(c *gin.Context) {
+	id, ok := parseIDParam(c, "id")
+	if !ok {
+		return
+	}
+	snap, err := h.svc.UndoStock(c.Request.Context(), id)
+	if err != nil {
+		writeServiceError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, model.NewSuccessResponse(snap))
+}
+
+// AdjustStock 记录领用与盘点。
 func (h *AccessoryHandler) AdjustStock(c *gin.Context) {
 	itemID, ok := parseIDParam(c, "id")
 	if !ok {

@@ -3,6 +3,7 @@
  * 所属模块：frontend/src/utils
  * 依赖边界：无副作用纯函数，仅依赖 types/accessory。
  */
+import { accessoryDimension } from '@/utils/accessoryGroups';
 import type {
   AccessoryBatch,
   BoxPlan,
@@ -133,6 +134,11 @@ export function filterAndSortAccessories(
 
   const filtered = summaries.filter(({ item, status }) => {
     if (filters.category && item.category !== filters.category) return false;
+    if (filters.unlocated && item.location.trim()) return false;
+    if (filters.family) {
+      const d = accessoryDimension(item);
+      if (d?.family !== filters.family || (filters.dimension && filters.dimension !== d.dimension)) return false;
+    }
     if (filters.location && item.location !== filters.location) return false;
     if (filters.stockStatus !== 'all' && status !== filters.stockStatus) return false;
     if (!kw) return true;

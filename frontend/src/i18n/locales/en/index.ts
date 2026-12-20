@@ -6,6 +6,7 @@
 import type { TranslationBundle } from '@/i18n/locales/zh-CN';
 import { aiAccessEn } from '@/i18n/locales/en/aiAccess';
 import { aiShowcaseEn } from '@/i18n/locales/en/aiShowcase';
+import { accessoryBrowserEn } from '@/i18n/locales/en/accessoryBrowser';
 import { accessoriesEn } from '@/i18n/locales/en/accessories';
 import { commonEn } from '@/i18n/locales/en/common';
 import { libraryEn } from '@/i18n/locales/en/library';
@@ -19,6 +20,7 @@ export const enMessages = {
   ...libraryEn,
   ...filamentsEn,
   ...purchasesEn,
+  ...accessoryBrowserEn,
   ...accessoriesEn,
   ...statsEn,
   ...aiAccessEn,

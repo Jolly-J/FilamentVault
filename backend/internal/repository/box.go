@@ -30,8 +30,8 @@ func (r *accessoryRepo) ReadStock(ctx context.Context) ([]model.AccessoryItem, e
 	return readItems(ctx, tx)
 }
 
-func readBoxes(ctx context.Context, tx *sql.Tx) ([]model.BoxPlan, error) {
-	rows, err := tx.QueryContext(ctx, "SELECT receipt FROM accessory_boxes WHERE priced=1 ORDER BY id DESC")
+func readBoxes(ctx context.Context, tx *sql.Tx, priced bool) ([]model.BoxPlan, error) {
+	rows, err := tx.QueryContext(ctx, "SELECT receipt FROM accessory_boxes WHERE priced=? ORDER BY id DESC", priced)
 	if err != nil {
 		return nil, err
 	}

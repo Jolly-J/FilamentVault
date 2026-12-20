@@ -52,6 +52,12 @@ export function adjustAccessoryStockApi(
   });
 }
 
+// 只传原流水编号，不能把客户端缓存的库存当成撤销后的库存。
+/** 撤销一笔仍可回退的配件操作。 */
+export function undoStockApi(id: number): Promise<AccessorySnapshotData> {
+  return requestJson<AccessorySnapshotData>(`/accessories/events/${id}/undo`, { method: 'POST' });
+}
+
 /** 删除选中配件。 */
 export function deleteAccessoriesApi(itemIds: number[]): Promise<AccessorySnapshotData> {
   return requestJson<AccessorySnapshotData>('/accessories/batch-delete', {

@@ -1,189 +1,117 @@
 /**
- * 文件职责：五金/配件库集中管理页面，整合顶部 KPI、分类/位置多维筛选、卡片/列表/采购流水视图切换。
+ * 文件职责：组合配件卡片、列表与采购流水，共享库存筛选和桌面辅栏。
  * 所属模块：frontend/src/pages
- * 依赖边界：薄层页面编排，复用 useAccessories、useVault 与 features/accessories/*。
+ * 依赖边界：读写仅经业务上下文，页面不直接持久化。
  */
-import { useMemo } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { LayoutGrid, List, Plus, ShoppingCart } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { History, LayoutGrid, List, Plus, ShoppingCart } from 'lucide-react';
 import { useAccessories } from '@/app/AccessoryContext';
 import { useVault } from '@/app/VaultContext';
 import { EmptyState } from '@/components/EmptyState';
+import { useCompactLayout } from '@/components/useCompactLayout';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { BoxEntry } from '@/features/accessories/BoxEntry';
-import { AccessoryCard } from '@/features/accessories/AccessoryCard';
+import { AccessoryGroups } from '@/features/accessories/AccessoryGroups';
+import { AccessoryHistory, AccessorySidePanel } from '@/features/accessories/AccessoryHistory';
+import { AccessoryQuickFilters } from '@/features/accessories/AccessoryQuickFilters';
 import { AccessoryFilterBar } from '@/features/accessories/AccessoryFilterBar';
 import { AccessoryKpiGrid } from '@/features/accessories/AccessoryKpiGrid';
 import { AccessoryPurchasesPanel } from '@/features/accessories/AccessoryPurchasesPanel';
 import { AccessoryTable } from '@/features/accessories/AccessoryTable';
 import { useI18n } from '@/i18n/I18nContext';
-import type { AccessoryViewMode } from '@/types/accessory';
-import { DEFAULT_ACCESSORY_VIEW, filterAndSortAccessories } from '@/utils/accessoryHelpers';
-import { EASE_OUT_FAST, SPRING_GENTLE } from '@/utils/motionPresets';
+import type { AccessoryGroup, AccessoryViewMode } from '@/types/accessory';
+import { legacyKits } from '@/utils/accessoryGroups';
+import { filterAndSortAccessories } from '@/utils/accessoryHelpers';
 
-/** 组织配件库存、独立新增及整盒入库。 */
+const views = [
+  ['cards', LayoutGrid, 'accTabCards'], ['table', List, 'accTabTable'], ['purchases', ShoppingCart, 'accTabPurchases'],
+] as const;
+
+/** 手机保留搜索和联动快捷项，桌面卡片另提供预警、领用与补货入口。 */
 export function AccessoriesPage() {
   const {
-    summaries,
-    loadState, retry,
-    stats,
-    viewMode,
-    setViewMode,
-    filters,
-    setFilters,
-    resetFilters,
-    openDetail,
-    openCreateModal,
-    openRestockModal,
-    openAdjustModal,
-    adjustStock,
-    deleteAccessories,
+    data, summaries, loadState, retry, stats, viewMode, setViewMode, filters, setFilters, resetFilters,
+    openDetail, openCreateModal, openRestockModal, openAdjustModal, adjustStock, deleteAccessories,
   } = useAccessories();
   const { requestConfirm } = useVault();
   const { t, locale, formatMoney } = useI18n();
-
-  const categories = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const s of summaries) {
-      counts.set(s.item.category, (counts.get(s.item.category) ?? 0) + 1);
-    }
-    return [...counts.entries()]
-      .map(([value, count]) => ({ value, count }))
-      .sort((a, b) => b.count - a.count);
-  }, [summaries]);
-
-  const locations = useMemo(
-    () => [...new Set(summaries.map((s) => s.item.location.trim()).filter(Boolean))].sort(),
-    [summaries],
-  );
-
-  const filteredSummaries = useMemo(
-    () => filterAndSortAccessories(summaries, filters, locale === 'zh-CN' ? 'zh-CN' : 'en-US'),
-    [summaries, filters, locale],
-  );
+  const compact = useCompactLayout();
+  const [group, change] = useState<AccessoryGroup>('all');
+  const [history, setHistory] = useState(false);
+  const cards = viewMode === 'cards';
+  const rows = useMemo(() => filterAndSortAccessories(summaries, filters, locale), [summaries, filters, locale]);
+  const sources = useMemo(() => {
+    if (!cards || group !== 'kit') return summaries;
+    // 套装快捷项只统计套装实际包含的规格，跨回执的同一规格只计一次。
+    const ids = new Set([...(data.boxes ?? []), ...(data.stock_boxes ?? [])]
+      .flatMap((box) => box.rows.map((line) => line.item_id)));
+    for (const [, parts] of legacyKits(summaries)) for (const part of parts) ids.add(part.item.id);
+    return summaries.filter((s) => ids.has(s.item.id));
+  }, [cards, group, data, summaries]);
+  const available = useMemo(() => filterAndSortAccessories(sources,
+    { ...filters, category: '', family: '', dimension: '' }, locale), [sources, filters, locale]);
 
   if (loadState !== 'ready') {
     return <EmptyState title={t('accTitle')} description={t(loadState === 'error' ? 'accLoadError' : 'accLoading')}
       actionLabel={loadState === 'error' ? t('accRetry') : undefined} onAction={retry} />;
   }
-
-  const viewSwitch = (
-    <Tabs value={viewMode} onValueChange={(v) => setViewMode(v as AccessoryViewMode)}>
-      <TabsList>
-        <TabsTrigger value="cards" className="rounded-4xl px-2.5">
-          <LayoutGrid className="h-3.5 w-3.5" />
-          {t('accTabCards')}
-        </TabsTrigger>
-        <TabsTrigger value="table" className="rounded-4xl px-2.5">
-          <List className="h-3.5 w-3.5" />
-          {t('accTabTable')}
-        </TabsTrigger>
-        <TabsTrigger value="purchases" className="rounded-4xl px-2.5">
-          <ShoppingCart className="h-3.5 w-3.5" />
-          {t('accTabPurchases')}
-        </TabsTrigger>
-      </TabsList>
-    </Tabs>
-  );
-
+  const empty = <EmptyState title={t(summaries.length ? 'accEmptyTitle' : 'accFirst')}
+    description={t(summaries.length ? 'accEmptyDesc' : 'accFirstHint')}
+    actionLabel={summaries.length ? t('accEmptyAction') : t('accAddBtn')}
+    onAction={summaries.length ? resetFilters : openCreateModal} />;
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-3 md:gap-5">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t('accTitle')}</h1>
-          <p className="mt-0.5 hidden text-xs text-muted-foreground sm:block sm:text-sm">
-            {summaries.length > 0
-              ? t('accSummarySubtitle', {
-                  inStock: stats.in_stock_items,
-                  lowStock: stats.low_stock_items,
-                  spend: formatMoney(stats.total_spend),
-                })
-              : t('accSubtitle')}
+        <div className="max-md:sr-only">
+          <h1 className="text-3xl font-semibold tracking-tight">{t('accTitle')}</h1>
+          <p className="mt-0.5 text-sm text-muted-foreground">
+            {t('accSummarySubtitle', { inStock: stats.in_stock_items, lowStock: stats.low_stock_items,
+              spend: formatMoney(stats.total_spend) })}
           </p>
         </div>
-        <div className="flex gap-2">
-          <BoxEntry />
-          <Button onClick={openCreateModal} className="hidden lg:inline-flex">
-            <Plus className="h-4 w-4" />
-            {t('accAddBtn')}
+        <div className="flex flex-wrap items-center gap-2 max-md:w-full">
+          <Tabs className="max-md:min-w-0 max-md:flex-1" value={viewMode}
+            onValueChange={(v) => setViewMode(v as AccessoryViewMode)}>
+            <TabsList aria-label={t('accTitle')} className="max-md:w-full max-md:group-data-horizontal/tabs:h-10">
+              {views.map(([id, Icon, label]) => (
+                <TabsTrigger key={id} value={id}
+                  className="rounded-4xl md:px-2.5 aria-selected:bg-primary! aria-selected:text-primary-foreground! aria-selected:font-semibold">
+                  <Icon className="size-3.5 max-[410px]:hidden" />{t(label)}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+          <Button variant="outline" size="icon" aria-label={t('accHistory')} title={t('accHistory')} onClick={() => setHistory(true)}>
+            <History />
           </Button>
+          {!compact && <BoxEntry />}
+          <Button onClick={openCreateModal} className="hidden lg:inline-flex"><Plus />{t('accAddBtn')}</Button>
         </div>
       </header>
-
-      <AccessoryKpiGrid
-        stats={stats}
-        activeStatus={filters.stockStatus}
-        onSelectStatus={(stockStatus) => {
-          if (viewMode === 'purchases') setViewMode(DEFAULT_ACCESSORY_VIEW);
-          setFilters((p) => ({ ...p, stockStatus }));
-        }}
-      />
-
-      {viewMode === 'purchases' ? (
-        <AccessoryPurchasesPanel viewSwitch={viewSwitch} />
-      ) : (
+      {history && <AccessoryHistory close={() => setHistory(false)} />}
+      {cards && !compact && (
+        <AccessoryKpiGrid stats={stats} activeStatus={filters.stockStatus}
+          onSelectStatus={(stockStatus) => setFilters((p) => ({ ...p, stockStatus }))} />
+      )}
+      {viewMode === 'purchases' ? <AccessoryPurchasesPanel /> : (
         <>
-          <AccessoryFilterBar
-            filters={filters}
-            onChange={setFilters}
-            onReset={resetFilters}
-            categories={categories}
-            locations={locations}
-            totalCount={summaries.length}
-            viewSwitch={viewSwitch}
-          />
-
-          {filteredSummaries.length === 0 ? (
-            <EmptyState
-              title={t(summaries.length ? 'accEmptyTitle' : 'accFirst')}
-              description={t(summaries.length ? 'accEmptyDesc' : 'accFirstHint')}
-              actionLabel={summaries.length > 0 ? t('accEmptyAction') : t('accAddBtn')}
-              onAction={summaries.length > 0 ? resetFilters : openCreateModal}
-            />
-          ) : (
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={viewMode}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0, transition: SPRING_GENTLE }}
-                exit={{ opacity: 0, y: -4, transition: EASE_OUT_FAST }}
-              >
-                {viewMode === 'cards' ? (
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
-                    <AnimatePresence mode="popLayout" initial={false}>
-                      {filteredSummaries.map((item) => (
-                        <AccessoryCard
-                          key={item.item.id}
-                          summary={item}
-                          onSelect={openDetail}
-                          onQuickMinus={(id) => void adjustStock(id, { mode: 'delta', delta: -1 })}
-                          onAdjust={openAdjustModal}
-                          onRestock={openRestockModal}
-                        />
-                      ))}
-                    </AnimatePresence>
-                  </div>
-                ) : (
-                  <AccessoryTable
-                    summaries={filteredSummaries}
-                    onSelectItem={openDetail}
-                    onQuickMinus={(id) => void adjustStock(id, { mode: 'delta', delta: -1 })}
-                    onAdjust={openAdjustModal}
-                    onRestock={openRestockModal}
-                    onBatchDelete={(ids) =>
-                      requestConfirm({
-                        title: t('accBatchDeleteTitle', { count: ids.length }),
-                        description: t('accBatchDeleteDesc'),
-                        confirmLabel: t('btnConfirmDelete'),
-                        onConfirm: () => void deleteAccessories(ids),
-                      })
-                    }
-                  />
-                )}
-              </motion.div>
-            </AnimatePresence>
-          )}
+          <AccessoryFilterBar group={group} change={change} />
+          <div className={cards ? 'grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_272px] 2xl:grid-cols-[minmax(0,1fr)_296px]' : ''}>
+            <div className="flex min-w-0 flex-col gap-3">
+              {sources.length > 0 && <AccessoryQuickFilters items={available} />}
+              {!rows.length ? empty : cards ? <AccessoryGroups group={group} items={rows} /> : (
+                <AccessoryTable summaries={rows} onSelectItem={openDetail}
+                  onQuickMinus={(id) => void adjustStock(id, { mode: 'delta', delta: -1 })}
+                  onAdjust={openAdjustModal} onRestock={openRestockModal}
+                  onBatchDelete={(ids) => requestConfirm({
+                    title: t('accBatchDeleteTitle', { count: ids.length }), description: t('accBatchDeleteDesc'),
+                    confirmLabel: t('btnConfirmDelete'), onConfirm: () => void deleteAccessories(ids),
+                  })} />
+              )}
+            </div>
+            {cards && !compact && <AccessorySidePanel history={() => setHistory(true)} />}
+          </div>
         </>
       )}
     </div>

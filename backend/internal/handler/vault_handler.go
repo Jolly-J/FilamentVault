@@ -219,6 +219,7 @@ func writeServiceError(c *gin.Context, err error) {
 	case errors.Is(err, service.ErrBoxConflict),
 		errors.Is(err, repository.ErrNoUnopenedSpool),
 		errors.Is(err, repository.ErrNoAvailableSpools),
+		errors.Is(err, repository.ErrUndoExpired),
 		errors.Is(err, repository.ErrNegativeStock),
 		errors.Is(err, service.ErrDockerLanUnsupported):
 		c.JSON(http.StatusConflict, model.NewErrorResponse(model.CodeStateConflict, err.Error()))

@@ -61,6 +61,7 @@ func New(cfg config.Config, handlers Handlers) *gin.Engine {
 			v1.POST("/accessories", handlers.Accessory.CreateItem)
 			v1.PUT("/accessories/:id", handlers.Accessory.UpdateItem)
 			v1.POST("/accessories/:id/adjust-stock", handlers.Accessory.AdjustStock)
+			v1.POST("/accessories/events/:id/undo", handlers.Accessory.UndoStock)
 			v1.POST("/accessories/batch-delete", handlers.Accessory.DeleteItems)
 			v1.POST("/accessories/batches", handlers.Accessory.AddBatch)
 			v1.PUT("/accessories/batches/:id", handlers.Accessory.UpdateBatch)

@@ -10,8 +10,8 @@ import (
 	"strings"
 )
 
-// currentSchemaVersion 表示当前后端支持的数据库结构版本（v1 为原线材库，v2 加入配件库，v3 加入整盒入库回执）。
-const currentSchemaVersion = 3
+// currentSchemaVersion 表示当前后端支持的数据库结构版本（v1 为原线材库，v2 加入配件库，v3 加入整盒入库回执，v4 保存配件领用与盘点）。
+const currentSchemaVersion = 4
 
 // Migrate 执行核心表结构初始化、旧表结构升级与默认数据写入（完全幂等，重复启动安全）。
 func Migrate(db *sql.DB) error {
@@ -144,6 +144,23 @@ func Migrate(db *sql.DB) error {
             priced INTEGER NOT NULL CHECK(priced IN (0,1)),
             created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
         );`,
+		// 留存操作时的规格与单位，删除或更名不应改写历史消耗。
+		`CREATE TABLE IF NOT EXISTS accessory_events (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          item_id INTEGER NOT NULL, name TEXT NOT NULL, spec_size TEXT NOT NULL, unit TEXT NOT NULL,
+          mode TEXT NOT NULL CHECK(mode IN ('delta','set')),
+          before_qty INTEGER NOT NULL CHECK(before_qty >= 0),
+          after_qty INTEGER NOT NULL CHECK(after_qty >= 0),
+          created_at TEXT NOT NULL, undone_at TEXT NOT NULL DEFAULT '',
+          can_undo INTEGER NOT NULL DEFAULT 1 CHECK(can_undo IN (0,1))
+        );`,
+		`CREATE INDEX IF NOT EXISTS idx_event_undo ON accessory_events(item_id) WHERE can_undo=1;`,
+		// 所有库存写入路径（包括整盒、单件补货和编辑）均使上一次撤销失效，防数量往返后误回滚。
+		`CREATE TRIGGER IF NOT EXISTS invalidate_accessory_undo AFTER UPDATE OF quantity, unit ON accessory_items
+         WHEN OLD.quantity<>NEW.quantity OR OLD.unit<>NEW.unit
+         BEGIN UPDATE accessory_events SET can_undo=0 WHERE item_id=OLD.id AND can_undo=1; END;`,
+		`CREATE TRIGGER IF NOT EXISTS remove_accessory_undo AFTER DELETE ON accessory_items
+         BEGIN UPDATE accessory_events SET can_undo=0 WHERE item_id=OLD.id AND can_undo=1; END;`,
 	}
 
 	tx, err := db.Begin()

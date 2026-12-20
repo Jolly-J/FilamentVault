@@ -3,7 +3,10 @@
  * 所属模块：frontend/src/app
  * 依赖边界：仅负责导航外观与视口布局编排，页面内容通过 children 注入。
  */
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { useCompactLayout } from '@/components/useCompactLayout';
+import { MotionDialog } from '@/components/MotionOverlays';
+import { BoxDraft } from '@/features/accessories/BoxEntry';
 import { BarChart3, Layers, Plus, Settings, Wrench } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useAccessories } from '@/app/AccessoryContext';
@@ -36,7 +39,9 @@ const isMacDesktop =
 
 /** 布局导航、库存摘要及移动端新增入口。 */
 export function AppShell({ children }: { children: ReactNode }) {
-  const { activeTab, setActiveTab, stats, openCreateModal } = useVault();
+  const { activeTab, setActiveTab, stats, openCreateModal, backendConnected } = useVault();
+  const compact = useCompactLayout();
+  const [addition, setAddition] = useState<'choose' | 'box' | null>(null);
   const { stats: accStats, loadState, openCreateModal: openCreateAccessoryModal } = useAccessories();
   const { t } = useI18n();
 
@@ -140,12 +145,16 @@ export function AppShell({ children }: { children: ReactNode }) {
               alt={t('appName')}
               className="h-8 w-8 shrink-0 object-contain select-none"
             />
-            <span className="truncate text-base font-semibold tracking-tight">{t('appName')}</span>
+            <span className="truncate text-base font-semibold tracking-tight">{t(activeTab === 'accessories' ? 'accTitle' : 'appName')}</span>
           </div>
           <Button
             size="icon"
             disabled={activeTab === 'accessories' && loadState !== 'ready'}
-            onClick={activeTab === 'accessories' ? openCreateAccessoryModal : openCreateModal}
+            onClick={() => {
+              if (activeTab !== 'accessories') openCreateModal();
+              else if (backendConnected && compact) setAddition('choose');
+              else openCreateAccessoryModal();
+            }}
             aria-label={activeTab === 'accessories' ? t('accAddBtn') : t('addFilamentBtn')}
             className={cn(isMacDesktop && 'desktop-no-drag')}
           >
@@ -153,6 +162,18 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Button>
         </header>
 
+        {/* 手机将整盒、单件合并在同一个新增入口，避免挤占首屏。 */}
+        {addition === 'choose' && (
+          <MotionDialog open title={t('accAddBtn')} maxWidthClass="max-w-sm" onClose={() => setAddition(null)}>
+            <div className="grid grid-cols-2 gap-3">
+              <Button variant="outline" onClick={() => { setAddition(null); openCreateAccessoryModal(); }}>
+                {t('accPartAdd')}
+              </Button>
+              <Button onClick={() => setAddition('box')}>{t('boxAdd')}</Button>
+            </div>
+          </MotionDialog>
+        )}
+        {addition === 'box' && <BoxDraft close={() => setAddition(null)} />}
         <main
           className={cn(
             'mx-auto w-full max-w-[1380px] flex-1 px-4 pt-5 sm:px-6 lg:px-6 lg:pt-7 xl:px-8',

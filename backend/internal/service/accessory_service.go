@@ -20,6 +20,7 @@ type AccessoryService interface {
 	GetSnapshot(ctx context.Context) (model.AccessorySnapshot, error)
 	CreateItem(ctx context.Context, req model.CreateAccessoryRequest) (int64, model.AccessorySnapshot, error)
 	UpdateItem(ctx context.Context, itemID int64, req model.UpdateAccessoryRequest) (model.AccessorySnapshot, error)
+	UndoStock(ctx context.Context, eventID int64) (model.AccessorySnapshot, error)
 	AdjustStock(ctx context.Context, itemID int64, req model.AdjustAccessoryStockRequest) (model.AccessorySnapshot, error)
 	DeleteItems(ctx context.Context, itemIDs []int64) (model.AccessorySnapshot, error)
 	AddBatch(ctx context.Context, req model.AddAccessoryBatchRequest) (model.AccessorySnapshot, error)
@@ -95,6 +96,18 @@ func (s *accessoryService) UpdateItem(ctx context.Context, itemID int64, req mod
 	return s.repo.GetSnapshot(ctx)
 }
 
+// UndoStock 仅撤销仍有效的最近一次库存操作，禁止覆盖后续盘点或补货。
+func (s *accessoryService) UndoStock(ctx context.Context, eventID int64) (model.AccessorySnapshot, error) {
+	if eventID <= 0 {
+		return model.AccessorySnapshot{}, ErrInvalidInput
+	}
+	if err := s.repo.UndoStock(ctx, eventID); err != nil {
+		return model.AccessorySnapshot{}, err
+	}
+	return s.repo.GetSnapshot(ctx)
+}
+
+// AdjustStock 返回本次变更的唯一编号，避免并发操作时撤销其他人的领用。
 func (s *accessoryService) AdjustStock(ctx context.Context, itemID int64, req model.AdjustAccessoryStockRequest) (model.AccessorySnapshot, error) {
 	mode := strings.TrimSpace(req.Mode)
 	if itemID <= 0 || (mode != "delta" && mode != "set") {
@@ -103,10 +116,13 @@ func (s *accessoryService) AdjustStock(ctx context.Context, itemID int64, req mo
 	if mode == "set" && req.Quantity < 0 {
 		return model.AccessorySnapshot{}, ErrInvalidInput
 	}
-	if err := s.repo.AdjustStock(ctx, itemID, mode, req.Delta, req.Quantity); err != nil {
+	id, err := s.repo.AdjustStock(ctx, itemID, mode, req.Delta, req.Quantity)
+	if err != nil {
 		return model.AccessorySnapshot{}, err
 	}
-	return s.repo.GetSnapshot(ctx)
+	snap, err := s.repo.GetSnapshot(ctx)
+	snap.AdjustmentID = id
+	return snap, err
 }
 
 func (s *accessoryService) DeleteItems(ctx context.Context, itemIDs []int64) (model.AccessorySnapshot, error) {

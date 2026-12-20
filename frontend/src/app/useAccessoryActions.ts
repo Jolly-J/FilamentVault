@@ -3,11 +3,15 @@
  * 所属模块：frontend/src/app
  * 依赖边界：仅依赖 accessoryApi、types/accessory 与 useI18n，不持有 React Context 状态。
  */
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
+import { toast } from '@/components/ui/toast';
+import { accessoryHeading } from '@/utils/accessoryHelpers';
+import { adjustDemo, undoDemo } from '@/utils/accessoryEvents';
 import { useI18n } from '@/i18n/I18nContext';
 import {
   addAccessoryBatchApi,
   adjustAccessoryStockApi,
+  undoStockApi,
   createAccessoryApi,
   deleteAccessoriesApi,
   deleteAccessoryBatchApi,
@@ -60,7 +64,8 @@ export function useAccessoryActions({
         return true;
       }
       const now = new Date().toISOString();
-      const nextItemId = data.items.reduce((m, i) => Math.max(m, i.id), 0) + 1;
+      const highestPastId = (data.stock_events ?? []).reduce((m, e) => Math.max(m, e.item_id), 0);
+      const nextItemId = data.items.reduce((m, i) => Math.max(m, i.id), highestPastId) + 1;
       const newItem = {
         id: nextItemId,
         category: input.category,
@@ -94,6 +99,7 @@ export function useAccessoryActions({
         });
       }
       commitOffline(t('accToastCreated', { name: input.name }), {
+        ...data,
         items: [newItem, ...data.items],
         batches: nextBatches,
       });
@@ -124,40 +130,56 @@ export function useAccessoryActions({
     [backendConnected, commitOffline, data, setData, showToast, t],
   );
 
-  const adjustStock = useCallback(
-    async (itemId: number, input: AdjustAccessoryStockInput) => {
-      const target = data.items.find((i) => i.id === itemId);
-      if (!target) return;
-      const nextQty =
-        input.mode === 'set' ? Math.max(0, input.quantity) : Math.max(0, target.quantity + input.delta);
-      const now = new Date().toISOString();
-
+  // 不并发覆盖同一份库存快照，撤销必须使用本次服务器返回的流水号。
+  const queue = useRef(Promise.resolve());
+  // 等上一笔写入完成再提交下一笔，快速连续领用也不会丢掉点击或用旧响应覆盖新值。
+  const enqueue = useCallback((task: () => Promise<void>) => {
+    const result = queue.current.then(task);
+    queue.current = result.catch(() => undefined);
+    return result;
+  }, []);
+  const undoStock = useCallback((id: number) => enqueue(async () => {
+    try {
       if (backendConnected) {
-        const snapshotBefore = data;
-        setData({
-          ...data,
-          items: data.items.map((i) => (i.id === itemId ? { ...i, quantity: nextQty, updated_at: now } : i)),
-        });
-        try {
-          setData(await adjustAccessoryStockApi(itemId, input));
-          showToast(
-            t('accToastStockAdjusted', { name: target.name, qty: nextQty, unit: target.unit }),
-            'success',
-          );
-        } catch (err) {
-          setData(snapshotBefore);
-          showToast(err instanceof Error ? err.message : t('accToastOpFailed'), 'error');
-        }
+        setData(await undoStockApi(id));
+        showToast(t('toastUndone'), 'success');
+      } else {
+        const restored = undoDemo(data, id);
+        if (restored) commitOffline(t('toastUndone'), restored, false);
+      }
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : t('accToastOpFailed'), 'error');
+    }
+  }), [backendConnected, commitOffline, data, enqueue, setData, showToast, t]);
+
+  const adjustStock = useCallback((itemId: number, input: AdjustAccessoryStockInput) => enqueue(async () => {
+    const target = data.items.find((i) => i.id === itemId);
+    if (!target) return;
+    try {
+      const next = backendConnected
+        ? await adjustAccessoryStockApi(itemId, input)
+        : adjustDemo(data, target, input);
+      const qty = next.items.find((i) => i.id === itemId)?.quantity;
+      const title = t('accToastStockAdjusted', {
+        name: accessoryHeading(target).label, qty: qty ?? target.quantity, unit: target.unit,
+      });
+      if (!backendConnected) {
+        commitOffline(title, next, false);
         return;
       }
-
-      commitOffline(t('accToastStockAdjusted', { name: target.name, qty: nextQty, unit: target.unit }), {
-        ...data,
-        items: data.items.map((i) => (i.id === itemId ? { ...i, quantity: nextQty, updated_at: now } : i)),
+      setData(next);
+      const id = next.adjustment_id;
+      const notice = toast.add({
+        type: 'success', title,
+        actionProps: id ? {
+          children: t('btnUndo'),
+          onClick: () => { toast.close(notice); void undoStock(id); },
+        } : undefined,
       });
-    },
-    [backendConnected, commitOffline, data, setData, showToast, t],
-  );
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : t('accToastOpFailed'), 'error');
+    }
+  }), [backendConnected, commitOffline, data, enqueue, setData, showToast, t, undoStock]);
 
   const deleteAccessories = useCallback(
     async (itemIds: number[]) => {
@@ -175,6 +197,7 @@ export function useAccessoryActions({
         return;
       }
       commitOffline(t('accToastDeletedMany', { count: itemIds.length }), {
+        ...data,
         items: data.items.filter((i) => !idSet.has(i.id)),
         batches: data.batches.filter((b) => !idSet.has(b.item_id)),
       });
@@ -198,6 +221,7 @@ export function useAccessoryActions({
       const now = new Date().toISOString();
       const nextId = data.batches.reduce((m, b) => Math.max(m, b.id), 0) + 1;
       commitOffline(t('accToastRestocked', { qty: input.quantity, unit: target?.unit ?? '颗' }), {
+        ...data,
         items: data.items.map((i) =>
           i.id === input.item_id ? { ...i, quantity: i.quantity + input.quantity, updated_at: now } : i,
         ),
@@ -275,6 +299,7 @@ export function useAccessoryActions({
     createAccessory,
     updateAccessory,
     adjustStock,
+    undoStock,
     deleteAccessories,
     addRestockBatch,
     updateAccessoryBatch,

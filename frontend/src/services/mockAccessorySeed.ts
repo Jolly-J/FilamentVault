@@ -199,7 +199,7 @@ export function loadAccessoryDemoData(): AccessorySnapshotData {
       saveAccessoryDemoData(seed);
       return seed;
     }
-    return { items: parsed.items, batches: parsed.batches };
+    return { items: parsed.items, batches: parsed.batches, stock_events: parsed.stock_events ?? [] };
   } catch {
     return createAccessorySeedData();
   }

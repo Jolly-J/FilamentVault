@@ -82,17 +82,18 @@ export function AccessoryKpiGrid({
         const inner = (
           <GlassSurface
             className={cn(
-              'flex h-full flex-col gap-1 p-2.5 sm:gap-2 sm:p-4 text-left transition-all',
+              'relative flex h-full flex-col gap-0.5 overflow-hidden px-5 py-4 text-left transition-all',
               card.clickable && 'cursor-pointer hover:ring-1 hover:ring-primary/35',
               card.active && 'ring-2 ring-primary/50',
             )}
           >
             <div className="flex items-center justify-between text-muted-foreground">
               <span className="text-xs font-medium">{card.label}</span>
-              <Icon className={cn('h-4 w-4', card.tone)} />
+              <Icon aria-hidden="true" strokeWidth={1.4}
+                className={cn('pointer-events-none absolute -right-3 -bottom-3 size-20 opacity-25 [mask-image:linear-gradient(135deg,black_20%,transparent_90%)]', card.tone)} />
             </div>
-            <p className="text-lg sm:text-2xl font-semibold tracking-tight tabular-nums">{card.node}</p>
-            <p title={card.hint} className="hidden truncate sm:block text-[11px] leading-relaxed text-muted-foreground">
+            <p className="text-lg sm:text-xl font-semibold tracking-tight tabular-nums">{card.node}</p>
+            <p title={card.hint} className="sr-only">
               {card.hint}
             </p>
           </GlassSurface>
