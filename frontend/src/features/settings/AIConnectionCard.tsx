@@ -13,6 +13,7 @@ import { Switch } from '@/components/ui/switch';
 import {
   Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
+import { AIShowcase } from '@/features/settings/AIShowcase';
 import { useI18n } from '@/i18n/I18nContext';
 import { aiAccessApi } from '@/services/runtimeApi';
 import type { AIMode, AIStatus } from '@/types/catalog';
@@ -106,7 +107,8 @@ export function AIConnectionCard() {
     };
   }, [local, waiting, busy, error]);
 
-  if (!backendConnected || !runtimeInfo) return null;
+  // 所有访问方式共用静态场景。只有配置区域依赖实际服务状态和本机身份。
+  const canConfigure = backendConnected && !!runtimeInfo;
   const update = async (mode?: AIMode | 'revoke') => {
     request.current++;
     setBusy(true);
@@ -146,7 +148,7 @@ export function AIConnectionCard() {
               )}
             </div>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              {t(docker ? 'aiNas' : 'aiWhen')}
+              {t(!canConfigure ? 'wallOffline' : docker ? 'aiNas' : 'aiWhen')}
               {local && !enabled && state?.available && <span className="block">{t('aiIntro')}</span>}
             </p>
           </div>
@@ -157,7 +159,8 @@ export function AIConnectionCard() {
             onCheckedChange={(value) => void update(value ? 'read' : 'off')} />
         )}
       </div>
-      {!docker && !local && <LocalAccessGuide />}
+      <AIShowcase />
+      {canConfigure && !docker && !local && <LocalAccessGuide />}
       {local && error && (
         <div role="alert" className="flex flex-wrap items-center gap-3 text-xs text-destructive">
           {t('aiFailure')}

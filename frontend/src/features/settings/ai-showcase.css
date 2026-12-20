@@ -1,0 +1,234 @@
+/**
+ * 文件职责：AI 场景展示墙的布局、主题与本地产品插图。
+ * 所属模块：frontend/src/features/settings
+ * 依赖边界：仅作用于 .ai-showcase，不改变授权控件或实际库存色卡。
+ */
+.ai-showcase {
+  container-type: inline-size;
+  --scene-gap: 12px;
+  --scene-pad: clamp(16px, 2.2cqw, 28px);
+}
+
+.ai-wall {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--scene-gap);
+}
+
+.ai-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  cursor: pointer;
+  padding: var(--scene-pad);
+  min-height: clamp(170px, 16.5cqw, 200px);
+  border-radius: 21px;
+  color: light-dark(#1e2028, #fafafa);
+  box-shadow: inset 0 0 0 1px light-dark(#00000008, #ffffff0b);
+}
+
+.ai-scene:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.ai-scene-tag, .ai-scene-link, .ai-scene-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.ai-scene-tag { color: var(--tone); }
+.ai-scene-title {
+  margin-top: .5em;
+  font-size: clamp(18px, 2cqw, 25px);
+  font-weight: 650;
+  letter-spacing: -.035em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.ai-scene-title > span { display: block; }
+.ai-scene-open {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  width: 25px;
+  height: 25px;
+  justify-content: center;
+  border-radius: 100%;
+  background: light-dark(#ffffff9e, #ffffff18);
+}
+.ai-scene-link {
+  margin-top: auto;
+  padding-top: 18px;
+  color: light-dark(#534190, #e0d6ff);
+}
+.ai-scene-object {
+  position: absolute;
+  z-index: -1;
+  background: center / contain no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 13px #16023630);
+}
+.ai-scene-stock, .ai-scene-kit { min-height: clamp(209px, 22.8cqw, 275px); }
+.ai-scene-stock {
+  grid-column: span 7;
+  --tone: light-dark(#6551b5, #c5b9ff);
+  background:
+    radial-gradient(ellipse at 83% 108%, light-dark(#ffc194, #ae482b) 0%, transparent 46%),
+    radial-gradient(ellipse at 82% 27%, light-dark(#dfb2ff, #6831a1), transparent 54%),
+    linear-gradient(115deg, light-dark(#efefff, #171726) 15%, light-dark(#d5e0ff, #34346e) 65%, light-dark(#ffbbcb, #994063));
+}
+.ai-scene-stock .ai-scene-title { font-size: clamp(29px, 3.55cqw, 44px); margin-top: .42em; line-height: 1.14; }
+.ai-scene-stock .ai-scene-title > span {
+  background: linear-gradient(100deg, light-dark(#3645bb,#9eaeff), light-dark(#a1228e,#ffa6e4) 60%, light-dark(#cc4919,#ffac76));
+  background-clip: text;
+  color: transparent;
+}
+.ai-scene-stock .ai-scene-object {
+  background-image: url('./ai-reel.webp');
+  width: 59%;
+  height: 114%;
+  right: -1%;
+  top: -7%;
+}
+.ai-scene-kit {
+  grid-column: span 5;
+  --tone: light-dark(#974507, #ffbb79);
+  background:
+    radial-gradient(ellipse at 100% 95%, light-dark(#ebac70,#88411e),transparent 66%),
+    linear-gradient(135deg, light-dark(#fff3dd,#261f1b),light-dark(#ffe2cb,#473431));
+}
+.ai-scene-kit .ai-scene-title { margin-top: .7em; font-size: clamp(23px, 2.6cqw, 34px); }
+.ai-scene-kit .ai-scene-object {
+  background-image: url('./ai-screws.webp');
+  width: 65%;
+  height: 104%;
+  right: -5%;
+  bottom: -5%;
+}
+.ai-scene-price {
+  grid-column: span 4;
+  --tone: light-dark(#1d63ae, #83c3ff);
+  background: linear-gradient(145deg, light-dark(#ecf6ff,#17212b), light-dark(#cedfff,#18305c));
+}
+.ai-price-line { position: absolute; inset: auto 0 0; width: 100%; height: 43%; color: light-dark(#2673e0,#66b2ff); }
+.ai-price-line svg { display: block; width: 100%; height: 100%; }
+.ai-price-line span {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 10px;
+}
+.ai-price-line span::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  bottom: -4px;
+  left: calc(50% - 4px);
+  background: currentColor;
+  border-radius: 50%;
+}
+.ai-price-line span:nth-of-type(2)::after {
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 7px color-mix(in srgb, currentColor 24%, transparent);
+}
+.ai-scene-use {
+  grid-column: span 4;
+  --tone: light-dark(#974600, #ffc065);
+  background: radial-gradient(ellipse at 54% 117%,light-dark(#ffc174,#864713),transparent 64%),light-dark(#faf1e6,#251f1a);
+}
+.ai-scene-use .ai-scene-object {
+  background-image: url('./ai-inserts.webp');
+  width: 100%;
+  height: 64%;
+  left: 0;
+  bottom: -2%;
+}
+.ai-scene-parts {
+  grid-column: span 4;
+  --tone: light-dark(#0b7165,#6be8cd);
+  background: linear-gradient(130deg, light-dark(#e6f9f2,#152925),light-dark(#ceedeb,#183939));
+}
+.ai-parts-list {
+  display: grid;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 13px;
+  font-size: 13px;
+  line-height: 2;
+  font-variant-numeric: tabular-nums;
+}
+.ai-parts-list > span { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; }
+.ai-parts-list > span + span { border-top: 1px solid light-dark(#143a3821,#ffffff26); }
+.ai-parts-list b { font-weight: 550; }
+.ai-parts-list span span { text-align: center; opacity: .75; }
+.ai-parts-list svg, .ai-parts-list strong { justify-self: end; color: var(--tone); }
+.ai-parts-list strong { font-size: 12px; color: light-dark(#ae4307, #ffb471); }
+.ai-examples-note {
+  margin-top: 10px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+.ai-showcase:lang(en) .ai-scene-title { max-width: 98%; }
+.ai-showcase:lang(en) .ai-scene-stock .ai-scene-title { font-size: clamp(23px, 3cqw, 38px); }
+.ai-showcase:lang(en) .ai-scene-kit .ai-scene-title { font-size: clamp(20px, 2.35cqw, 30px); }
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .ai-scene-object, .ai-scene-open, .ai-scene-link { transition: transform .32s ease; }
+  .ai-scene:hover .ai-scene-object { transform: translateY(-3px) scale(1.035); }
+  .ai-scene:hover .ai-scene-open { transform: scale(1.12); }
+  .ai-scene:hover .ai-scene-link { transform: translateX(3px); }
+}
+
+/* 按卡片实际可用宽度换行，兼顾有侧栏的小窗口及平板。 */
+@container (max-width: 760px) {
+  .ai-wall { --scene-gap: 9px; }
+  .ai-scene-stock { grid-column: span 12; }
+  .ai-scene-stock .ai-scene-object { width: 55%; right: 0; }
+  .ai-scene-stock .ai-scene-title { font-size: clamp(28px, 6cqw, 38px); }
+  .ai-scene-kit, .ai-scene-price, .ai-scene-use, .ai-scene-parts { grid-column: span 6; min-height: 165px; }
+  .ai-scene-kit .ai-scene-title { font-size: 20px; }
+  .ai-scene-kit .ai-scene-object { width: 60%; height: 96%; bottom: -5%; }
+}
+
+/* 手机保留两列的可点击场景，长文案与配件清单使用整行。 */
+@container (max-width: 510px) {
+  .ai-scene { --scene-pad: 14px; border-radius: 16px; min-height: 153px; }
+  .ai-scene-open { top: 10px; right: 10px; width: 20px; height: 20px; }
+  .ai-scene-tag { font-size: 11px; gap: 4px; }
+  .ai-scene-tag svg { width: 14px; }
+  .ai-scene-stock { min-height: 175px; }
+  .ai-scene-stock .ai-scene-object { width: 57%; right: -4%; }
+  .ai-scene-stock .ai-scene-title { font-size: clamp(22px, 6.8cqw, 30px); }
+  .ai-showcase:lang(en) .ai-scene-stock .ai-scene-title { font-size: clamp(17px, 5.6cqw, 25px); }
+  .ai-scene-stock .ai-scene-link { font-size: 11px; }
+  .ai-scene .ai-scene-title { letter-spacing: -.03em; }
+  .ai-scene-kit .ai-scene-title, .ai-showcase:lang(en) .ai-scene-kit .ai-scene-title { font-size: 17px; }
+  .ai-scene-kit { grid-column: span 12; min-height: 133px; }
+  .ai-scene-kit .ai-scene-title { font-size: 21px; }
+  .ai-scene-kit .ai-scene-object { width: 61%; height: 106%; bottom: -6%; right: 1%; }
+  .ai-scene-parts { grid-column: span 12; min-height: 145px; }
+  .ai-scene-use .ai-scene-object { height: 54%; bottom: 0; }
+  .ai-price-line { height: 32%; }
+  .ai-price-line span { font-size: 11px; }
+  .ai-scene-price .ai-scene-title, .ai-scene-use .ai-scene-title { font-size: 16px; max-width: 12ch; }
+}
+@container (max-width: 295px) {
+  .ai-scene { grid-column: span 12; }
+  .ai-scene-kit .ai-scene-object { width: 58%; height: 98%; right: -4%; }
+  .ai-scene-stock .ai-scene-object { width: 52%; right: -4%; top: 4%; }
+  .ai-showcase:lang(en) .ai-scene-stock .ai-scene-object { top: 11%; height: 88%; }
+  .ai-scene-use .ai-scene-object { height: 62%; }
+  .ai-scene-price .ai-scene-title, .ai-scene-use .ai-scene-title { max-width: 100%; }
+}
+@media (forced-colors: active) {
+  .ai-scene-stock .ai-scene-title > span { color: CanvasText; }
+}
