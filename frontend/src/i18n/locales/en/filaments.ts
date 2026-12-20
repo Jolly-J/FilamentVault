@@ -1,53 +1,10 @@
 /**
- * 文件职责：英文语言包 —— 总览页、耗材库、分组视图、详情弹窗与新增/编辑表单词条。
+ * 文件职责：英文语言包 —— 耗材筛选与列表、详情弹窗与新增/编辑表单词条。
  * 所属模块：frontend/src/i18n/locales/en
  * 依赖边界：纯静态词条常量对象，特别控制表头与操作按钮长度以适配固定列宽。
  */
 
 export const filamentsEn = {
-  overviewTitle: 'Overview',
-  overviewSubtitle: 'Track 3D printing spools, swatches, and restock history at a glance',
-  addFilamentBtn: 'Add Filament',
-
-  kpiInStockSpools: 'Spools in Stock',
-  kpiInStockColors: 'Active Colors',
-  kpiInStockMaterials: 'Materials',
-  kpiRecent7d: '7d +{count}',
-  kpiTotalSpend: 'Total Spend',
-
-  viewCard: 'Cards',
-  viewColor: 'Colors',
-  viewMaterial: 'Material',
-  viewSeries: 'Series',
-  viewBrand: 'Brand',
-  onlyTransparentChip: 'Transparent',
-  filterAllChip: 'All',
-  cardCountLabel: '{count} swatches',
-  overviewEmptyTitle: 'No matching filaments',
-  overviewEmptyDesc: 'Clear active filters or add a new spool to your vault.',
-  overviewEmptyAction: 'Clear Filters',
-
-  libraryTitle: 'Filament Library',
-  libraryTabList: 'List',
-  libraryTabGrid: 'Grid',
-  libraryTabPurchases: 'Purchases',
-  libraryLedgerSummary: '{rows} {rows|batch|batches} · {spools} {spools|roll|rolls} · Spend {spend}',
-  libraryLedgerMissing: ' ({count} unpriced)',
-  libraryStockSummary: '{spools} {spools|roll|rolls} in stock · {colors} {colors|color|colors} · {materials} {materials|material|materials}',
-  libraryEmptyTitle: 'No matching records',
-  libraryEmptyDesc: 'Reset filters or click Add Filament in the top right.',
-  libraryEmptyAction: 'Reset Filters',
-  libraryBatchDeleteTitle: 'Delete {count} selected filaments?',
-  libraryBatchDeleteDesc: 'All purchase batches linked to the selected specs will also be removed.',
-
-  sideRecentPurchases: 'Recent Restocks',
-  sideViewAll: 'View All',
-  sideStockFocus: 'Low Stock Watch',
-  sideStockFocusHint: 'Specs with only 1 roll left',
-  sideFilterLowStock: 'Filter Low',
-  sideNoLowStock: 'No single-roll low stock items',
-  sideDateMissing: 'No date',
-
   sortRecent: 'Sort: Recent Purchase',
   sortColorFamily: 'Sort: Color Family',
   sortName: 'Sort: Color Name',
@@ -95,7 +52,6 @@ export const filamentsEn = {
   tableColStock: 'Stock Detail',
   tableColActions: 'Actions',
   tableStockBreakdown: '{total} ({unopened}S / {opened}O)',
-  tableMobileMeta: 'Mat: {material} · {price}',
   tableActionOpen: 'Open',
   tableActionDepleteOne: 'Empty -1',
   tableTotalSpecs: '{count} {count|spec|specs}',

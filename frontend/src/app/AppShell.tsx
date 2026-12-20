@@ -4,7 +4,7 @@
  * 依赖边界：仅负责导航外观与视口布局编排，页面内容通过 children 注入。
  */
 import type { ReactNode } from 'react';
-import { BarChart3, Home, Layers, Plus, Settings, Wrench } from 'lucide-react';
+import { BarChart3, Layers, Plus, Settings, Wrench } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useAccessories } from '@/app/AccessoryContext';
 import { useVault } from '@/app/VaultContext';
@@ -19,11 +19,10 @@ import { SPRING_SNAPPY } from '@/utils/motionPresets';
 interface NavItem {
   id: NavTab;
   labelKey: TranslationKey;
-  icon: typeof Home;
+  icon: typeof Layers;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'overview', labelKey: 'navOverview', icon: Home },
   { id: 'library', labelKey: 'navLibrary', icon: Layers },
   { id: 'accessories', labelKey: 'navAccessories', icon: Wrench },
   { id: 'stats', labelKey: 'navStats', icon: BarChart3 },
@@ -128,7 +127,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       {/* 主内容视口区域 */}
-      <div className="flex min-h-screen w-full flex-1 flex-col pb-24 lg:pb-10 lg:pl-[204px] xl:pl-[220px]">
+      <div className="flex min-h-screen min-w-0 w-full flex-1 flex-col pb-24 lg:pb-10 lg:pl-[204px] xl:pl-[220px]">
         <header
           className={cn(
             'glass-surface sticky top-0 z-20 flex items-center justify-between rounded-none border-x-0 border-t-0 px-4 py-2.5 lg:hidden',
@@ -180,7 +179,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               aria-current={active ? 'page' : undefined}
               className={cn(
                 'relative flex min-h-11 min-w-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-colors',
-                active ? 'text-primary' : 'text-muted-foreground',
+                active ? 'text-primary dark:text-orange-300' : 'text-muted-foreground',
               )}
             >
               {active && (

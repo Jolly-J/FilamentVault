@@ -22,9 +22,11 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { compactMaterialLabel } from '@/i18n/labelMaps';
 import { useI18n } from '@/i18n/I18nContext';
 import type { FilamentSpecSummary } from '@/types/api';
 
+/** 单项库存操作和桌面批量管理入口。 */
 export interface FilamentTableProps {
   summaries: FilamentSpecSummary[];
   onSelectSpec: (specId: number) => void;
@@ -34,6 +36,7 @@ export interface FilamentTableProps {
   onBatchDelete: (specIds: number[]) => void;
 }
 
+/** 手机显示紧凑列表，桌面共用相同的分页数据。 */
 export function FilamentTable({
   summaries,
   onSelectSpec,
@@ -129,13 +132,9 @@ export function FilamentTable({
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{labelColorName(item.spec.color_name)}</p>
                 <p className="truncate text-xs text-muted-foreground">
-                  {labelBrand(item.spec.brand)} · {labelSeries(item.spec.series || item.spec.material)}
-                </p>
-                <p className="mt-0.5 text-[11px] text-muted-foreground">
-                  {t('tableMobileMeta', {
-                    material: labelMaterial(item.spec.material),
-                    price: formatPrice(item.latest_unit_price),
-                  })}
+                  {labelBrand(item.spec.brand)} · {compactMaterialLabel(
+                    labelMaterial(item.spec.material), labelSeries(item.spec.series || ''),
+                  )}
                 </p>
               </div>
               <Badge variant={item.in_stock_count > 0 ? 'secondary' : 'outline'}>

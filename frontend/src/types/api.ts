@@ -117,7 +117,7 @@ export interface VaultStats {
 }
 
 export type ThemeMode = 'system' | 'light' | 'dark';
-export type NavTab = 'overview' | 'library' | 'accessories' | 'stats' | 'settings';
+export type NavTab = 'library' | 'accessories' | 'stats' | 'settings';
 export type OverviewViewMode =
   | 'cards'
   | 'color_groups'
@@ -127,7 +127,7 @@ export type OverviewViewMode =
 export type LibraryViewMode = 'table' | 'cards' | 'purchases';
 export type SortOption = 'recent' | 'color_family' | 'name' | 'brand' | 'stock_desc';
 
-/** 耗材总览与耗材库共享的三级筛选条件。 */
+/** 耗材库卡片与列表共享的三级筛选条件。 */
 export interface FilamentFilters {
   keyword: string;
   colorFamily: string; // 第一级：颜色/透明色

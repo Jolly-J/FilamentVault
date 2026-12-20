@@ -20,14 +20,17 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { compactMaterialLabel } from '@/i18n/labelMaps';
 import { useI18n } from '@/i18n/I18nContext';
 import type { FilamentSpec, PurchaseBatch } from '@/types/api';
 
+/** 一笔采购及其关联的耗材规格。 */
 export interface PurchaseRowItem {
   batch: PurchaseBatch;
   spec: FilamentSpec;
 }
 
+/** 采购记录和可用的行操作。 */
 export interface PurchaseTableProps {
   rows: PurchaseRowItem[];
   onEditBatch: (row: PurchaseRowItem) => void;
@@ -35,6 +38,7 @@ export interface PurchaseTableProps {
   onSelectSpec: (specId: number) => void;
 }
 
+/** 手机显示摘要卡片，桌面提供完整流水表格。 */
 export function PurchaseTable({
   rows,
   onEditBatch,
@@ -80,8 +84,9 @@ export function PurchaseTable({
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold">{labelColorName(spec.color_name)}</p>
                   <p className="truncate text-xs text-muted-foreground">
-                    {labelBrand(spec.brand)} · {labelMaterial(spec.material)}
-                    {spec.series ? ` · ${labelSeries(spec.series)}` : ''}
+                    {labelBrand(spec.brand)} · {compactMaterialLabel(
+                      labelMaterial(spec.material), labelSeries(spec.series || ''),
+                    )}
                   </p>
                 </div>
               </button>

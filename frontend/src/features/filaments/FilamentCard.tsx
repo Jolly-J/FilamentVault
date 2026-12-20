@@ -10,16 +10,19 @@ import { ColorSwatch } from '@/components/ColorSwatch';
 import { GlassSurface } from '@/components/GlassSurface';
 import { SpringNumber } from '@/components/MotionPrimitives';
 import { Badge } from '@/components/ui/badge';
+import { compactMaterialLabel } from '@/i18n/labelMaps';
 import { useI18n } from '@/i18n/I18nContext';
 import { cn } from '@/lib/utils';
 import type { FilamentSpecSummary } from '@/types/api';
 import { EASE_OUT_FAST, SPRING_GENTLE, SPRING_SNAPPY } from '@/utils/motionPresets';
 
+/** 色卡摘要和打开库存详情的回调。 */
 export interface FilamentCardProps {
   summary: FilamentSpecSummary;
   onSelect: (specId: number) => void;
 }
 
+/** 色样与在库卷数始终可见，手机把采购与库存明细留给详情弹窗。 */
 export function FilamentCard({ summary, onSelect }: FilamentCardProps) {
   const { t, formatPrice, labelColorName, labelMaterial, labelSeries } = useI18n();
   const { spec, in_stock_count, latest_unit_price, has_multiple_batches, status } = summary;
@@ -43,7 +46,7 @@ export function FilamentCard({ summary, onSelect }: FilamentCardProps) {
       <GlassSurface
         variant="card"
         className={cn(
-          'flex h-full flex-col gap-3 p-3 transition-shadow group-hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring',
+          'flex h-full flex-col gap-2 p-2.5 md:gap-3 md:p-3 transition-shadow group-hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring',
           isDepleted && 'opacity-72',
         )}
       >
@@ -75,25 +78,32 @@ export function FilamentCard({ summary, onSelect }: FilamentCardProps) {
         </div>
 
         {/* 2. 第一级颜色名称 + 独立第二级材质标签；系列与克重独占整行避免挤压 */}
-        <div className="flex flex-col gap-0.5">
+        <div className="flex min-w-0 flex-col gap-0.5">
           <div className="flex items-center justify-between gap-2">
             <h3 className="min-w-0 truncate text-sm font-semibold tracking-tight sm:text-[15px]">
               {colorNameDisplay}
             </h3>
-            <Badge variant="secondary" className="shrink-0">
+            <Badge variant="secondary" className="hidden shrink-0 md:inline-flex">
               {materialDisplay}
             </Badge>
           </div>
+          {/* 小屏优先完整显示色名，同名色用品牌和系列区分。 */}
+          <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground md:hidden">
+            <BrandLogo brand={spec.brand} size="xs" />
+            <span className="truncate">
+              {compactMaterialLabel(materialDisplay, seriesDisplay)}
+            </span>
+          </div>
           <AutoScrollLine
             measureKey={`${seriesDisplay}-${spec.nominal_weight_g || 1000}`}
-            className="text-xs text-muted-foreground"
+            className="hidden text-xs text-muted-foreground md:block"
           >
             {`${seriesDisplay} · ${spec.nominal_weight_g || 1000}g`}
           </AutoScrollLine>
         </div>
 
         {/* 3. 品牌图标 + 最近成交单价与状态明细 */}
-        <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/70 pt-2 text-[11px] text-muted-foreground">
+        <div className="mt-auto hidden items-center md:flex justify-between gap-2 border-t border-border/70 pt-2 text-[11px] text-muted-foreground">
           <span className="inline-flex min-w-0 items-center gap-1.5">
             <BrandLogo brand={spec.brand} size="xs" />
             <span className="truncate">

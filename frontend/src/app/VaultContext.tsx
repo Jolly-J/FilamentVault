@@ -76,7 +76,6 @@ interface VaultContextValue {
   setActiveTab: (tab: NavTab) => void;
   libraryViewMode: LibraryViewMode;
   setLibraryViewMode: (mode: LibraryViewMode) => void;
-  openPurchasesView: () => void;
   filters: FilamentFilters;
   setFilters: React.Dispatch<React.SetStateAction<FilamentFilters>>;
   resetFilters: () => void;
@@ -125,12 +124,12 @@ export function VaultProvider({ children }: { children: ReactNode }) {
   const setActiveTab = useCallback((tab: NavTab) => {
     setActiveTabState(tab);
     window.localStorage.setItem(TAB_STORAGE_KEY, tab);
-    if (window.location.hash !== `#${tab}`) window.history.replaceState(null, '', `#${tab}`);
   }, []);
-  const openPurchasesView = useCallback(() => {
-    setLibraryViewMode('purchases');
-    setActiveTab('library');
-  }, [setActiveTab]);
+  useEffect(() => {
+    // 流水旧链接仍可直接访问，离开流水后同步更新书签，避免刷新又跳回流水。
+    const route = activeTab === 'library' && libraryViewMode === 'purchases' ? 'purchases' : activeTab;
+    if (window.location.hash !== `#${route}`) window.history.replaceState(null, '', `#${route}`);
+  }, [activeTab, libraryViewMode]);
   const [filters, setFilters] = useState<FilamentFilters>(DEFAULT_FILTERS);
   const [detailSpecId, setDetailSpecId] = useState<number | null>(null);
   const [formState, setFormState] = useState<FormModalState>({ mode: 'closed' });
@@ -293,7 +292,6 @@ export function VaultProvider({ children }: { children: ReactNode }) {
         setActiveTab,
         libraryViewMode,
         setLibraryViewMode,
-        openPurchasesView,
         filters,
         setFilters,
         resetFilters: () => setFilters(DEFAULT_FILTERS),

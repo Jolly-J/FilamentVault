@@ -202,6 +202,16 @@ export function displaySeriesLabel(value: string, locale: LocaleCode): string {
   return mapped.replace(/\s+/g, ' ').trim();
 }
 
+/**
+ * 手机只显示一次系列中已有的材质前缀，例如「PLA 哑光」。
+ * 入参均为本地化后的展示名，不据此推断或修改材质、系列字段。
+ */
+export function compactMaterialLabel(material: string, series: string): string {
+  if (!series || series === material) return material;
+  if (!material || series.startsWith(material + ' ') || series.startsWith(material + '-')) return series;
+  return [material, series].join(' · ');
+}
+
 /** 映射耗材品牌显示名。 */
 export function displayBrand(value: string, locale: LocaleCode): string {
   if (!value || locale === 'zh-CN') return value;

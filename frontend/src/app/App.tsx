@@ -23,18 +23,16 @@ import { FilamentDetailDrawer } from '@/features/filaments/FilamentDetailDrawer'
 import { FilamentFormModal } from '@/features/filaments/FilamentFormModal';
 import { AccessoriesPage } from '@/pages/AccessoriesPage';
 import { LibraryPage } from '@/pages/LibraryPage';
-import { OverviewPage } from '@/pages/OverviewPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { StatsPage } from '@/pages/StatsPage';
 import type { NavTab } from '@/types/api';
 import { EASE_OUT_FAST, SPRING_GENTLE } from '@/utils/motionPresets';
 
 const TAB_ORDER: Record<NavTab, number> = {
-  overview: 0,
-  library: 1,
-  accessories: 2,
-  stats: 3,
-  settings: 4,
+  library: 0,
+  accessories: 1,
+  stats: 2,
+  settings: 3,
 };
 
 /** 行业通用的 Shared Axis（共享轴）纯 GPU 过渡：仅驱动 opacity 与 transform，零重排开销且无空白闪烁。 */
@@ -69,6 +67,7 @@ function VaultWorkspace() {
     retryBackend,
     enterOfflineDemo,
     activeTab,
+    libraryViewMode,
     confirmRequest,
     closeConfirm,
   } = useVault();
@@ -83,7 +82,7 @@ function VaultWorkspace() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [activeTab]);
+  }, [activeTab, libraryViewMode]);
 
   const isReady = backendConnected || offlineDemoMode;
 
@@ -129,7 +128,6 @@ function VaultWorkspace() {
                 animate="center"
                 exit="exit"
               >
-                {activeTab === 'overview' && <OverviewPage />}
                 {activeTab === 'library' && <LibraryPage />}
                 {activeTab === 'accessories' && <AccessoriesPage />}
                 {activeTab === 'stats' && <StatsPage />}

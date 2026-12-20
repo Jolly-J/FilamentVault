@@ -8,6 +8,7 @@ import { aiAccessEn } from '@/i18n/locales/en/aiAccess';
 import { aiShowcaseEn } from '@/i18n/locales/en/aiShowcase';
 import { accessoriesEn } from '@/i18n/locales/en/accessories';
 import { commonEn } from '@/i18n/locales/en/common';
+import { libraryEn } from '@/i18n/locales/en/library';
 import { filamentsEn } from '@/i18n/locales/en/filaments';
 import { purchasesEn } from '@/i18n/locales/en/purchases';
 import { settingsEn } from '@/i18n/locales/en/settings';
@@ -15,6 +16,7 @@ import { statsEn } from '@/i18n/locales/en/stats';
 
 export const enMessages = {
   ...commonEn,
+  ...libraryEn,
   ...filamentsEn,
   ...purchasesEn,
   ...accessoriesEn,

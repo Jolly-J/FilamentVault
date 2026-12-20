@@ -3,7 +3,7 @@
  * 所属模块：frontend/src/features/purchases
  * 依赖边界：复用 PurchaseFilterBar、PurchaseTable、PurchaseEditModal 与 EmptyState。
  */
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { EmptyState } from '@/components/EmptyState';
 import { useVault } from '@/app/VaultContext';
 import { PurchaseEditModal } from '@/features/purchases/PurchaseEditModal';
@@ -11,20 +11,20 @@ import { PurchaseFilterBar, type PurchaseFilters } from '@/features/purchases/Pu
 import { PurchaseTable, type PurchaseRowItem } from '@/features/purchases/PurchaseTable';
 import { useI18n } from '@/i18n/I18nContext';
 
+/** 采购流水记录与独立的筛选条件。 */
 export interface PurchasesPanelProps {
   rows: PurchaseRowItem[];
   filters: PurchaseFilters;
   onChangeFilters: (next: PurchaseFilters) => void;
   onResetFilters: () => void;
-  viewSwitch: ReactNode;
 }
 
+/** 保留采购记录编辑与删除操作，视图切换由耗材库统一负责。 */
 export function PurchasesPanel({
   rows,
   filters,
   onChangeFilters,
   onResetFilters,
-  viewSwitch,
 }: PurchasesPanelProps) {
   const { updateBatch, deleteBatch, openDetail, requestConfirm, getOptionsByCategory } = useVault();
   const { t, labelColorName } = useI18n();
@@ -35,14 +35,14 @@ export function PurchasesPanel({
   const channels = getOptionsByCategory('channel');
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-3 md:gap-5">
       <PurchaseFilterBar
         filters={filters}
         onChange={onChangeFilters}
         materials={materials}
         brands={brands}
         channels={channels}
-        viewSwitch={viewSwitch}
+        onReset={onResetFilters}
       />
 
       {rows.length === 0 ? (

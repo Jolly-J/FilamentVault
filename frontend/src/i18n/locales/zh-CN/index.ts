@@ -7,6 +7,7 @@ import { aiAccessZhCN } from '@/i18n/locales/zh-CN/aiAccess';
 import { aiShowcaseZhCN } from '@/i18n/locales/zh-CN/aiShowcase';
 import { accessoriesZhCN } from '@/i18n/locales/zh-CN/accessories';
 import { commonZhCN } from '@/i18n/locales/zh-CN/common';
+import { libraryZhCN } from '@/i18n/locales/zh-CN/library';
 import { filamentsZhCN } from '@/i18n/locales/zh-CN/filaments';
 import { purchasesZhCN } from '@/i18n/locales/zh-CN/purchases';
 import { settingsZhCN } from '@/i18n/locales/zh-CN/settings';
@@ -14,6 +15,7 @@ import { statsZhCN } from '@/i18n/locales/zh-CN/stats';
 
 export const zhCNMessages = {
   ...commonZhCN,
+  ...libraryZhCN,
   ...filamentsZhCN,
   ...purchasesZhCN,
   ...accessoriesZhCN,
