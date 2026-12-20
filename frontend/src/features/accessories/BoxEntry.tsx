@@ -10,6 +10,15 @@ import { useVault } from '@/app/VaultContext';
 import { MotionDialog } from '@/components/MotionOverlays';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useI18n } from '@/i18n/I18nContext';
 import type { BoxPlan } from '@/types/accessory';
@@ -112,12 +121,28 @@ function BoxDraft({ close }: { close: () => void }) {
             ) : (
               <>
                 <div className="flex flex-wrap items-center gap-4">
-                  <label className="flex items-center gap-2">{t('boxThread')}
-                    <select className="h-9 rounded-full border bg-background px-3" value={thread}
-                      onChange={(e) => { setThread(e.target.value); setCustom({}); }}>
-                      {['M2','M2.5','M3','M4','M5','M6','M8'].map((v) => <option key={v}>{v}</option>)}
-                    </select>
-                  </label>
+                  <div className="flex items-center gap-2">
+                    <Label htmlFor="box-thread" className="text-xs">{t('boxThread')}</Label>
+                    <Select
+                      value={thread}
+                      disabled={busy}
+                      onValueChange={(value) => {
+                        setThread(value);
+                        setCustom({});
+                      }}
+                    >
+                      <SelectTrigger id="box-thread" aria-label={t('boxThread')} className="w-24">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectGroup>
+                          {['M2', 'M2.5', 'M3', 'M4', 'M5', 'M6', 'M8'].map((size) => (
+                            <SelectItem key={size} value={size}>{size}</SelectItem>
+                          ))}
+                        </SelectGroup>
+                      </SelectContent>
+                    </Select>
+                  </div>
                   <label className="flex items-center gap-2">{t('boxEach')}
                     <Input className="w-24" type="number" min="1" inputMode="numeric" placeholder="50"
                       value={each} onChange={(e) => { setEach(e.target.value); setCustom({}); }} />

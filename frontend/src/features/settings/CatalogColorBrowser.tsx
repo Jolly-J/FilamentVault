@@ -10,6 +10,14 @@ import { ColorSwatch } from '@/components/ColorSwatch';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { useVault } from '@/app/VaultContext';
 import { getSearchableAliases } from '@/i18n/labelMaps';
 import { useI18n } from '@/i18n/I18nContext';
@@ -21,11 +29,13 @@ import {
 import type { ColorAppearance } from '@/types/api';
 import type { CatalogState } from '@/types/catalog';
 
+/** 色库浏览器所需的当前快照和更新回调。 */
 interface CatalogColorBrowserProps {
   state: CatalogState;
   onStateChange: (next: CatalogState) => void;
 }
 
+/** 浏览色库并维护自定义颜色及可见性。 */
 export function CatalogColorBrowser({ state, onStateChange }: CatalogColorBrowserProps) {
   const { reloadCatalog, reloadVault, showToast } = useVault();
   const { t, labelBrand, labelMaterial, labelSeries, labelColorName, labelAppearance } = useI18n();
@@ -181,24 +191,27 @@ export function CatalogColorBrowser({ state, onStateChange }: CatalogColorBrowse
           placeholder={t('browserNewNamePlaceholder')}
           className="h-8 text-xs"
         />
-        <div className="flex items-center gap-1.5">
+        <div className="flex min-w-0 items-center gap-1.5">
           <input
             type="color"
             value={/^#[0-9a-fA-F]{6}$/.test(newHex) ? newHex : '#3B82F6'}
             onChange={(e) => setNewHex(e.target.value.toUpperCase())}
             className="h-8 w-8 shrink-0 cursor-pointer rounded-md border border-input bg-transparent p-0"
           />
-          <select
-            aria-label={t('browserNewAppearanceAria')}
-            value={newAppearance}
-            onChange={(e) => setNewAppearance(e.target.value as ColorAppearance)}
-            className="h-8 flex-1 rounded-md border border-input bg-background px-1.5 text-xs"
-          >
-            <option value="solid">{labelAppearance('solid')}</option>
-            <option value="matte">{labelAppearance('matte')}</option>
-            <option value="transparent">{labelAppearance('transparent')}</option>
-            <option value="silk">{labelAppearance('silk')}</option>
-          </select>
+          <Select value={newAppearance} onValueChange={(value) => setNewAppearance(value as ColorAppearance)}>
+            <SelectTrigger size="sm" aria-label={t('browserNewAppearanceAria')} className="min-w-0 flex-1 px-2 text-xs">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {(['solid', 'matte', 'transparent', 'silk'] as const).map((appearance) => (
+                  <SelectItem key={appearance} value={appearance}>
+                    {labelAppearance(appearance)}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
         </div>
         <Button type="submit" size="sm" disabled={saving} className="h-8">
           <Plus className="h-3.5 w-3.5" />
