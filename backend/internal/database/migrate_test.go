@@ -1,5 +1,5 @@
 // Package database 负责 SQLite 连接初始化与版本化迁移。
-// 文件职责：验证 v0.1.0 老库升级至 v0.2.0 时自动备份、旧表零破坏、新表可用及重复迁移幂等性。
+// 文件职责：验证 v0.1.0 老库升级至 当前版本 时自动备份、旧表零破坏、新表可用及重复迁移幂等性。
 // 所属模块：backend/internal/database
 // 依赖边界：仅使用临时目录与内存/临时 SQLite 文件，不依赖业务层。
 package database
@@ -105,9 +105,9 @@ func TestUpgradeFromV1PreservesDataAndCreatesBackup(t *testing.T) {
 		}
 	}
 
-	// 执行 v2 迁移。
+	// 执行 v3 迁移。
 	if err := Migrate(db); err != nil {
-		t.Fatalf("v1 -> v2 迁移失败: %v", err)
+		t.Fatalf("v1 -> v3 迁移失败: %v", err)
 	}
 
 	// 1. 校验同目录是否生成了可读取的一致性备份。
@@ -143,8 +143,8 @@ func TestUpgradeFromV1PreservesDataAndCreatesBackup(t *testing.T) {
 	if err := db.QueryRow(`SELECT value FROM app_settings WHERE key = 'lan_access_enabled'`).Scan(&lanVal); err != nil || lanVal != "1" {
 		t.Fatalf("app_settings 受损: %q, err=%v", lanVal, err)
 	}
-	if err := db.QueryRow(`SELECT value FROM app_settings WHERE key = 'schema_version'`).Scan(&schemaVer); err != nil || schemaVer != "2" {
-		t.Fatalf("schema_version = %q, err=%v, want 2", schemaVer, err)
+	if err := db.QueryRow(`SELECT value FROM app_settings WHERE key = 'schema_version'`).Scan(&schemaVer); err != nil || schemaVer != "3" {
+		t.Fatalf("schema_version = %q, err=%v, want 3", schemaVer, err)
 	}
 
 	// 3. 校验新表与外键级联删除可用。

@@ -14,9 +14,10 @@ import { DistributionCard } from '@/features/stats/DistributionCard';
 import { StatsKpiGrid } from '@/features/stats/StatsKpiGrid';
 import { useI18n } from '@/i18n/I18nContext';
 
+/** 汇总线材和配件数据，接口未就绪时不展示合计。 */
 export function StatsPage() {
   const { stats } = useVault();
-  const { stats: accStats } = useAccessories();
+  const { stats: accStats, loadState } = useAccessories();
   const { t, formatMoney, labelColorFamily, labelMaterial, labelSeries, labelBrand } = useI18n();
   const [domain, setDomain] = useState<'filament' | 'accessories'>('filament');
 
@@ -47,7 +48,7 @@ export function StatsPage() {
       </header>
 
       <GlassSurface className="px-4 py-2.5 text-xs font-medium text-muted-foreground tabular-nums">
-        {t('statsCombinedTotal', {
+        {loadState !== 'ready' ? t(loadState === 'error' ? 'accLoadError' : 'accLoading') : t('statsCombinedTotal', {
           total: formatMoney(combinedTotal),
           filament: formatMoney(stats.total_spend),
           accessory: formatMoney(accStats.total_spend),
@@ -55,7 +56,7 @@ export function StatsPage() {
       </GlassSurface>
 
       {domain === 'accessories' ? (
-        <AccessoryStatsSection />
+        loadState === 'ready' && <AccessoryStatsSection />
       ) : (
         <>
           <StatsKpiGrid stats={stats} />

@@ -20,6 +20,14 @@ A pragmatic 3D printing filament &amp; spool inventory manager — Desktop app +
 
 ---
 
+## Screw kits and CLI
+
+Add individual accessories or select multiple screw lengths and adjust each count. Paste mixed lists such as `M3x6 50, M4x10 20` and review before applying. Each kit has one optional receipt. Its cost is counted once and stays in purchase history even if an item is removed. Kit entry requires the updated backend. Older databases are backed up before migration.
+
+Run `go build -o fv ./cmd/fv` inside `backend`. Set `FV_URL` to your running service root, then use `./fv status`, `./fv help`, or `./fv accessories --search M3x10`. Write commands produce JSON previews. Review a preview before calling `./fv apply --input preview.json`. Deletion additionally requires `--confirm-delete`. Only kit commits support server-side replay protection. Other writes check a snapshot and register attempts on the local machine. The existing LAN API remains unauthenticated. See the [AI skill and examples](skills/filament-vault/SKILL.md).
+
+---
+
 ## Why I Built This
 
 Once you get into 3D printing, filament spools pile up fast. When you have 20–30+ rolls stacked in drawers and dry boxes, the same annoyances pop up before every slice:

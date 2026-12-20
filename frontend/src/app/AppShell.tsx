@@ -35,9 +35,10 @@ const isMacDesktop =
   /Electron/i.test(navigator.userAgent) &&
   /Macintosh|Mac OS X/i.test(navigator.userAgent);
 
+/** 布局导航、库存摘要及移动端新增入口。 */
 export function AppShell({ children }: { children: ReactNode }) {
   const { activeTab, setActiveTab, stats, openCreateModal } = useVault();
-  const { stats: accStats, openCreateModal: openCreateAccessoryModal } = useAccessories();
+  const { stats: accStats, loadState, openCreateModal: openCreateAccessoryModal } = useAccessories();
   const { t } = useI18n();
 
   return (
@@ -113,10 +114,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="mt-1.5 flex items-center justify-between border-t border-border/40 pt-1.5 text-muted-foreground">
             <span>{t('sidebarAccessories')}</span>
             <span className="font-medium text-foreground">
-              <SpringNumber value={accStats.in_stock_items} suffix={t('unitItemSuffix')} />
+              {loadState === 'ready' ? <SpringNumber value={accStats.in_stock_items} suffix={t('unitItemSuffix')} /> : '—'}
             </span>
           </div>
-          {accStats.low_stock_items + accStats.out_of_stock_items > 0 && (
+          {loadState === 'ready' && accStats.low_stock_items + accStats.out_of_stock_items > 0 && (
             <p className="mt-1 text-right text-[10px] font-medium text-amber-600 dark:text-amber-400">
               {t('sidebarLowStockBadge', {
                 count: accStats.low_stock_items + accStats.out_of_stock_items,
@@ -144,6 +145,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
           <Button
             size="icon"
+            disabled={activeTab === 'accessories' && loadState !== 'ready'}
             onClick={activeTab === 'accessories' ? openCreateAccessoryModal : openCreateModal}
             aria-label={activeTab === 'accessories' ? t('accAddBtn') : t('addFilamentBtn')}
             className={cn(isMacDesktop && 'desktop-no-drag')}

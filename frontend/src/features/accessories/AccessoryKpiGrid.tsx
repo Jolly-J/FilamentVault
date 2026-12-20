@@ -10,6 +10,7 @@ import { useI18n } from '@/i18n/I18nContext';
 import { cn } from '@/lib/utils';
 import type { AccessoryStats, AccessoryStockStatus } from '@/types/accessory';
 
+/** 展示库存概览并提供状态筛选。 */
 export function AccessoryKpiGrid({
   stats,
   activeStatus,
@@ -75,13 +76,13 @@ export function AccessoryKpiGrid({
   ];
 
   return (
-    <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <section className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
       {cards.map((card) => {
         const Icon = card.icon;
         const inner = (
           <GlassSurface
             className={cn(
-              'flex h-full flex-col gap-2 p-4 text-left transition-all',
+              'flex h-full flex-col gap-1 p-2.5 sm:gap-2 sm:p-4 text-left transition-all',
               card.clickable && 'cursor-pointer hover:ring-1 hover:ring-primary/35',
               card.active && 'ring-2 ring-primary/50',
             )}
@@ -90,8 +91,8 @@ export function AccessoryKpiGrid({
               <span className="text-xs font-medium">{card.label}</span>
               <Icon className={cn('h-4 w-4', card.tone)} />
             </div>
-            <p className="text-2xl font-semibold tracking-tight tabular-nums">{card.node}</p>
-            <p title={card.hint} className="truncate text-[11px] leading-relaxed text-muted-foreground">
+            <p className="text-lg sm:text-2xl font-semibold tracking-tight tabular-nums">{card.node}</p>
+            <p title={card.hint} className="hidden truncate sm:block text-[11px] leading-relaxed text-muted-foreground">
               {card.hint}
             </p>
           </GlassSurface>

@@ -3,7 +3,8 @@
  * 所属模块：frontend/src/features/accessories
  * 依赖边界：复用 MotionDialog、ChannelLogo、useAccessories 与 useVault。
  */
-import { useEffect, useState } from 'react';
+import { localDate } from '@/utils/accessoryHelpers';
+import { useState } from 'react';
 import { Trash2 } from 'lucide-react';
 import { useAccessories } from '@/app/AccessoryContext';
 import { useVault } from '@/app/VaultContext';
@@ -25,7 +26,14 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from '@/components/ui/toast';
 import { useI18n } from '@/i18n/I18nContext';
 
+/** 以操作类型和目标 ID 区分会话，重新打开时才读取初始值。 */
 export function AccessoryRestockModal() {
+  const { editingBatch, restockItemId } = useAccessories();
+  if (!editingBatch && !restockItemId) return null;
+  return <RestockDraft key={editingBatch ? 'bill-' + editingBatch.id : 'item-' + restockItemId} />;
+}
+
+function RestockDraft() {
   const {
     data,
     restockItemId,
@@ -45,33 +53,14 @@ export function AccessoryRestockModal() {
     ? data.items.find((i) => i.id === editingBatch.item_id) ?? null
     : data.items.find((i) => i.id === restockItemId) ?? null;
 
-  const isOpen = targetItem !== null && (restockItemId !== null || editingBatch !== null);
-
-  const [purchaseDate, setPurchaseDate] = useState('');
-  const [channel, setChannel] = useState('');
-  const [quantity, setQuantity] = useState('50');
-  const [totalPrice, setTotalPrice] = useState('');
-  const [notes, setNotes] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [purchaseDate, setPurchaseDate] = useState(editingBatch?.purchase_date ?? localDate());
+  const [channel, setChannel] = useState(editingBatch?.channel ?? channels[0]?.value ?? '');
+  const [quantity, setQuantity] = useState(String(editingBatch?.quantity ?? ''));
+  const [totalPrice, setTotalPrice] = useState(String(editingBatch?.total_price ?? ''));
+  const [notes, setNotes] = useState(editingBatch?.notes ?? '');
   const [confirmDelete, setConfirmDelete] = useState(false);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    if (editingBatch) {
-      setPurchaseDate(editingBatch.purchase_date);
-      setChannel(editingBatch.channel);
-      setQuantity(String(editingBatch.quantity));
-      setTotalPrice(editingBatch.total_price === null ? '' : String(editingBatch.total_price));
-      setNotes(editingBatch.notes);
-      setConfirmDelete(false);
-    } else {
-      setPurchaseDate(new Date().toISOString().slice(0, 10));
-      setChannel(channels[0]?.value ?? '');
-      setQuantity('50');
-      setTotalPrice('');
-      setNotes('');
-      setConfirmDelete(false);
-    }
-  }, [isOpen, editingBatch, channels]);
+  const missing = !targetItem || (editingBatch && !data.batches.some((b) => b.id === editingBatch.id));
 
   const handleClose = () => {
     closeRestockModal();
@@ -87,9 +76,9 @@ export function AccessoryRestockModal() {
 
   const unitLabel = targetItem ? labelAccessoryUnit(targetItem.unit) : '';
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!targetItem) return;
+    if (busy || missing || !targetItem) return;
     if (qtyNum < 1) {
       toast.add({ title: t('purchaseValidMinQty'), type: 'error' });
       return;
@@ -99,8 +88,10 @@ export function AccessoryRestockModal() {
       return;
     }
 
+    setBusy(true);
+    let ok;
     if (editingBatch) {
-      void updateAccessoryBatch(editingBatch.id, {
+      ok = await updateAccessoryBatch(editingBatch.id, {
         purchase_date: purchaseDate,
         channel,
         quantity: qtyNum,
@@ -108,7 +99,7 @@ export function AccessoryRestockModal() {
         notes: notes.trim(),
       });
     } else {
-      void addRestockBatch({
+      ok = await addRestockBatch({
         item_id: targetItem.id,
         purchase_date: purchaseDate,
         channel,
@@ -117,13 +108,14 @@ export function AccessoryRestockModal() {
         notes: notes.trim(),
       });
     }
-    handleClose();
+    setBusy(false);
+    if (ok) handleClose();
   };
 
   return (
     <MotionDialog
-      open={isOpen}
-      onClose={handleClose}
+      open
+      onClose={() => { if (!busy) handleClose(); }}
       title={isEditing ? t('accEditBatchTitle') : t('accRestockTitle')}
       subtitle={
         targetItem
@@ -133,6 +125,7 @@ export function AccessoryRestockModal() {
       maxWidthClass="sm:max-w-md"
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+        {missing && <p role="alert" className="text-destructive">{t('accMissing')}</p>}
         <p className="rounded-xl bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
           {isEditing ? t('accEditBatchHint') : t('accRestockSubHint')}
         </p>
@@ -213,16 +206,18 @@ export function AccessoryRestockModal() {
 
         <Separator />
         <div className="flex flex-wrap items-center justify-between gap-2">
-          {isEditing && editingBatch ? (
+          {isEditing && editingBatch && !missing ? (
             confirmDelete ? (
               <div className="flex items-center gap-1.5">
                 <Button
                   type="button"
                   size="sm"
                   variant="destructive"
-                  onClick={() => {
-                    void deleteAccessoryBatch(editingBatch.id);
-                    handleClose();
+                  disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    if (await deleteAccessoryBatch(editingBatch.id)) handleClose();
+                    setBusy(false);
                   }}
                 >
                   {t('accBatchDeleteSecondConfirm')}
@@ -248,10 +243,10 @@ export function AccessoryRestockModal() {
           )}
 
           <div className="ml-auto flex items-center gap-2">
-            <Button type="button" variant="outline" onClick={handleClose}>
+            <Button type="button" variant="outline" disabled={busy} onClick={handleClose}>
               {t('btnCancel')}
             </Button>
-            <Button type="submit">{isEditing ? t('btnSaveChanges') : t('accQuickRestock')}</Button>
+            <Button type="submit" disabled={busy || !!missing}>{isEditing ? t('btnSaveChanges') : t('accQuickRestock')}</Button>
           </div>
         </div>
       </form>

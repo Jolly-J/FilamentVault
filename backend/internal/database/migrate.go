@@ -10,8 +10,8 @@ import (
 	"strings"
 )
 
-// currentSchemaVersion 表示当前后端支持的数据库结构版本（v1 为原线材库，v2 增量加入配件库）。
-const currentSchemaVersion = 2
+// currentSchemaVersion 表示当前后端支持的数据库结构版本（v1 为原线材库，v2 加入配件库，v3 加入整盒入库回执）。
+const currentSchemaVersion = 3
 
 // Migrate 执行核心表结构初始化、旧表结构升级与默认数据写入（完全幂等，重复启动安全）。
 func Migrate(db *sql.DB) error {
@@ -135,6 +135,15 @@ func Migrate(db *sql.DB) error {
 		);`,
 		`CREATE INDEX IF NOT EXISTS idx_accessory_batches_item ON accessory_batches (item_id);`,
 		`CREATE INDEX IF NOT EXISTS idx_accessory_batches_date ON accessory_batches (purchase_date DESC);`,
+		// 整盒回执独立于单件，删除某个规格不应级联删掉整盒金额。保留原始行用于重试校验。
+		`CREATE TABLE IF NOT EXISTS accessory_boxes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            request_id TEXT NOT NULL UNIQUE,
+            revision TEXT NOT NULL,
+            receipt TEXT NOT NULL,
+            priced INTEGER NOT NULL CHECK(priced IN (0,1)),
+            created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+        );`,
 	}
 
 	tx, err := db.Begin()

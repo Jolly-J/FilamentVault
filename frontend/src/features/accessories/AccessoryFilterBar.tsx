@@ -49,6 +49,7 @@ export interface AccessoryFilterBarProps {
   viewSwitch?: ReactNode;
 }
 
+/** 提供配件检索、分类及位置筛选。 */
 export function AccessoryFilterBar({
   filters,
   onChange,
@@ -83,7 +84,7 @@ export function AccessoryFilterBar({
 
       {/* 分类快捷芯片 */}
       {categories.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0">
           <Button
             size="sm"
             variant={!filters.category ? 'default' : 'outline'}

@@ -11,6 +11,7 @@ import { useVault } from '@/app/VaultContext';
 import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { BoxEntry } from '@/features/accessories/BoxEntry';
 import { AccessoryCard } from '@/features/accessories/AccessoryCard';
 import { AccessoryFilterBar } from '@/features/accessories/AccessoryFilterBar';
 import { AccessoryKpiGrid } from '@/features/accessories/AccessoryKpiGrid';
@@ -21,9 +22,11 @@ import type { AccessoryViewMode } from '@/types/accessory';
 import { filterAndSortAccessories } from '@/utils/accessoryHelpers';
 import { EASE_OUT_FAST, SPRING_GENTLE } from '@/utils/motionPresets';
 
+/** 组织配件库存、独立新增及整盒入库。 */
 export function AccessoriesPage() {
   const {
     summaries,
+    loadState, retry,
     stats,
     viewMode,
     setViewMode,
@@ -60,6 +63,11 @@ export function AccessoriesPage() {
     [summaries, filters, locale],
   );
 
+  if (loadState !== 'ready') {
+    return <EmptyState title={t('accTitle')} description={t(loadState === 'error' ? 'accLoadError' : 'accLoading')}
+      actionLabel={loadState === 'error' ? t('accRetry') : undefined} onAction={retry} />;
+  }
+
   const viewSwitch = (
     <Tabs value={viewMode} onValueChange={(v) => setViewMode(v as AccessoryViewMode)}>
       <TabsList>
@@ -84,7 +92,7 @@ export function AccessoriesPage() {
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t('accTitle')}</h1>
-          <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
+          <p className="mt-0.5 hidden text-xs text-muted-foreground sm:block sm:text-sm">
             {summaries.length > 0
               ? t('accSummarySubtitle', {
                   inStock: stats.in_stock_items,
@@ -94,10 +102,13 @@ export function AccessoriesPage() {
               : t('accSubtitle')}
           </p>
         </div>
-        <Button onClick={openCreateModal} className="hidden lg:inline-flex">
-          <Plus className="h-4 w-4" />
-          {t('accAddBtn')}
-        </Button>
+        <div className="flex gap-2">
+          <BoxEntry />
+          <Button onClick={openCreateModal} className="hidden lg:inline-flex">
+            <Plus className="h-4 w-4" />
+            {t('accAddBtn')}
+          </Button>
+        </div>
       </header>
 
       <AccessoryKpiGrid
@@ -125,8 +136,8 @@ export function AccessoriesPage() {
 
           {filteredSummaries.length === 0 ? (
             <EmptyState
-              title={t('accEmptyTitle')}
-              description={t('accEmptyDesc')}
+              title={t(summaries.length ? 'accEmptyTitle' : 'accFirst')}
+              description={t(summaries.length ? 'accEmptyDesc' : 'accFirstHint')}
               actionLabel={summaries.length > 0 ? t('accEmptyAction') : t('accAddBtn')}
               onAction={summaries.length > 0 ? resetFilters : openCreateModal}
             />

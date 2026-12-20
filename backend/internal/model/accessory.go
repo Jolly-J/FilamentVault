@@ -37,6 +37,7 @@ type AccessoryBatch struct {
 
 // AccessorySnapshot 为前端返回全量配件规格与采购补货历史快照。
 type AccessorySnapshot struct {
+	Boxes   []BoxPlan        `json:"boxes"`
 	Items   []AccessoryItem  `json:"items"`
 	Batches []AccessoryBatch `json:"batches"`
 }

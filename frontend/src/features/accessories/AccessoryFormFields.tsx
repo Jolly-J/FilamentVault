@@ -20,6 +20,7 @@ import { useI18n } from '@/i18n/I18nContext';
 import type { CustomOption } from '@/types/api';
 import { PRESET_ACCESSORY_UNITS } from '@/utils/accessoryHelpers';
 
+/** 表单草稿，允许用户输入中的空字符串。 */
 export interface AccessoryFormValues {
   category: string;
   customCategory: boolean;
@@ -40,6 +41,7 @@ export interface AccessoryFormValues {
   batchNotes: string;
 }
 
+/** 受控字段和可用字典。 */
 export interface AccessoryFormFieldsProps {
   values: AccessoryFormValues;
   isCreate: boolean;
@@ -48,6 +50,7 @@ export interface AccessoryFormFieldsProps {
   onChange: <K extends keyof AccessoryFormValues>(key: K, value: AccessoryFormValues[K]) => void;
 }
 
+/** 将补充档案和采购信息从首次录入中收起。 */
 export function AccessoryFormFields({
   values,
   isCreate,
@@ -59,112 +62,77 @@ export function AccessoryFormFields({
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="flex flex-col gap-1.5">
-          <div className="flex items-center justify-between">
-            <Label className="text-xs">{t('accFormCategoryLabel')}</Label>
-            <button
-              type="button"
-              onClick={() => onChange('customCategory', !values.customCategory)}
-              className="text-[11px] text-primary hover:underline"
-            >
-              {values.customCategory ? t('accFormCategoryPresetBtn') : t('accFormCategoryCustomBtn')}
-            </button>
-          </div>
-          {values.customCategory ? (
-            <Input
-              value={values.category}
-              onChange={(e) => onChange('category', e.target.value)}
-              placeholder={t('accFormCategoryCustomPlaceholder')}
-            />
-          ) : (
-            <Select value={values.category} onValueChange={(v) => onChange('category', v)}>
-              <SelectTrigger className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  {allCategories.map((c) => (
-                    <SelectItem key={c} value={c}>
-                      {labelAccessoryCategory(c)}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-          )}
-        </div>
-
+      <div className="grid grid-cols-1 gap-3">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="acc-name" className="text-xs">{t('accFormNameLabel')}</Label>
           <Input
-            id="acc-name"
+            id="acc-name" required
             value={values.name}
             onChange={(e) => onChange('name', e.target.value)}
             placeholder={t('accFormNamePlaceholder')}
           />
         </div>
 
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="acc-spec" className="text-xs">{t('accFormSpecLabel')}</Label>
-          <Input
-            id="acc-spec"
-            value={values.specSize}
-            onChange={(e) => onChange('specSize', e.target.value)}
-            placeholder={t('accFormSpecPlaceholder')}
-          />
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="acc-mat" className="text-xs">{t('accFormMaterialLabel')}</Label>
-          <Input
-            id="acc-mat"
-            value={values.materialFinish}
-            onChange={(e) => onChange('materialFinish', e.target.value)}
-            placeholder={t('accFormMaterialPlaceholder')}
-          />
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 sm:col-span-2">
+        {isCreate && (
+          <div className="flex flex-wrap gap-1.5">
+            {([
+              ['accScrew', '螺丝与紧固件', '颗'],
+              ['accInsert', '热熔螺母', '颗'],
+              ['accMagnet', '磁铁', '颗'],
+              ['accNozzle', '打印易损件', '个'],
+            ] as const).map(([key, category, unit]) => (
+              <button key={key} type="button" className="rounded-full border px-3 py-1.5 text-xs hover:bg-muted"
+                onClick={() => {
+                  onChange('category', category);
+                  onChange('customCategory', false);
+                  onChange('name', t(key));
+                  onChange('unit', unit);
+                  document.getElementById('acc-spec')?.focus();
+                }}>{t(key === 'accScrew' ? 'accScrewShort' : key)}</button>
+            ))}
+          </div>
+        )}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="acc-qty" className="text-xs">{t('accFormQtyLabel')}</Label>
+            <Label htmlFor="acc-spec" className="text-xs">{t('accFormSpecLabel')}</Label>
             <Input
-              id="acc-qty"
-              type="number"
-              min={0}
-              value={values.quantity}
-              onChange={(e) => onChange('quantity', e.target.value)}
+              id="acc-spec"
+              value={values.specSize}
+              onChange={(e) => onChange('specSize', e.target.value)}
+              placeholder={t('accFormSpecPlaceholder')}
             />
           </div>
-          <div className="flex flex-col gap-1.5">
-            <Label className="text-xs">{t('accFormUnitLabel')}</Label>
-            <Select value={values.unit} onValueChange={(v) => onChange('unit', v)}>
-              <SelectTrigger className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  {PRESET_ACCESSORY_UNITS.map((u) => (
-                    <SelectItem key={u} value={u}>
-                      {labelAccessoryUnit(u)}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="acc-threshold" className="text-xs">{t('accFormThresholdLabel')}</Label>
-            <Input
-              id="acc-threshold"
-              type="number"
-              min={0}
-              value={values.lowStockThreshold}
-              onChange={(e) => onChange('lowStockThreshold', e.target.value)}
-            />
+
+          <div className="grid grid-cols-2 gap-2">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="acc-qty" className="text-xs">{t('accFormQtyLabel')}</Label>
+              <Input
+                id="acc-qty" required max={Number.MAX_SAFE_INTEGER}
+                type="number"
+                min={0}
+                value={values.quantity}
+                onChange={(e) => onChange('quantity', e.target.value)}
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label className="text-xs">{t('accFormUnitLabel')}</Label>
+              <Select value={values.unit} onValueChange={(v) => onChange('unit', v)}>
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {PRESET_ACCESSORY_UNITS.map((u) => (
+                      <SelectItem key={u} value={u}>
+                        {labelAccessoryUnit(u)}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
         </div>
-
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="acc-loc" className="text-xs">{t('accFormLocationLabel')}</Label>
           <Input
@@ -175,28 +143,90 @@ export function AccessoryFormFields({
           />
         </div>
 
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="acc-url" className="text-xs">{t('accFormUrlLabel')}</Label>
-          <Input
-            id="acc-url"
-            value={values.purchaseUrl}
-            onChange={(e) => onChange('purchaseUrl', e.target.value)}
-            placeholder={t('accFormUrlPlaceholder')}
-          />
-        </div>
-      </div>
+        <details open={!isCreate}>
+          <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
+            {t('accExtra')} · {labelAccessoryCategory(values.category)}
+          </summary>
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center justify-between">
+                <Label className="text-xs">{t('accFormCategoryLabel')}</Label>
+                <button
+                  type="button"
+                  onClick={() => onChange('customCategory', !values.customCategory)}
+                  className="text-[11px] text-primary hover:underline"
+                >
+                  {values.customCategory ? t('accFormCategoryPresetBtn') : t('accFormCategoryCustomBtn')}
+                </button>
+              </div>
+              {values.customCategory ? (
+                <Input
+                  value={values.category}
+                  onChange={(e) => onChange('category', e.target.value)}
+                  placeholder={t('accFormCategoryCustomPlaceholder')}
+                />
+              ) : (
+                <Select value={values.category} onValueChange={(v) => onChange('category', v)}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      {allCategories.map((c) => (
+                        <SelectItem key={c} value={c}>
+                          {labelAccessoryCategory(c)}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              )}
+            </div>
 
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor="acc-notes" className="text-xs">{t('accFormNotesLabel')}</Label>
-        <Textarea
-          id="acc-notes"
-          rows={2}
-          value={values.notes}
-          onChange={(e) => onChange('notes', e.target.value)}
-          placeholder={t('accFormNotesPlaceholder')}
-        />
-      </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="acc-mat" className="text-xs">{t('accFormMaterialLabel')}</Label>
+              <Input
+                id="acc-mat"
+                value={values.materialFinish}
+                onChange={(e) => onChange('materialFinish', e.target.value)}
+                placeholder={t('accFormMaterialPlaceholder')}
+              />
+            </div>
 
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="acc-threshold" className="text-xs">{t('accFormThresholdLabel')}</Label>
+              <Input
+                id="acc-threshold"
+                type="number"
+                min={0}
+                value={values.lowStockThreshold}
+                onChange={(e) => onChange('lowStockThreshold', e.target.value)}
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="acc-url" className="text-xs">{t('accFormUrlLabel')}</Label>
+              <Input
+                id="acc-url"
+                value={values.purchaseUrl}
+                onChange={(e) => onChange('purchaseUrl', e.target.value)}
+                placeholder={t('accFormUrlPlaceholder')}
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="acc-notes" className="text-xs">{t('accFormNotesLabel')}</Label>
+            <Textarea
+              id="acc-notes"
+              rows={2}
+              value={values.notes}
+              onChange={(e) => onChange('notes', e.target.value)}
+              placeholder={t('accFormNotesPlaceholder')}
+            />
+          </div>
+
+        </details>
+      </div>
       {isCreate && (
         <div className="flex flex-col gap-3 rounded-2xl bg-muted/45 p-3.5">
           <div className="flex items-center justify-between">
@@ -245,7 +275,7 @@ export function AccessoryFormFields({
                   min={1}
                   value={values.purchaseQty}
                   onChange={(e) => onChange('purchaseQty', e.target.value)}
-                  placeholder={values.quantity || '50'}
+                  placeholder={values.quantity || '—'}
                 />
               </div>
               <div className="flex flex-col gap-1">

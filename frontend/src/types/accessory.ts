@@ -46,6 +46,7 @@ export interface AccessoryBatch {
 
 /** 后端配件库完整快照。 */
 export interface AccessorySnapshotData {
+  boxes?: BoxPlan[];
   items: AccessoryItem[];
   batches: AccessoryBatch[];
 }
@@ -54,6 +55,7 @@ export interface AccessorySnapshotData {
 export interface AccessoryItemSummary {
   item: AccessoryItem;
   batches: AccessoryBatch[];
+  boxes: BoxPlan[];
   status: AccessoryStockStatus;
   total_purchased: number;
   total_spend: number;
@@ -149,4 +151,27 @@ export interface UpdateAccessoryBatchInput {
   quantity: number;
   total_price: number | null;
   notes: string;
+}
+
+/** 盒装螺丝的共同属性及原始清单，金额保留输入文本避免浮点舍入。 */
+export interface BoxInput {
+  name: string;
+  category: string;
+  material_finish: string;
+  location: string;
+  unit: string;
+  purchase_date: string;
+  channel: string;
+  lines: string;
+  total_price: string;
+}
+
+/** 服务端预览和回执，核对后原样提交。 */
+export interface BoxPlan {
+  request_id: string;
+  revision: string;
+  input: BoxInput;
+  rows: { spec_size: string; item_id: number; quantity: number; before: number; after: number }[];
+  total_qty: number;
+  total_cents: number | null;
 }

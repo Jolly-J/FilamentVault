@@ -10,19 +10,21 @@ import { GlassSurface } from '@/components/GlassSurface';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/I18nContext';
 
+/** 导出包含整盒回执的完整业务数据。 */
 export function DataManagementCard() {
   const { data, backendConnected, requestConfirm, resetAllToSeed } = useVault();
-  const { data: accData, resetDemoAccessories } = useAccessories();
+  const { data: accData, loadState, resetDemoAccessories } = useAccessories();
   const { t } = useI18n();
 
   const handleExport = () => {
     const payload = {
-      schema_version: 2,
+      schema_version: 3,
       app_version: '0.2.0',
       exported_at: new Date().toISOString(),
       ...data,
       accessory_items: accData.items,
       accessory_batches: accData.batches,
+      accessory_boxes: accData.boxes ?? [],
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -42,14 +44,14 @@ export function DataManagementCard() {
             specs: data.specs.length,
             batches: data.batches.length,
             accItems: accData.items.length,
-            accBatches: accData.batches.length,
+            accBatches: accData.batches.length + (accData.boxes?.length ?? 0),
           })}
           {backendConnected ? t('dataStorageSqlite') : t('dataStorageLocal')}
         </p>
       </div>
 
       <div className="flex flex-wrap items-center gap-2.5">
-        <Button variant="outline" onClick={handleExport}>
+        <Button variant="outline" disabled={loadState !== 'ready'} onClick={handleExport}>
           <Download className="h-4 w-4" />
           {t('dataExportBtn')}
         </Button>

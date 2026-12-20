@@ -15,6 +15,8 @@ import (
 
 // AccessoryService 定义配件库业务服务接口。
 type AccessoryService interface {
+	PreviewBox(context.Context, model.BoxInput) (model.BoxPlan, error)
+	CommitBox(context.Context, model.BoxPlan) (model.BoxPlan, error)
 	GetSnapshot(ctx context.Context) (model.AccessorySnapshot, error)
 	CreateItem(ctx context.Context, req model.CreateAccessoryRequest) (int64, model.AccessorySnapshot, error)
 	UpdateItem(ctx context.Context, itemID int64, req model.UpdateAccessoryRequest) (model.AccessorySnapshot, error)

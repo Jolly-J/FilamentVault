@@ -5,6 +5,7 @@
  */
 import type {
   AccessoryBatch,
+  BoxPlan,
   AccessoryDistributionItem,
   AccessoryFilters,
   AccessoryItem,
@@ -56,6 +57,7 @@ export function isSafeHttpUrl(raw: string): boolean {
 export function buildAccessorySummaries(
   items: AccessoryItem[],
   batches: AccessoryBatch[],
+  boxes: BoxPlan[] = [],
 ): AccessoryItemSummary[] {
   const batchesByItem = new Map<number, AccessoryBatch[]>();
   for (const batch of batches) {
@@ -64,12 +66,23 @@ export function buildAccessorySummaries(
     batchesByItem.set(batch.item_id, list);
   }
 
+  const byItem = new Map<number, BoxPlan[]>();
+  for (const box of boxes) {
+    for (const row of box.rows) {
+      const list = byItem.get(row.item_id) ?? [];
+      list.push(box);
+      byItem.set(row.item_id, list);
+    }
+  }
   return items.map((item) => {
+    const receipts = byItem.get(item.id) ?? [];
     const list = [...(batchesByItem.get(item.id) ?? [])].sort((a, b) => {
       if (b.purchase_date !== a.purchase_date) return b.purchase_date.localeCompare(a.purchase_date);
       return b.id - a.id;
     });
-    let totalPurchased = 0;
+    // 只累加本规格的采购数。组合包没有独立单价，金额只计入整盒汇总。
+    let totalPurchased = receipts.reduce((sum, b) =>
+      sum + (b.rows.find((row) => row.item_id === item.id)?.quantity ?? 0), 0);
     let totalSpend = 0;
     for (const batch of list) {
       totalPurchased += batch.quantity;
@@ -79,6 +92,7 @@ export function buildAccessorySummaries(
     return {
       item,
       batches: list,
+      boxes: receipts,
       status: getAccessoryStockStatus(item),
       total_purchased: totalPurchased,
       total_spend: totalSpend,
@@ -87,6 +101,12 @@ export function buildAccessorySummaries(
       latest_channel: latest?.channel ?? '',
     };
   });
+}
+
+/** 同一尺寸允许输入 x、* 或乘号，数字字段去除多余零。 */
+export function normalizeSpecSearch(value: string) {
+  return value.toLowerCase().replace(/(\d)\s*[x×*]\s*(?=\d)/g, '$1×')
+    .replace(/\d+(?:\.\d+)?/g, (n) => n.replace(/^0+(?=\d)/, '').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, ''));
 }
 
 /** 根据关键词、分类、收纳位置与状态筛选并排序配件列表。 */
@@ -104,7 +124,7 @@ export function filterAndSortAccessories(
     if (!kw) return true;
     return (
       item.name.toLowerCase().includes(kw) ||
-      item.spec_size.toLowerCase().includes(kw) ||
+      normalizeSpecSearch(item.spec_size).includes(normalizeSpecSearch(kw)) ||
       item.material_finish.toLowerCase().includes(kw) ||
       item.category.toLowerCase().includes(kw) ||
       item.location.toLowerCase().includes(kw) ||
@@ -140,6 +160,7 @@ export function filterAndSortAccessories(
 export function computeAccessoryStats(
   summaries: AccessoryItemSummary[],
   batches: AccessoryBatch[],
+  boxes: BoxPlan[] = [],
 ): AccessoryStats {
   let inStockItems = 0;
   let lowStockItems = 0;
@@ -193,6 +214,16 @@ export function computeAccessoryStats(
     }
   }
 
+  // 按下单时的分类和位置归集，每个盒号只计算一次。
+  for (const box of boxes) {
+    const amount = (box.total_cents ?? 0) / 100;
+    totalSpend += amount;
+    const cat = categoryMap.get(box.input.category);
+    const loc = locationMap.get(box.input.location);
+    if (cat) cat.total_spend += amount;
+    if (loc) loc.total_spend += amount;
+  }
+
   const byCountDesc = (a: AccessoryDistributionItem, b: AccessoryDistributionItem) =>
     b.items_count - a.items_count || b.total_spend - a.total_spend;
 
@@ -208,4 +239,9 @@ export function computeAccessoryStats(
     category_distribution: [...categoryMap.values()].sort(byCountDesc),
     location_distribution: [...locationMap.values()].sort(byCountDesc),
   };
+}
+
+/** 新增和补货使用本地日历日期，避免东八区凌晨默认到昨天。 */
+export function localDate() {
+  return new Date().toLocaleDateString('sv-SE');
 }

@@ -22,6 +22,7 @@ var (
 
 // AccessoryRepository 定义配件库完整持久化接口。
 type AccessoryRepository interface {
+	BoxRepository
 	GetSnapshot(ctx context.Context) (model.AccessorySnapshot, error)
 	CreateItem(ctx context.Context, req model.CreateAccessoryRequest) (int64, error)
 	UpdateItem(ctx context.Context, itemID int64, req model.UpdateAccessoryRequest) error
@@ -42,37 +43,23 @@ func NewAccessoryRepository(db *sql.DB) AccessoryRepository {
 }
 
 func (r *accessoryRepo) GetSnapshot(ctx context.Context) (model.AccessorySnapshot, error) {
-	snapshot := model.AccessorySnapshot{
-		Items:   []model.AccessoryItem{},
-		Batches: []model.AccessoryBatch{},
-	}
-
-	itemRows, err := r.db.QueryContext(ctx, `
-		SELECT id, category, name, spec_size, material_finish, unit,
-		       quantity, low_stock_threshold, location, purchase_url, notes, created_at, updated_at
-		FROM accessory_items ORDER BY id DESC
-	`)
+	// 同一个读事务保证库存、单件采购、整盒回执处于同一时点。
+	var snapshot model.AccessorySnapshot
+	tx, err := r.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
 	if err != nil {
-		return snapshot, fmt.Errorf("查询配件列表失败: %w", err)
-	}
-	defer itemRows.Close()
-
-	for itemRows.Next() {
-		var item model.AccessoryItem
-		if err := itemRows.Scan(
-			&item.ID, &item.Category, &item.Name, &item.SpecSize, &item.MaterialFinish, &item.Unit,
-			&item.Quantity, &item.LowStockThreshold, &item.Location, &item.PurchaseURL, &item.Notes,
-			&item.CreatedAt, &item.UpdatedAt,
-		); err != nil {
-			return snapshot, fmt.Errorf("扫描配件记录失败: %w", err)
-		}
-		snapshot.Items = append(snapshot.Items, item)
-	}
-	if err := itemRows.Err(); err != nil {
 		return snapshot, err
 	}
-
-	batchRows, err := r.db.QueryContext(ctx, `
+	defer tx.Rollback()
+	snapshot.Items, err = readItems(ctx, tx)
+	if err != nil {
+		return snapshot, err
+	}
+	snapshot.Boxes, err = readBoxes(ctx, tx)
+	if err != nil {
+		return snapshot, err
+	}
+	snapshot.Batches = []model.AccessoryBatch{}
+	batchRows, err := tx.QueryContext(ctx, `
 		SELECT id, item_id, purchase_date, channel, quantity, total_price, currency, notes, created_at, updated_at
 		FROM accessory_batches ORDER BY purchase_date DESC, id DESC
 	`)
@@ -259,4 +246,35 @@ func (r *accessoryRepo) DeleteBatch(ctx context.Context, batchID int64) error {
 		return ErrAccessoryBatchNotFound
 	}
 	return nil
+}
+
+// readItems 为整盒写入前的复核和常规快照读取同一组库存字段。
+func readItems(ctx context.Context, tx *sql.Tx) ([]model.AccessoryItem, error) {
+	items := []model.AccessoryItem{}
+	itemRows, err := tx.QueryContext(ctx, `
+		SELECT id, category, name, spec_size, material_finish, unit,
+		       quantity, low_stock_threshold, location, purchase_url, notes, created_at, updated_at
+		FROM accessory_items ORDER BY id DESC
+	`)
+	if err != nil {
+		return nil, fmt.Errorf("查询配件列表失败: %w", err)
+	}
+	defer itemRows.Close()
+
+	for itemRows.Next() {
+		var item model.AccessoryItem
+		if err := itemRows.Scan(
+			&item.ID, &item.Category, &item.Name, &item.SpecSize, &item.MaterialFinish, &item.Unit,
+			&item.Quantity, &item.LowStockThreshold, &item.Location, &item.PurchaseURL, &item.Notes,
+			&item.CreatedAt, &item.UpdatedAt,
+		); err != nil {
+			return nil, fmt.Errorf("扫描配件记录失败: %w", err)
+		}
+		items = append(items, item)
+	}
+	if err := itemRows.Err(); err != nil {
+		return nil, err
+	}
+
+	return items, nil
 }

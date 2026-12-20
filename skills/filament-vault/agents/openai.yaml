@@ -1,0 +1,4 @@
+interface:
+  display_name: "耗材库 FilamentVault"
+  short_description: "查询打印耗材、五金及采购，按授权通过 CLI 核对和更新库存"
+  default_prompt: "使用 $filament-vault 查询库存并为我预览这盒螺丝的入库明细。"

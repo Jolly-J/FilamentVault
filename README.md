@@ -20,6 +20,27 @@
 
 ---
 
+## 配件入库与 AI 命令行
+
+在配件库中，单件可连续保存不同规格。整盒螺丝可点选长度、改单格数量，或粘贴 `M3×6 50颗，M4x10 20颗`，核对后整单提交。品名、分类、材质、单位、位置和规范化尺寸都相同才补货。整盒实付只记一笔，留空且原文无金额则仅入库。整盒账单保留购买时信息，不分摊到单件，删除配件也会保留整盒回执。本功能需要新版后端，离线演示只支持单件。首次升级会在原数据库旁创建备份。
+
+在仓库根目录执行以下命令。将地址换为实际运行的服务根地址，桌面版使用启动日志中的端口。
+
+```sh
+(cd backend && go build -o ../fv ./cmd/fv)
+export FV_URL=http://127.0.0.1:18080
+./fv status
+./fv accessories --search M3x10
+echo '{"name":"内六角杯头螺丝","material_finish":"304","lines":"M3×6、8、10 各50颗","total_price":"29.90"}' | ./fv box --input - > kit-preview.json
+cat kit-preview.json
+# 核对目标、数量和金额，确认需要写入时才执行下一行
+# ./fv apply --input kit-preview.json
+```
+
+用 `fv help` 查看命令。把 `fv` 放入工具可执行路径，按所用 AI 客户端的方式加载 [filament-vault 技能](skills/filament-vault/SKILL.md)。CLI 和应用共用现有 HTTP 接口，无需给 AI 数据库路径。整盒可用相同预览重试。其他写操作在提交前复查库存快照，并在本机用户配置目录的 `filament-vault/operations` 登记请求摘要，不能跨设备去重。删除额外要求 `--confirm-delete`。这些保护适用于 CLI 流程，现有局域网服务仍免登录。网页打开期间通过 CLI 更改库存后，请刷新查看。
+
+---
+
 ## 为什么做这个？
 
 入坑 3D 打印之后，耗材很容易越囤越多。抽屉和防潮箱里塞了二三十卷料，每次切片前最烦的几件事基本都一样：

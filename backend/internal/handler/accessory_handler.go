@@ -5,6 +5,8 @@
 package handler
 
 import (
+	"encoding/json"
+	"io"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -142,4 +144,48 @@ func (h *AccessoryHandler) DeleteBatch(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, model.NewSuccessResponse(snap))
+}
+
+// readBox 限制请求大小，禁止未知字段静默丢失（例如 AI 拼错材质字段）。
+func readBox(c *gin.Context, out any) bool {
+	d := json.NewDecoder(http.MaxBytesReader(c.Writer, c.Request.Body, 256<<10))
+	d.DisallowUnknownFields()
+	if d.Decode(out) != nil || d.Decode(new(any)) != io.EOF {
+		c.JSON(400, model.NewErrorResponse(model.CodeInvalidParam, "请检查整盒请求格式和字段名称"))
+		return false
+	}
+	return true
+}
+
+// PreviewBox 只读取库存，返回待核对明细。
+func (h *AccessoryHandler) PreviewBox(c *gin.Context) {
+	var req model.BoxInput
+	if !readBox(c, &req) {
+		return
+	}
+	plan, err := h.svc.PreviewBox(c.Request.Context(), req)
+	if err != nil {
+		writeServiceError(c, err)
+		return
+	}
+	c.JSON(200, model.NewSuccessResponse(plan))
+}
+
+// CommitBox 只接受原始核对结果，响应中包含当前完整快照。
+func (h *AccessoryHandler) CommitBox(c *gin.Context) {
+	var req model.BoxPlan
+	if !readBox(c, &req) {
+		return
+	}
+	receipt, err := h.svc.CommitBox(c.Request.Context(), req)
+	if err != nil {
+		writeServiceError(c, err)
+		return
+	}
+	snap, err := h.svc.GetSnapshot(c.Request.Context())
+	if err != nil {
+		writeServiceError(c, err)
+		return
+	}
+	c.JSON(200, model.NewSuccessResponse(gin.H{"receipt": receipt, "snapshot": snap}))
 }

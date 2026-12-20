@@ -8,10 +8,11 @@ import { useAccessoryActions } from '@/app/useAccessoryActions';
 import { useVault } from '@/app/VaultContext';
 import { toast } from '@/components/ui/toast';
 import { useI18n } from '@/i18n/I18nContext';
-import { fetchAccessorySnapshot } from '@/services/accessoryApi';
+import { commitBoxApi, fetchAccessorySnapshot, previewBoxApi } from '@/services/accessoryApi';
 import { loadAccessoryDemoData, saveAccessoryDemoData } from '@/services/mockAccessorySeed';
 import type {
   AccessoryBatch,
+  BoxPlan,
   AccessoryFilters,
   AccessoryItemSummary,
   AccessorySnapshotData,
@@ -42,6 +43,10 @@ const EMPTY_ACCESSORIES: AccessorySnapshotData = { items: [], batches: [] };
 
 interface AccessoryContextValue {
   data: AccessorySnapshotData;
+  loadState: 'loading' | 'ready' | 'error';
+  retry: () => void;
+  previewBox: typeof previewBoxApi;
+  commitBox: (plan: BoxPlan) => Promise<void>;
   summaries: AccessoryItemSummary[];
   stats: AccessoryStats;
   viewMode: AccessoryViewMode;
@@ -65,23 +70,26 @@ interface AccessoryContextValue {
   editingBatch: AccessoryBatch | null;
   openEditBatchModal: (batch: AccessoryBatch) => void;
   closeEditBatchModal: () => void;
-  createAccessory: (input: CreateAccessoryInput) => Promise<void>;
-  updateAccessory: (itemId: number, input: UpdateAccessoryInput) => Promise<void>;
+  createAccessory: (input: CreateAccessoryInput) => Promise<boolean>;
+  updateAccessory: (itemId: number, input: UpdateAccessoryInput) => Promise<boolean>;
   adjustStock: (itemId: number, input: AdjustAccessoryStockInput) => Promise<void>;
   deleteAccessories: (itemIds: number[]) => Promise<void>;
-  addRestockBatch: (input: AddAccessoryBatchInput) => Promise<void>;
-  updateAccessoryBatch: (batchId: number, input: UpdateAccessoryBatchInput) => Promise<void>;
-  deleteAccessoryBatch: (batchId: number) => Promise<void>;
+  addRestockBatch: (input: AddAccessoryBatchInput) => Promise<boolean>;
+  updateAccessoryBatch: (batchId: number, input: UpdateAccessoryBatchInput) => Promise<boolean>;
+  deleteAccessoryBatch: (batchId: number) => Promise<boolean>;
   resetDemoAccessories: () => void;
 }
 
 const AccessoryContext = createContext<AccessoryContextValue | null>(null);
 
+/** 区分加载中、接口失败与真实空库，统一更新配件快照。 */
 export function AccessoryProvider({ children }: { children: ReactNode }) {
   const { backendConnected, offlineDemoMode, showToast } = useVault();
   const { t } = useI18n();
 
   const [data, setData] = useState<AccessorySnapshotData>(EMPTY_ACCESSORIES);
+  const [loadState, setLoadState] = useState<AccessoryContextValue['loadState']>('loading');
+  const [attempt, setAttempt] = useState(0);
   const [viewMode, setViewMode] = useState<AccessoryViewMode>('table');
   const [filters, setFilters] = useState<AccessoryFilters>(DEFAULT_ACCESSORY_FILTERS);
   const [detailItemId, setDetailItemId] = useState<number | null>(null);
@@ -94,12 +102,17 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (backendConnected) {
       let active = true;
+      setLoadState('loading');
       void fetchAccessorySnapshot()
         .then((snap) => {
-          if (active) setData(snap);
+          if (active) {
+            setData(snap);
+            setLoadState('ready');
+          }
         })
         .catch(() => {
-          // 首次连接重试失败静默等待用户重连
+          // 请求失败不能当成零库存，也不能用空快照导出备份。
+          if (active) setLoadState('error');
         });
       return () => {
         active = false;
@@ -107,17 +120,19 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
     }
     if (offlineDemoMode) {
       setData(loadAccessoryDemoData());
+      setLoadState('ready');
       return;
     }
+    setLoadState('loading');
     setData(EMPTY_ACCESSORIES);
-  }, [backendConnected, offlineDemoMode]);
+  }, [backendConnected, offlineDemoMode, attempt]);
 
   useEffect(() => {
-    if (offlineDemoMode && !backendConnected) saveAccessoryDemoData(data);
-  }, [offlineDemoMode, backendConnected, data]);
+    if (offlineDemoMode && !backendConnected && loadState === 'ready') saveAccessoryDemoData(data);
+  }, [offlineDemoMode, backendConnected, data, loadState]);
 
-  const summaries = useMemo(() => buildAccessorySummaries(data.items, data.batches), [data]);
-  const stats = useMemo(() => computeAccessoryStats(summaries, data.batches), [summaries, data.batches]);
+  const summaries = useMemo(() => buildAccessorySummaries(data.items, data.batches, data.boxes), [data]);
+  const stats = useMemo(() => computeAccessoryStats(summaries, data.batches, data.boxes), [summaries, data]);
 
   const commitOffline = useCallback(
     (label: string, next: AccessorySnapshotData, allowUndo = true) => {
@@ -170,6 +185,16 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
     <AccessoryContext.Provider
       value={{
         data,
+        loadState,
+        retry: () => setAttempt((n) => n + 1),
+        previewBox: previewBoxApi,
+        commitBox: async (plan) => {
+          const result = await commitBoxApi(plan);
+          setData(result.snapshot);
+          setFilters(DEFAULT_ACCESSORY_FILTERS);
+          setViewMode('table');
+          showToast(t('accBoxDone', { count: plan.rows.length, qty: plan.total_qty }), 'success');
+        },
         summaries,
         stats,
         viewMode,
@@ -201,6 +226,7 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
   );
 }
 
+/** 获取配件数据及业务操作。 */
 export function useAccessories(): AccessoryContextValue {
   const ctx = useContext(AccessoryContext);
   if (!ctx) throw new Error('useAccessories 必须在 AccessoryProvider 内部使用');

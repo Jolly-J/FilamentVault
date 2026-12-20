@@ -48,6 +48,8 @@ func New(cfg config.Config, handlers Handlers) *gin.Engine {
 		v1.DELETE("/options/:id", handlers.Vault.DeleteOption)
 
 		if handlers.Accessory != nil {
+			v1.POST("/accessories/boxes/preview", handlers.Accessory.PreviewBox)
+			v1.POST("/accessories/boxes/commit", handlers.Accessory.CommitBox)
 			v1.GET("/accessories/snapshot", handlers.Accessory.GetSnapshot)
 			v1.POST("/accessories", handlers.Accessory.CreateItem)
 			v1.PUT("/accessories/:id", handlers.Accessory.UpdateItem)

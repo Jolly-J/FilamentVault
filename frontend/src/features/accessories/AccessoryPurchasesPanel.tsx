@@ -31,10 +31,11 @@ import {
 } from '@/components/ui/table';
 import { AccessoryCategoryIcon } from '@/features/accessories/AccessoryCategoryIcon';
 import { useI18n } from '@/i18n/I18nContext';
-import { getUnitPriceFromBatch } from '@/utils/accessoryHelpers';
+import { getUnitPriceFromBatch, normalizeSpecSearch } from '@/utils/accessoryHelpers';
 
 const ALL = '__all__';
 
+/** 按采购单展示整盒及单件流水。 */
 export function AccessoryPurchasesPanel({ viewSwitch }: { viewSwitch: ReactNode }) {
   const { data, openDetail, openEditBatchModal } = useAccessories();
   const { getOptionsByCategory } = useVault();
@@ -45,23 +46,33 @@ export function AccessoryPurchasesPanel({ viewSwitch }: { viewSwitch: ReactNode 
   const [pageSize, setPageSize] = useState(10);
   const [page, setPage] = useState(1);
 
-  const channels = getOptionsByCategory('channel');
+  const channels = [...new Set([
+    ...getOptionsByCategory('channel').map((o) => o.value),
+    ...data.batches.map((b) => b.channel),
+    ...(data.boxes ?? []).map((b) => b.input.channel),
+  ].filter(Boolean))];
   const itemMap = useMemo(() => new Map(data.items.map((i) => [i.id, i])), [data.items]);
 
   const rows = useMemo(() => {
     const kw = keyword.trim().toLowerCase();
-    return data.batches
-      .map((batch) => ({ batch, item: itemMap.get(batch.item_id) }))
-      .filter((pair): pair is { batch: typeof pair.batch; item: NonNullable<typeof pair.item> } => {
-        if (!pair.item) return false;
-        if (channelFilter && pair.batch.channel !== channelFilter) return false;
+    const singles = data.batches.flatMap((batch) => {
+      const item = itemMap.get(batch.item_id);
+      return item ? [{ batch, item, box: null }] : [];
+    });
+    // 组合包在流水中保持一行，关联规格被删除后仍保留下单时的品名与金额。
+    const boxes = (data.boxes ?? []).map((box) => ({
+      box, item: { ...box.input, spec_size: box.rows.map((row) => row.spec_size).join(' ') },
+      batch: { purchase_date: box.input.purchase_date, quantity: box.total_qty, id: 0,
+        total_price: (box.total_cents ?? 0) / 100, channel: box.input.channel, notes: '' },
+    }));
+    return [...singles, ...boxes]
+      .filter(({ item, batch }) => {
+        if (channelFilter && batch.channel !== channelFilter) return false;
         if (!kw) return true;
-        return (
-          pair.item.name.toLowerCase().includes(kw) ||
-          pair.item.spec_size.toLowerCase().includes(kw) ||
-          pair.batch.channel.toLowerCase().includes(kw) ||
-          pair.batch.notes.toLowerCase().includes(kw)
-        );
+        return item.name.toLowerCase().includes(kw) ||
+          normalizeSpecSearch(item.spec_size).includes(normalizeSpecSearch(kw)) ||
+          item.material_finish.toLowerCase().includes(kw) || item.location.toLowerCase().includes(kw) ||
+          batch.channel.toLowerCase().includes(kw) || batch.notes.toLowerCase().includes(kw);
       })
       .sort((a, b) => {
         if (b.batch.purchase_date !== a.batch.purchase_date) {
@@ -69,7 +80,7 @@ export function AccessoryPurchasesPanel({ viewSwitch }: { viewSwitch: ReactNode 
         }
         return b.batch.id - a.batch.id;
       });
-  }, [data.batches, itemMap, keyword, channelFilter]);
+  }, [data.batches, data.boxes, itemMap, keyword, channelFilter]);
 
   const summary = useMemo(() => {
     let totalQty = 0;
@@ -123,8 +134,8 @@ export function AccessoryPurchasesPanel({ viewSwitch }: { viewSwitch: ReactNode 
                 <SelectGroup>
                   <SelectItem value={ALL}>{t('accLedgerChannelAll')}</SelectItem>
                   {channels.map((c) => (
-                    <SelectItem key={c.id} value={c.value}>
-                      {labelChannel(c.value)}
+                    <SelectItem key={c} value={c}>
+                      {labelChannel(c)}
                     </SelectItem>
                   ))}
                 </SelectGroup>
@@ -176,7 +187,25 @@ export function AccessoryPurchasesPanel({ viewSwitch }: { viewSwitch: ReactNode 
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {pageRows.map(({ batch, item }) => {
+                {pageRows.map(({ batch, item, box }) => {
+                  if (box) return (
+                    <TableRow key={box.request_id}>
+                      <TableCell colSpan={6} className="whitespace-normal p-4">
+                        <details>
+                          <summary className="cursor-pointer text-sm font-medium">
+                            <span className="text-xs text-muted-foreground">{batch.purchase_date} · {t('boxAdd')}</span>
+                            <span className="mx-2">{item.name} {item.material_finish}</span>
+                            {t('boxCount', { count: box.rows.length, qty: box.total_qty })}
+                            <span className="ml-2 text-primary">{formatMoney(batch.total_price ?? 0)}</span>
+                          </summary>
+                          <p className="mt-2 text-xs text-muted-foreground">
+                            {[item.location, batch.channel, ...box.rows.map((line) =>
+                              line.spec_size + ' × ' + line.quantity)].filter(Boolean).join(' · ')}
+                          </p>
+                        </details>
+                      </TableCell>
+                    </TableRow>
+                  );
                   const unitCost = getUnitPriceFromBatch(batch);
                   const unitLabel = labelAccessoryUnit(item.unit);
                   return (

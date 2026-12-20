@@ -16,6 +16,7 @@ import { AccessoryCategoryIcon } from '@/features/accessories/AccessoryCategoryI
 import { useI18n } from '@/i18n/I18nContext';
 import { getUnitPriceFromBatch, isSafeHttpUrl } from '@/utils/accessoryHelpers';
 
+/** 展示单件和整盒历史，单件价格仅统计独立采购。 */
 export function AccessoryDetailDrawer() {
   const {
     summaries,
@@ -114,7 +115,7 @@ export function AccessoryDetailDrawer() {
                 </p>
               </div>
               <div className="rounded-xl bg-muted/40 p-3">
-                <p className="text-muted-foreground">{t('accDetailTotalSpend')}</p>
+                <p className="text-muted-foreground">{t(summary.boxes.length ? 'boxSingleSpend' : 'accDetailTotalSpend')}</p>
                 <p className="mt-0.5 text-sm font-semibold tabular-nums">
                   {formatMoney(summary.total_spend)}
                 </p>
@@ -145,9 +146,15 @@ export function AccessoryDetailDrawer() {
 
             <div className="flex flex-col gap-2">
               <h3 className="text-xs font-semibold text-muted-foreground">
-                {t('accDetailBatchesTitle', { count: summary.batches.length })}
+                {t('accDetailBatchesTitle', { count: summary.batches.length + summary.boxes.length })}
               </h3>
-              {summary.batches.length === 0 ? (
+              {summary.boxes.map((box) => (
+                <div key={box.request_id} className="rounded-xl bg-muted/50 p-3 text-xs">
+                  {box.input.purchase_date} · +{box.rows.find((line) => line.item_id === item.id)?.quantity} {unitLabel}
+                  <p className="mt-1 text-muted-foreground">{t('boxWholePrice', { price: formatMoney((box.total_cents ?? 0) / 100) })}</p>
+                </div>
+              ))}
+              {summary.batches.length + summary.boxes.length === 0 ? (
                 <p className="rounded-xl bg-muted/30 px-3 py-4 text-center text-xs text-muted-foreground">
                   {t('accDetailBatchesEmpty')}
                 </p>

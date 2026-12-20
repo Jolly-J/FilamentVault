@@ -34,6 +34,7 @@ interface UseAccessoryActionsParams {
   onResetUI: () => void;
 }
 
+/** 以保存结果通知弹窗，提交失败保留用户输入。 */
 export function useAccessoryActions({
   data,
   backendConnected,
@@ -54,8 +55,9 @@ export function useAccessoryActions({
           showToast(t('accToastCreated', { name: input.name }), 'success');
         } catch (err) {
           showToast(err instanceof Error ? err.message : t('accToastOpFailed'), 'error');
+          return false;
         }
-        return;
+        return true;
       }
       const now = new Date().toISOString();
       const nextItemId = data.items.reduce((m, i) => Math.max(m, i.id), 0) + 1;
@@ -95,6 +97,7 @@ export function useAccessoryActions({
         items: [newItem, ...data.items],
         batches: nextBatches,
       });
+      return true;
     },
     [backendConnected, commitOffline, data, setData, showToast, t],
   );
@@ -107,14 +110,16 @@ export function useAccessoryActions({
           showToast(t('accToastUpdated'), 'success');
         } catch (err) {
           showToast(err instanceof Error ? err.message : t('accToastOpFailed'), 'error');
+          return false;
         }
-        return;
+        return true;
       }
       const now = new Date().toISOString();
       commitOffline(t('accToastUpdated'), {
         ...data,
         items: data.items.map((item) => (item.id === itemId ? { ...item, ...input, updated_at: now } : item)),
       });
+      return true;
     },
     [backendConnected, commitOffline, data, setData, showToast, t],
   );
@@ -186,8 +191,9 @@ export function useAccessoryActions({
           showToast(t('accToastRestocked', { qty: input.quantity, unit: target?.unit ?? '颗' }), 'success');
         } catch (err) {
           showToast(err instanceof Error ? err.message : t('accToastOpFailed'), 'error');
+          return false;
         }
-        return;
+        return true;
       }
       const now = new Date().toISOString();
       const nextId = data.batches.reduce((m, b) => Math.max(m, b.id), 0) + 1;
@@ -211,6 +217,7 @@ export function useAccessoryActions({
           ...data.batches,
         ],
       });
+      return true;
     },
     [backendConnected, commitOffline, data, setData, showToast, t],
   );
@@ -223,14 +230,16 @@ export function useAccessoryActions({
           showToast(t('accToastBatchUpdated'), 'success');
         } catch (err) {
           showToast(err instanceof Error ? err.message : t('accToastOpFailed'), 'error');
+          return false;
         }
-        return;
+        return true;
       }
       const now = new Date().toISOString();
       commitOffline(t('accToastBatchUpdated'), {
         ...data,
         batches: data.batches.map((b) => (b.id === batchId ? { ...b, ...input, updated_at: now } : b)),
       });
+      return true;
     },
     [backendConnected, commitOffline, data, setData, showToast, t],
   );
@@ -243,13 +252,15 @@ export function useAccessoryActions({
           showToast(t('accToastBatchDeleted'), 'success');
         } catch (err) {
           showToast(err instanceof Error ? err.message : t('accToastOpFailed'), 'error');
+          return false;
         }
-        return;
+        return true;
       }
       commitOffline(t('accToastBatchDeleted'), {
         ...data,
         batches: data.batches.filter((b) => b.id !== batchId),
       });
+      return true;
     },
     [backendConnected, commitOffline, data, setData, showToast, t],
   );
