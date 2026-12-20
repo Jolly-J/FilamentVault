@@ -117,11 +117,7 @@ function RestockDraft() {
       open
       onClose={() => { if (!busy) handleClose(); }}
       title={isEditing ? t('accEditBatchTitle') : t('accRestockTitle')}
-      subtitle={
-        targetItem
-          ? `${targetItem.spec_size ? `${targetItem.spec_size} · ` : ''}${targetItem.name}`
-          : undefined
-      }
+      subtitle={targetItem ? [targetItem.name, targetItem.spec_size].filter(Boolean).join(' · ') : undefined}
       maxWidthClass="sm:max-w-md"
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">

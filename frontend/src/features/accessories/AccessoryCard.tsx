@@ -3,7 +3,7 @@
  * 所属模块：frontend/src/features/accessories
  * 依赖边界：复用 GlassSurface、AccessoryCategoryIcon、Badge、Button 与 useI18n。
  */
-import { MapPin, Minus, Plus, SlidersHorizontal } from 'lucide-react';
+import { MapPin, Minus, Plus, ClipboardList } from 'lucide-react';
 import { motion } from 'motion/react';
 import { GlassSurface } from '@/components/GlassSurface';
 import { Badge } from '@/components/ui/badge';
@@ -13,6 +13,7 @@ import { useI18n } from '@/i18n/I18nContext';
 import type { AccessoryItemSummary } from '@/types/accessory';
 import { SPRING_SNAPPY } from '@/utils/motionPresets';
 
+/** 配件摘要与快捷操作。 */
 export interface AccessoryCardProps {
   summary: AccessoryItemSummary;
   onSelect: (itemId: number) => void;
@@ -21,6 +22,7 @@ export interface AccessoryCardProps {
   onRestock: (itemId: number) => void;
 }
 
+/** 网格中保留完整的品名与规格层级。 */
 export function AccessoryCard({
   summary,
   onSelect,
@@ -36,15 +38,15 @@ export function AccessoryCard({
     <motion.div layout="position" transition={SPRING_SNAPPY}>
       <GlassSurface
         variant="card"
-        className="flex h-full flex-col justify-between gap-3 p-4 transition-colors hover:ring-1 hover:ring-primary/30"
+        className="flex h-full flex-col justify-between gap-3 p-3 sm:p-4 transition-colors hover:ring-1 hover:ring-primary/30"
       >
         <button
           type="button"
           onClick={() => onSelect(item.id)}
-          className="flex flex-col gap-2.5 text-left"
+          className="flex w-full min-w-0 flex-col gap-2.5 text-left"
         >
-          <div className="flex items-start justify-between gap-2">
-            <AccessoryCategoryIcon category={item.category} size="md" />
+          <div className="flex flex-wrap items-start justify-between gap-1.5">
+            <AccessoryCategoryIcon item={item} size="md" className="size-9 sm:size-11" />
             {status === 'out_of_stock' ? (
               <Badge variant="destructive" className="text-[10px]">
                 {t('accStatusBadgeOut')}
@@ -54,22 +56,22 @@ export function AccessoryCard({
                 {t('accStatusBadgeLow', { threshold: item.low_stock_threshold })}
               </Badge>
             ) : (
-              <Badge variant="secondary" className="text-[10px]">
+              <Badge variant="secondary" className="max-w-full px-1.5 text-[10px]">
                 {labelAccessoryCategory(item.category)}
               </Badge>
             )}
           </div>
 
-          <div className="min-w-0">
+          <div className="w-full min-w-0">
+            <p className="line-clamp-2 break-words text-sm font-semibold">{item.name}</p>
             {item.spec_size && (
-              <p className="truncate font-mono text-sm font-bold tracking-tight text-primary">
+              <p className="mt-1 line-clamp-2 break-words text-xs font-medium text-foreground/80">
                 {item.spec_size}
               </p>
             )}
-            <p className="truncate text-sm font-semibold">{item.name}</p>
-            <p className="mt-0.5 truncate text-xs text-muted-foreground">
-              {item.material_finish || labelAccessoryCategory(item.category)}
-            </p>
+            {item.material_finish && (
+              <p className="mt-0.5 truncate text-xs text-muted-foreground">{item.material_finish}</p>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
@@ -85,7 +87,7 @@ export function AccessoryCard({
           </div>
         </button>
 
-        <div className="flex items-center justify-between gap-2 border-t border-border/50 pt-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-2.5">
           <button
             type="button"
             onClick={() => onSelect(item.id)}
@@ -113,7 +115,7 @@ export function AccessoryCard({
               title={t('accQuickAdjust')}
               onClick={() => onAdjust(item.id)}
             >
-              <SlidersHorizontal className="h-3.5 w-3.5" />
+              <ClipboardList className="h-3.5 w-3.5" />
             </Button>
             <Button
               size="icon"

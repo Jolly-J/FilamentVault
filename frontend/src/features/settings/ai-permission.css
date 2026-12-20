@@ -1,0 +1,193 @@
+/**
+ * 文件职责：三档权限滑杆的颜色、过渡及最高档粒子。
+ * 所属模块：frontend/src/features/settings
+ * 依赖边界：只修饰本地 Radix Slider，动效不参与权限判断。
+ */
+.ai-level {
+  --tone: light-dark(#0769c9, #80c5ff);
+  --paint: linear-gradient(105deg, #087fff, #31b4ff);
+  --glow: #168dff;
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 292px);
+  flex-shrink: 0;
+  align-self: center;
+  padding: 11px 14px 5px;
+  background: var(--muted);
+  background: color-mix(in srgb, var(--foreground) 4%, var(--card));
+  border: 1px solid var(--border);
+  border-radius: 22px;
+}
+.ai-level[data-mode="entry"] {
+  --tone: light-dark(#7040cc, #c5a6ff);
+  --paint: linear-gradient(105deg, #4962fb, #994afd, #ca69f5);
+  --glow: #a55aff;
+}
+.ai-level[data-mode="stock"] {
+  --tone: light-dark(#b34b04, #ffbd68);
+  --paint: linear-gradient(106deg, #a354ff, #ee489c 24%, #ff6642 48%, #ffa51f 78%, #ffcf65);
+  --glow: #ff932f;
+}
+.ai-level-label {
+  display: block;
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--tone);
+}
+.ai-level-slider {
+  display: flex;
+  position: relative;
+  align-items: center;
+  height: 44px;
+  margin-left: 26px;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+.ai-level-slider[data-disabled] { cursor: wait; }
+.ai-level-track {
+  position: relative;
+  height: 22px;
+  flex: 1;
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+  box-shadow: inset 0 0 0 1px var(--border);
+  border-radius: 999px;
+}
+.ai-level-fill {
+  position: absolute;
+  inset-block: 0;
+  margin-left: -26px;
+  border-radius: inherit;
+  background: var(--paint);
+  box-shadow: 0 2px 13px color-mix(in srgb, var(--glow) 26%, transparent);
+}
+/* 低档也有一段可见的蓝色填充，三个停靠点的触控坐标由 Radix 计算。 */
+.ai-level[data-mode="read"] .ai-level-fill {
+  margin-right: -14px;
+}
+.ai-level[data-mode="read"] .ai-level-track {
+  background: color-mix(in srgb, var(--glow) 13%, var(--muted));
+}
+.ai-level[data-mode="stock"] {
+  background:
+    radial-gradient(ellipse at 83% 99%, #ff94232b, transparent 59%),
+    radial-gradient(ellipse at 0 120%, #b04df321, transparent 59%),
+    color-mix(in srgb, var(--foreground) 4%, var(--card));
+  border-color: light-dark(#edb985, #905233);
+}
+.ai-embers {
+  position: absolute;
+  inset: 0 0 0 -26px;
+  pointer-events: none;
+}
+.ai-embers i {
+  position: absolute;
+  top: 15%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  color: light-dark(#ef700d, #ffcf6f);
+  box-shadow: 0 0 5px currentColor;
+  opacity: 0;
+}
+.ai-embers i:nth-child(3n) { color: light-dark(#da3093, #ffaada); width: 2px; height: 2px; }
+.ai-embers i:nth-child(4n+1) {
+  color: light-dark(#db560c, #fff9ce);
+  width: 7px;
+  height: 7px;
+  clip-path: polygon(50% 0, 62% 37%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 37%);
+}
+.ai-level-ticks {
+  position: absolute;
+  inset: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.ai-level-ticks i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: light-dark(#11182748, #ffffff52);
+}
+.ai-level[data-mode="entry"] .ai-level-ticks i:first-child,
+.ai-level[data-mode="stock"] .ai-level-ticks i { background: #ffffff99; }
+.ai-level-thumb {
+  position: relative;
+  display: block;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 5px #0002, 0 0 0 1px #00000009, 0 0 14px color-mix(in srgb, var(--glow) 52%, transparent);
+  cursor: grab;
+}
+.ai-level-thumb:active { cursor: grabbing; }
+.ai-level-thumb:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; }
+.ai-sparks, .ai-sparks i {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: light-dark(#e55707, #ffca61);
+}
+.ai-sparks i {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 5px currentColor;
+  opacity: 0;
+}
+.ai-sparks i:nth-child(3n) { color: light-dark(#fa7c16, #fff3ac); }
+.ai-sparks i:nth-child(3n+2) { color: light-dark(#ee4070, #ff8153); }
+.ai-sparks i:nth-child(6n+1) {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 62% 37%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 37%);
+}
+/* 粒子只改变透明度与位移缩放。进入高档时先散开，再保留少量持续闪光。 */
+@media (prefers-reduced-motion: no-preference) {
+  .ai-level-label { transition: color .2s; }
+  .ai-level { transition: border-color .26s; }
+  .ai-level-slider > span:not(.ai-level-track) { transition: left .2s ease, right .2s ease; }
+  .ai-level-fill { transition: right .2s ease, left .2s ease, box-shadow .25s; }
+  .ai-level[data-mode="stock"] .ai-level-fill {
+    overflow: hidden;
+    box-shadow: 0 3px 16px #f9644538;
+  }
+  .ai-level[data-mode="stock"] .ai-level-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, #fff9 50%, transparent 70%);
+    animation: ai-sheen 4.4s ease-in-out infinite;
+  }
+  .ai-embers i { animation: ai-rise var(--speed) ease-out var(--delay) infinite; }
+  .ai-sparks i { animation: ai-ignite .78s cubic-bezier(.16,.64,.3,1) both; }
+  .ai-sparks i:nth-child(odd) {
+    animation: ai-spark var(--speed) ease-out var(--delay) infinite;
+  }
+}
+@keyframes ai-rise {
+  0% { opacity: 0; transform: translateY(8px) scale(.4); }
+  17% { opacity: 1; }
+  40% { opacity: .9; transform: translate(calc(var(--wind) * .5), calc(var(--lift) * .45)) scale(1); }
+  79%, 100% { opacity: 0; transform: translate(var(--wind), var(--lift)) scale(.25); }
+}
+@keyframes ai-sheen {
+  0%, 45% { transform: translateX(-100%); }
+  88%, 100% { transform: translateX(100%); }
+}
+@keyframes ai-ignite {
+  0% { transform: translate(-50%, -50%) scale(.2); opacity: 0; }
+  24% { opacity: 1; }
+  100% { transform: translate(calc(var(--dx) * 1.3), calc(var(--dy) * 1.3)) scale(.3); opacity: 0; }
+}
+@keyframes ai-spark {
+  0%, 100% { opacity: 0; transform: translate(calc(var(--dx) * .58), calc(var(--dy) * .58)) scale(.4); }
+  24% { opacity: 1; }
+  47% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: .9; }
+  85%, 99% { transform: translate(calc(var(--dx) * 1.12), calc(var(--dy) * 1.1 - 5px)) scale(.15); opacity: 0; }
+}

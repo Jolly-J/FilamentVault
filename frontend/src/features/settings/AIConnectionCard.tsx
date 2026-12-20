@@ -3,26 +3,19 @@
  * 所属模块：frontend/src/features/settings
  * 依赖边界：调用 runtimeApi 和 VaultContext，不读取系统文件或在浏览器保存访问密钥。
  */
-import { useEffect, useRef, useState } from 'react';
-import { Bot, Check, Copy, ExternalLink, RefreshCw } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Bot, Check, Copy, ExternalLink } from 'lucide-react';
 import { useVault } from '@/app/VaultContext';
 import { GlassSurface } from '@/components/GlassSurface';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import {
-  Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue,
-} from '@/components/ui/select';
+import { AIPermissionLevels } from '@/features/settings/AIPermissionLevels';
+import { AIRequestHistory } from '@/features/settings/AIRequestHistory';
 import { AIShowcase } from '@/features/settings/AIShowcase';
 import { useI18n } from '@/i18n/I18nContext';
 import { aiAccessApi } from '@/services/runtimeApi';
 import type { AIMode, AIStatus } from '@/types/catalog';
-
-const scopes = {
-  read: ['aiRead', 'aiReadHint'],
-  entry: ['aiEntry', 'aiEntryHint'],
-  stock: ['aiStock', 'aiStockHint'],
-} as const;
 
 // 含空格和特殊字符的安装路径也应能直接用于 POSIX shell 或 Windows PowerShell。
 function quoteCommand(path: string) {
@@ -71,50 +64,71 @@ function LocalAccessGuide() {
 /** 本机开关与局域网开关彼此独立。远端设备不加载本机路径和操作历史。 */
 export function AIConnectionCard() {
   const { runtimeInfo, backendConnected } = useVault();
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const [state, setState] = useState<AIStatus>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const [copy, setCopy] = useState<'idle' | 'copied' | 'manual'>('idle');
+  const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const [stale, setStale] = useState(false);
   const request = useRef(0);
+  const loading = useRef(false);
   const docker = runtimeInfo?.runtime_mode === 'docker';
   const local = backendConnected && runtimeInfo?.runtime_mode === 'desktop' &&
     ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
   const enabled = !!state && state.mode !== 'off';
-  const waiting = local && enabled && !state?.connected && !busy && !error;
+  const waiting = enabled && !state?.connected;
+  const canConfigure = backendConnected && !!runtimeInfo;
+
+  const refresh = useCallback(async (manual = false) => {
+    if (!local || busy || (document.hidden && !manual) || (loading.current && !manual)) return;
+    const id = ++request.current;
+    loading.current = true;
+    if (manual) setRefreshing(true);
+    try {
+      const next = await aiAccessApi();
+      if (id !== request.current) return;
+      setState(next);
+      setUpdatedAt(new Date());
+      setStale(false);
+      setError(false);
+    } catch {
+      // 后台刷新失败保留上一次有效记录，不把失败误报为空历史。
+      if (id === request.current) setStale(true);
+    } finally {
+      if (id === request.current) loading.current = false;
+      if (manual) setRefreshing(false);
+    }
+  }, [local, busy]);
 
   useEffect(() => {
-    if (!local) return;
-    let active = true;
-    const load = async () => {
-      if (document.hidden) return;
-      const id = request.current;
-      try {
-        const next = await aiAccessApi();
-        if (active && id === request.current) setState(next);
-      } catch {
-        if (active && id === request.current) setError(true);
-      }
-    };
-    if (!busy && !error) void load();
-    // 只在等待首次连接时轮询。授权变更后忽略此前的读请求。
-    const timer = waiting ? window.setInterval(load, 3500) : undefined;
-    if (!busy && !error) document.addEventListener('visibilitychange', load);
+    if (!local || busy || error) return;
+    const load = () => void refresh();
+    load();
+    document.addEventListener('visibilitychange', load);
     return () => {
-      active = false;
-      window.clearInterval(timer);
+      request.current++;
+      loading.current = false;
       document.removeEventListener('visibilitychange', load);
     };
-  }, [local, waiting, busy, error]);
+  }, [local, busy, error, refresh]);
 
-  // 所有访问方式共用静态场景。只有配置区域依赖实际服务状态和本机身份。
-  const canConfigure = backendConnected && !!runtimeInfo;
-  const update = async (mode?: AIMode | 'revoke') => {
+  useEffect(() => {
+    if (!local || !enabled || busy || error) return;
+    // 首次配对需要及时反馈。已连接时降低频率，仅在设置页可见时更新请求记录。
+    const timer = window.setInterval(() => void refresh(), waiting ? 3500 : 15000);
+    return () => window.clearInterval(timer);
+  }, [local, enabled, waiting, busy, error, refresh]);
+
+  const update = async (mode: AIMode | 'revoke') => {
     request.current++;
     setBusy(true);
     setCopy('idle');
     try {
       setState(await aiAccessApi(mode));
+      setUpdatedAt(new Date());
+      setStale(false);
       setError(false);
     } catch {
       setError(true);
@@ -155,41 +169,27 @@ export function AIConnectionCard() {
         </div>
         {local && (
           <Switch aria-label={t('aiToggle')} checked={enabled}
-            disabled={busy || error || (!state?.available && !enabled)}
+            disabled={busy || error || stale || (!state?.available && !enabled)}
             onCheckedChange={(value) => void update(value ? 'read' : 'off')} />
         )}
       </div>
       <AIShowcase />
       {canConfigure && !docker && !local && <LocalAccessGuide />}
-      {local && error && (
+      {local && (error || (stale && !(enabled || state?.events.length))) && (
         <div role="alert" className="flex flex-wrap items-center gap-3 text-xs text-destructive">
           {t('aiFailure')}
-          <Button size="sm" variant="outline" disabled={busy} onClick={() => void update()}>{t('aiRefresh')}</Button>
+          <Button size="sm" variant="outline" disabled={busy || refreshing} onClick={() => void refresh(true)}>{t('aiRefresh')}</Button>
         </div>
       )}
       {local && state && !error && !state.available && <p className="text-xs">{t('aiUnavailable')}</p>}
       {local && state?.available && !error && state.mode !== 'off' && (
         <>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
-            <div className="flex-1 basis-52">
-              <p className="text-sm font-medium">{t('aiScope')}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{t(scopes[state.mode][1])}</p>
-            </div>
-            <Select value={state.mode} onValueChange={(value) => void update(value as AIMode)} disabled={busy}>
-              <SelectTrigger aria-label={t('aiScope')} className="w-44"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  {Object.entries(scopes).map(([mode, labels]) => (
-                    <SelectItem key={mode} value={mode}>{t(labels[0])}</SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-          </div>
+          <AIPermissionLevels mode={state.mode} busy={busy || stale}
+            hasGrant={state.paired || state.pending} onChange={(mode) => void update(mode)} />
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted/50 p-3.5">
             <div className="flex-1 basis-52">
-              <p className="text-sm font-medium" aria-live="polite">{t(state.pending ? 'aiPending' : state.connected ? 'aiRecent' : state.paired ? 'aiPaired' : 'aiWaiting')}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{t('aiStep')}</p>
+              <p className="text-sm font-medium" aria-live="polite">{t(state.pending ? 'aiPending' : state.connected ? 'aiAccessReady' : state.paired ? 'aiPaired' : 'aiWaiting')}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{t(state.pending ? 'aiPairHint' : state.connected ? 'aiReadyHint' : 'aiStep')}</p>
             </div>
             <Button onClick={() => void copyPrompt()} disabled={busy || !prompt}>
               {copy === 'copied' ? <Check /> : <Copy />}{t(copy === 'copied' ? 'aiCopied' : 'aiCopy')}
@@ -208,22 +208,8 @@ export function AIConnectionCard() {
         </>
       )}
       {local && state && !error && (enabled || state.events.length > 0) && (
-        <details className="text-xs">
-          <summary className="cursor-pointer font-medium">{t('aiHistory')}</summary>
-          <Button variant="ghost" size="sm" disabled={busy} onClick={() => void update()}>
-            <RefreshCw />{t('aiRefresh')}
-          </Button>
-          {!state.events.length && <p className="text-muted-foreground">{t('aiNone')}</p>}
-          {state.events.map((e, i) => (
-            <div key={i} className="flex flex-wrap justify-between gap-2 border-t py-2">
-              <time>{new Date(e.time).toLocaleString(locale)}</time>
-              <code>{e.action}</code>
-              <span className={e.success ? 'text-muted-foreground' : 'text-destructive'}>
-                {t(e.success ? 'aiSuccess' : 'aiDenied')}
-              </span>
-            </div>
-          ))}
-        </details>
+        <AIRequestHistory events={state.events} updatedAt={updatedAt} stale={stale}
+          refreshing={busy || refreshing} onRefresh={() => void refresh(true)} />
       )}
     </GlassSurface>
   );

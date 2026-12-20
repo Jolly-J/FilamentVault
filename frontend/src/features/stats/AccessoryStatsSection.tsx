@@ -69,6 +69,7 @@ function AccessoryDistributionCard({
   );
 }
 
+/** 按配件分类、位置与库存预警展示分布。 */
 export function AccessoryStatsSection() {
   const { stats, summaries, setFilters, setViewMode, openDetail } = useAccessories();
   const { setActiveTab } = useVault();
@@ -137,12 +138,10 @@ export function AccessoryStatsSection() {
                 className="flex items-center justify-between gap-2 rounded-xl border border-border/60 bg-background/40 px-3 py-2.5 text-left transition-colors hover:bg-muted/60"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <AccessoryCategoryIcon category={item.category} size="sm" />
+                  <AccessoryCategoryIcon item={item} size="sm" />
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold">
-                      {item.spec_size && <span className="mr-1 font-mono text-primary">{item.spec_size}</span>}
-                      {item.name}
-                    </p>
+                    <p className="truncate text-sm font-semibold">{item.name}</p>
+                    {item.spec_size && <p className="truncate text-xs text-muted-foreground">{item.spec_size}</p>}
                     <p className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
                       <MapPin className="h-3 w-3" />
                       {item.location || t('accNoLocation')}

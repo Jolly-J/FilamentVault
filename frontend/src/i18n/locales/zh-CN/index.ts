@@ -3,6 +3,7 @@
  * 所属模块：frontend/src/i18n/locales/zh-CN
  * 依赖边界：仅聚合本目录下各业务域词条文件。
  */
+import { aiAccessZhCN } from '@/i18n/locales/zh-CN/aiAccess';
 import { aiShowcaseZhCN } from '@/i18n/locales/zh-CN/aiShowcase';
 import { accessoriesZhCN } from '@/i18n/locales/zh-CN/accessories';
 import { commonZhCN } from '@/i18n/locales/zh-CN/common';
@@ -17,6 +18,7 @@ export const zhCNMessages = {
   ...purchasesZhCN,
   ...accessoriesZhCN,
   ...statsZhCN,
+  ...aiAccessZhCN,
   ...aiShowcaseZhCN,
   ...settingsZhCN,
 } as const;

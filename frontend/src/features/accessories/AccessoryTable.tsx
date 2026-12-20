@@ -4,7 +4,7 @@
  * 依赖边界：复用 GlassSurface、AutoScrollLine、CollapsiblePresence、TablePaginationFooter 与 shadcn Table。
  */
 import { useState } from 'react';
-import { MapPin, Minus, Plus, SlidersHorizontal, Trash2 } from 'lucide-react';
+import { MapPin, Minus, Plus, ClipboardList, Trash2 } from 'lucide-react';
 import { AutoScrollLine } from '@/components/AutoScrollLine';
 import { GlassSurface } from '@/components/GlassSurface';
 import { CollapsiblePresence } from '@/components/MotionPrimitives';
@@ -24,6 +24,7 @@ import { AccessoryCategoryIcon } from '@/features/accessories/AccessoryCategoryI
 import { useI18n } from '@/i18n/I18nContext';
 import type { AccessoryItemSummary } from '@/types/accessory';
 
+/** 规格列表及每行可执行的库存操作。 */
 export interface AccessoryTableProps {
   summaries: AccessoryItemSummary[];
   onSelectItem: (itemId: number) => void;
@@ -33,6 +34,7 @@ export interface AccessoryTableProps {
   onBatchDelete: (itemIds: number[]) => void;
 }
 
+/** 先显示品名，规格与备注在下一行按需滚动。 */
 export function AccessoryTable({
   summaries,
   onSelectItem,
@@ -104,15 +106,11 @@ export function AccessoryTable({
                   onClick={() => onSelectItem(item.id)}
                   className="flex min-w-0 flex-1 items-center gap-3 text-left"
                 >
-                  <AccessoryCategoryIcon category={item.category} size="md" />
+                  <AccessoryCategoryIcon item={item} size="md" />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold">
-                      {item.spec_size && <span className="mr-1.5 font-mono text-primary">{item.spec_size}</span>}
-                      {item.name}
-                    </p>
-                    <p className="truncate text-xs text-muted-foreground">
-                      {labelAccessoryCategory(item.category)}
-                      {item.material_finish ? ` · ${item.material_finish}` : ''}
+                    <p className="line-clamp-2 break-words text-sm font-semibold">{item.name}</p>
+                    <p className="mt-0.5 line-clamp-2 break-words text-xs text-muted-foreground">
+                      {[item.spec_size, item.material_finish || labelAccessoryCategory(item.category)].filter(Boolean).join(' · ')}
                     </p>
                   </div>
                 </button>
@@ -203,15 +201,18 @@ export function AccessoryTable({
                   </TableCell>
                   <TableCell className="overflow-hidden">
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <AccessoryCategoryIcon category={item.category} size="sm" />
+                      <AccessoryCategoryIcon item={item} size="sm" />
                       <div className="min-w-0 flex-1">
-                        <AutoScrollLine className="text-sm font-medium">
-                          {item.spec_size && (
-                            <span className="mr-1.5 font-mono font-bold text-primary">{item.spec_size}</span>
-                          )}
-                          <span>{item.name}</span>
-                        </AutoScrollLine>
-                        {item.notes && (
+                        <AutoScrollLine className="text-sm font-semibold">{item.name}</AutoScrollLine>
+                        {/* 尺寸始终留在原位，避免长备注滚动时无法区分相邻螺丝。 */}
+                        {item.spec_size ? (
+                          <div className="mt-0.5 flex items-baseline gap-1.5 text-xs">
+                            <span className="max-w-full shrink-0 truncate font-semibold tabular-nums text-foreground/80">
+                              {item.spec_size}
+                            </span>
+                            {item.notes && <span className="truncate text-muted-foreground">· {item.notes}</span>}
+                          </div>
+                        ) : item.notes && (
                           <AutoScrollLine className="text-xs text-muted-foreground">{item.notes}</AutoScrollLine>
                         )}
                       </div>
@@ -280,7 +281,7 @@ export function AccessoryTable({
                         title={t('accQuickAdjust')}
                         onClick={() => onAdjust(item.id)}
                       >
-                        <SlidersHorizontal className="h-3.5 w-3.5" />
+                        <ClipboardList className="h-3.5 w-3.5" />
                       </Button>
                       <Button
                         size="sm"

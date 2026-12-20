@@ -1,55 +1,71 @@
 /**
- * 文件职责：为 7 大五金/工具配件分类提供统一的语义图标与柔和色彩徽章渲染。
+ * 文件职责：为配件选取对应的立体示意图，未识别的品名回退到分类图标。
  * 所属模块：frontend/src/features/accessories
- * 依赖边界：纯展示组件，仅依赖 lucide-react 与 lib/utils。
+ * 依赖边界：纯展示组件，不修改品名、分类或规格，也不参与库存匹配。
  */
-import {
-  Bolt,
-  Box,
-  CircuitBoard,
-  Cog,
-  Flame,
-  Magnet,
-  Package,
-  Wrench,
-} from 'lucide-react';
 import { cn } from '@/lib/utils';
+import type { AccessoryItem } from '@/types/accessory';
 
-const CATEGORY_META: Record<string, { icon: typeof Bolt; tint: string }> = {
-  螺丝与紧固件: { icon: Bolt, tint: 'bg-sky-500/12 text-sky-600 dark:text-sky-400' },
-  热熔螺母: { icon: Flame, tint: 'bg-amber-500/12 text-amber-600 dark:text-amber-400' },
-  磁铁: { icon: Magnet, tint: 'bg-rose-500/12 text-rose-600 dark:text-rose-400' },
-  轴承与机械件: { icon: Cog, tint: 'bg-indigo-500/12 text-indigo-600 dark:text-indigo-400' },
-  电子与功能件: { icon: CircuitBoard, tint: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400' },
-  打印易损件: { icon: Wrench, tint: 'bg-orange-500/12 text-orange-600 dark:text-orange-400' },
-  辅助耗材与工具: { icon: Box, tint: 'bg-teal-500/12 text-teal-600 dark:text-teal-400' },
+// 本地图集按 5 列、4 行排列。高频小图标共用一次加载，切换视图无需额外请求。
+const atlas = new URL('./accessory-icons.webp', import.meta.url).href;
+const kinds = [
+  'screw', 'nut', 'washer', 'spring', 'key',
+  'bearing', 'insert', 'magnet', 'board', 'hotend',
+  'plate', 'glue', 'sensor', 'dry', 'box',
+  'file', 'cloth', 'needle', 'kit', 'jar',
+] as const;
+type Kind = (typeof kinds)[number];
+
+const byCategory: Record<string, Kind> = {
+  螺丝与紧固件: 'screw', 热熔螺母: 'insert', 磁铁: 'magnet', 轴承与机械件: 'bearing',
+  电子与功能件: 'board', 打印易损件: 'hotend', 辅助耗材与工具: 'kit',
 };
 
-export function AccessoryCategoryIcon({
-  category,
-  size = 'md',
-  className,
-}: {
-  category: string;
+const byName: [RegExp, Kind][] = [
+  [/打印板|热床板|冷打板|构建板|build plate|cool plate/i, 'plate'],
+  [/热端|喷嘴|喷头|nozzle|hotend/i, 'hotend'],
+  [/针头|点胶针|needle/i, 'needle'],
+  [/分子筛|干燥剂|硅胶颗粒|desiccant|silica gel/i, 'dry'],
+  [/胶水|瞬干胶|万能胶|粘合剂|glue|adhesive/i, 'glue'],
+  [/湿度计|湿度表|hygrometer/i, 'sensor'],
+  [/干燥箱|收纳盒|密封箱|dry box/i, 'box'],
+  [/密封罐|储物罐|jar/i, 'jar'],
+  [/擦拭布|无尘布|cloth/i, 'cloth'],
+  [/锉刀|file set/i, 'file'],
+  [/扳手|hex key|allen key/i, 'key'],
+  [/热熔螺母|铜嵌件|heat[- ]set insert/i, 'insert'],
+  [/螺母|螺帽|\bnut(s)?\b/i, 'nut'],
+  [/弹簧垫|弹垫|spring washer/i, 'spring'],
+  [/垫圈|平垫|washer/i, 'washer'],
+  [/螺钉|螺丝|螺栓|screw|bolt/i, 'screw'],
+  [/磁铁|磁石|强磁|magnet/i, 'magnet'],
+  [/轴承|bearing/i, 'bearing'],
+  [/电路板|主板|pcb/i, 'board'],
+];
+
+/** 图标只使用品名和所属分类，两种信息均不读取用户备注。 */
+interface AccessoryIconProps {
+  item: Pick<AccessoryItem, 'name' | 'category'>;
   size?: 'sm' | 'md' | 'lg';
   className?: string;
-}) {
-  const meta = CATEGORY_META[category] ?? {
-    icon: Package,
-    tint: 'bg-primary/12 text-primary',
-  };
-  const Icon = meta.icon;
+}
 
-  const boxSize =
-    size === 'sm' ? 'h-7 w-7 rounded-lg' : size === 'lg' ? 'h-12 w-12 rounded-2xl' : 'h-9 w-9 rounded-xl';
-  const iconSize = size === 'sm' ? 'h-3.5 w-3.5' : size === 'lg' ? 'h-6 w-6' : 'h-4.5 w-4.5';
-
+/** 采用一致的中性底色，让状态和操作按钮保留各自的强调色。 */
+export function AccessoryCategoryIcon({ item, size = 'md', className }: AccessoryIconProps) {
+  const category = Object.hasOwn(byCategory, item.category) ? byCategory[item.category] : 'kit';
+  const kind = byName.find(([pattern]) => pattern.test(item.name))?.[1] ?? category;
+  const i = kinds.indexOf(kind);
   return (
-    <span
-      aria-hidden="true"
-      className={cn('inline-flex shrink-0 items-center justify-center', boxSize, meta.tint, className)}
-    >
-      <Icon className={iconSize} />
+    <span aria-hidden="true" className={cn(
+      'inline-flex shrink-0 items-center justify-center bg-stone-100 shadow-inner shadow-black/[.03] dark:bg-white/10',
+      size === 'sm' ? 'size-9 rounded-xl' : size === 'lg' ? 'size-14 rounded-2xl' : 'size-11 rounded-xl',
+      className,
+    )}>
+      <span className="size-[86%] bg-no-repeat drop-shadow-sm" style={{
+        backgroundImage: `url("${atlas}")`,
+        backgroundSize: '500% 400%',
+        backgroundPosition: `${(i % 5) * 25}% ${Math.floor(i / 5) * 100 / 3}%`,
+      }} />
     </span>
   );
 }

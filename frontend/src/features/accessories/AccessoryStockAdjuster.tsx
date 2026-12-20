@@ -14,6 +14,7 @@ import { useI18n } from '@/i18n/I18nContext';
 
 const QUICK_DELTAS = [-1, -2, -4, -10, 10] as const;
 
+/** 查看目标配件并进行领用或盘点。 */
 export function AccessoryStockAdjuster() {
   const { data, adjustItemId, closeAdjustModal, adjustStock } = useAccessories();
   const { t, labelAccessoryUnit } = useI18n();
@@ -40,7 +41,7 @@ export function AccessoryStockAdjuster() {
       open={item !== null}
       onClose={closeAdjustModal}
       title={t('accAdjustTitle')}
-      subtitle={item ? `${item.spec_size ? `${item.spec_size} · ` : ''}${item.name}` : undefined}
+      subtitle={item ? [item.name, item.spec_size].filter(Boolean).join(' · ') : undefined}
       maxWidthClass="sm:max-w-sm"
     >
       {item && (

@@ -213,16 +213,13 @@ export function AccessoryPurchasesPanel({ viewSwitch }: { viewSwitch: ReactNode 
                       <TableCell className="pl-4 text-xs tabular-nums">{batch.purchase_date}</TableCell>
                       <TableCell className="overflow-hidden">
                         <div className="flex min-w-0 items-center gap-2">
-                          <AccessoryCategoryIcon category={item.category} size="sm" />
+                          <AccessoryCategoryIcon item={item} size="sm" />
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-medium">
-                              {item.spec_size && (
-                                <span className="mr-1.5 font-mono text-primary">{item.spec_size}</span>
-                              )}
-                              {item.name}
-                            </p>
-                            {batch.notes && (
-                              <p className="truncate text-[11px] text-muted-foreground">{batch.notes}</p>
+                            <p className="truncate text-sm font-semibold">{item.name}</p>
+                            {(item.spec_size || batch.notes) && (
+                              <p className="truncate text-xs text-muted-foreground">
+                                {[item.spec_size, batch.notes].filter(Boolean).join(' · ')}
+                              </p>
                             )}
                           </div>
                         </div>

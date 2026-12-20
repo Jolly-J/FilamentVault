@@ -3,7 +3,7 @@
  * 所属模块：frontend/src/features/accessories
  * 依赖边界：复用 MotionDialog、AnimatedHeight、SpringNumber、AccessoryCategoryIcon 与 useAccessories/useVault。
  */
-import { Edit3, ExternalLink, MapPin, Minus, Plus, SlidersHorizontal, Trash2 } from 'lucide-react';
+import { Edit3, ExternalLink, MapPin, Minus, Plus, ClipboardList, Trash2 } from 'lucide-react';
 import { useAccessories } from '@/app/AccessoryContext';
 import { useVault } from '@/app/VaultContext';
 import { ChannelLogo } from '@/components/ChannelLogo';
@@ -40,50 +40,54 @@ export function AccessoryDetailDrawer() {
     <MotionDialog
       open={summary !== null}
       onClose={closeDetail}
-      title={item ? `${item.spec_size ? `${item.spec_size} · ` : ''}${item.name}` : t('accDetailFallback')}
-      subtitle={
-        item
-          ? `${labelAccessoryCategory(item.category)}${item.material_finish ? ` · ${item.material_finish}` : ''}`
-          : undefined
-      }
+      title={item?.name ?? t('accDetailFallback')}
+      headerContent={item && (
+        <div className="flex min-w-0 items-center gap-3">
+          <AccessoryCategoryIcon item={item} size="lg" />
+          <div className="min-w-0 break-words">
+            <p className="text-lg font-semibold leading-snug tracking-tight">{item.name}</p>
+            {item.spec_size && <p className="mt-0.5 text-sm font-medium text-foreground/85">{item.spec_size}</p>}
+            <p className="mt-1 text-xs text-muted-foreground">
+              {[labelAccessoryCategory(item.category), item.material_finish].filter(Boolean).join(' · ')}
+            </p>
+          </div>
+        </div>
+      )}
       maxWidthClass="sm:max-w-xl"
     >
       {summary && item && (
         <AnimatedHeight>
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-3 rounded-2xl bg-muted/50 p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-3.5">
-                <AccessoryCategoryIcon category={item.category} size="lg" />
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-2xl font-bold tabular-nums">
-                      <SpringNumber value={item.quantity} />
-                    </span>
-                    <span className="text-sm text-muted-foreground">{unitLabel}</span>
-                    {summary.status === 'out_of_stock' ? (
-                      <Badge variant="destructive">{t('accStatusBadgeOut')}</Badge>
-                    ) : summary.status === 'low_stock' ? (
-                      <Badge
-                        variant="outline"
-                        className="border-amber-500/50 text-amber-600 dark:text-amber-400"
-                      >
-                        {t('accStatusBadgeLow', { threshold: item.low_stock_threshold })}
-                      </Badge>
-                    ) : (
-                      <Badge variant="secondary">{t('accStatusBadgeInStock')}</Badge>
-                    )}
-                  </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-                    <span className="inline-flex items-center gap-1 font-medium text-foreground/85">
-                      <MapPin className="h-3.5 w-3.5 text-primary" />
-                      {item.location || t('accNoLocation')}
-                    </span>
-                    <span>
-                      {item.low_stock_threshold > 0
-                        ? t('accThresholdTip', { threshold: item.low_stock_threshold })
-                        : t('accDetailThresholdOff')}
-                    </span>
-                  </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-2xl font-bold tabular-nums">
+                    <SpringNumber value={item.quantity} />
+                  </span>
+                  <span className="text-sm text-muted-foreground">{unitLabel}</span>
+                  {summary.status === 'out_of_stock' ? (
+                    <Badge variant="destructive">{t('accStatusBadgeOut')}</Badge>
+                  ) : summary.status === 'low_stock' ? (
+                    <Badge
+                      variant="outline"
+                      className="border-amber-500/50 text-amber-600 dark:text-amber-400"
+                    >
+                      {t('accStatusBadgeLow', { threshold: item.low_stock_threshold })}
+                    </Badge>
+                  ) : (
+                    <Badge variant="secondary">{t('accStatusBadgeInStock')}</Badge>
+                  )}
+                </div>
+                <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1 font-medium text-foreground/85">
+                    <MapPin className="h-3.5 w-3.5 text-primary" />
+                    {item.location || t('accNoLocation')}
+                  </span>
+                  <span>
+                    {item.low_stock_threshold > 0
+                      ? t('accThresholdTip', { threshold: item.low_stock_threshold })
+                      : t('accDetailThresholdOff')}
+                  </span>
                 </div>
               </div>
 
@@ -97,7 +101,7 @@ export function AccessoryDetailDrawer() {
                   <Minus className="h-3.5 w-3.5" />1
                 </Button>
                 <Button size="sm" variant="outline" onClick={() => openAdjustModal(item.id)}>
-                  <SlidersHorizontal className="h-3.5 w-3.5" />
+                  <ClipboardList className="h-3.5 w-3.5" />
                   {t('accQuickAdjust')}
                 </Button>
                 <Button size="sm" onClick={() => openRestockModal(item.id)}>
