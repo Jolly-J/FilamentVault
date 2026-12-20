@@ -6,13 +6,19 @@
 
 export const settingsEn = {
   settingsTitle: 'Settings',
-  settingsSubtitle: 'Language & currency, LAN access, appearance, catalog sync, taxonomy, and backup',
+  settingsSubtitle: 'Language & currency, LAN access, AI access, appearance, catalog sync, taxonomy, and backup',
 
   aiTitle: 'AI access',
   aiToggle: 'Enable local AI access',
-  aiIntro: 'Local assistants need an API key. Approve the system dialog to authorize access.',
-  aiLan: 'Manage AI access on the host computer. This device can still use inventory without signing in.',
-  aiNas: 'Pairing requires the desktop app on the assistant’s computer. LAN access remains unchanged. Remote AI access is disabled.',
+  aiWhen: 'Enable this to let an AI assistant check stock or log purchases. No setup is needed for everyday web or mobile use.',
+  aiIntro: 'Access starts as read-only. Copy the instructions to an assistant on this computer, then approve the first connection in the system dialog.',
+  aiLocalOnly: 'Local setup only',
+  aiWhyLocal: 'Why is the switch missing?',
+  aiLan: 'You opened the LAN address {host}. To keep other devices on the network from changing AI permissions, the switch only appears at a local address, even on the host computer.',
+  aiHostStep: 'Open this address on the computer running FilamentVault',
+  aiOpenLocal: 'Open local settings',
+  aiLoopback: '127.0.0.1 and localhost always point to the current device. On a phone they point back to the phone itself. Use the host computer instead.',
+  aiNas: 'This NAS / Docker instance does not support remote AI pairing. Switching to 127.0.0.1 cannot configure this inventory. Web and mobile access still work without signing in.',
   aiUnavailable: 'The bundled fv or skill is missing. Use a complete desktop package.',
   aiFailure: 'Cannot read or change local AI settings. Check the service version and connection.',
   aiPrivacy: 'Shared by tools using this installation and OS account. Changing access or switching off revokes the key. The original web API still allows anonymous access.',

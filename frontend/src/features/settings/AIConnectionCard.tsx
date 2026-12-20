@@ -4,11 +4,11 @@
  * 依赖边界：调用 runtimeApi 和 VaultContext，不读取系统文件或在浏览器保存访问密钥。
  */
 import { useEffect, useRef, useState } from 'react';
-import { Bot, Check, Copy, RefreshCw } from 'lucide-react';
+import { Bot, Check, Copy, ExternalLink, RefreshCw } from 'lucide-react';
 import { useVault } from '@/app/VaultContext';
 import { GlassSurface } from '@/components/GlassSurface';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import {
   Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue,
@@ -28,6 +28,43 @@ function quoteCommand(path: string) {
   return path.endsWith('.exe')
     ? "& '" + path.replaceAll("'", "''") + "'"
     : "'" + path.replaceAll("'", "'\\''") + "'";
+}
+
+/** 局域网入口只说明配置方式，不读取本机授权信息或自动跳转。 */
+function LocalAccessGuide() {
+  const { t } = useI18n();
+  // 保留当前网页端口。开发时后端端口只提供 API，设置页由 Vite 提供。
+  const url = new URL('/#settings', window.location.origin);
+  url.hostname = '127.0.0.1';
+
+  return (
+    <div className="space-y-3 rounded-2xl bg-muted/50 p-4 text-sm">
+      <div>
+        <h3 className="font-medium">{t('aiWhyLocal')}</h3>
+        <p className="mt-1 break-words leading-relaxed text-muted-foreground">
+          {t('aiLan', { host: window.location.host })}
+        </p>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="font-medium">{t('aiHostStep')}</p>
+          <code className="mt-1 block select-all break-all text-xs">{url.href}</code>
+        </div>
+        {/* 手机打开回环链接会访问手机自身，窄屏只展示可选取的电脑端地址。 */}
+        <div className="hidden sm:block">
+          <a
+            className={buttonVariants({ variant: 'outline', size: 'sm' })}
+            href={url.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <ExternalLink aria-hidden="true" />{t('aiOpenLocal')}
+          </a>
+        </div>
+      </div>
+      <p className="text-xs leading-relaxed text-muted-foreground">{t('aiLoopback')}</p>
+    </div>
+  );
 }
 
 /** 本机开关与局域网开关彼此独立。远端设备不加载本机路径和操作历史。 */
@@ -103,12 +140,14 @@ export function AIConnectionCard() {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-semibold">{t('aiTitle')}</h2>
+              {!local && !docker && <Badge variant="secondary">{t('aiLocalOnly')}</Badge>}
               {local && state && !error && (
                 <Badge variant="secondary">{t(enabled ? 'aiOn' : 'aiOff')}</Badge>
               )}
             </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {t(docker ? 'aiNas' : local ? 'aiIntro' : 'aiLan')}
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              {t(docker ? 'aiNas' : 'aiWhen')}
+              {local && !enabled && state?.available && <span className="block">{t('aiIntro')}</span>}
             </p>
           </div>
         </div>
@@ -118,6 +157,7 @@ export function AIConnectionCard() {
             onCheckedChange={(value) => void update(value ? 'read' : 'off')} />
         )}
       </div>
+      {!docker && !local && <LocalAccessGuide />}
       {local && error && (
         <div role="alert" className="flex flex-wrap items-center gap-3 text-xs text-destructive">
           {t('aiFailure')}
