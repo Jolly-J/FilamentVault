@@ -24,20 +24,26 @@
 
 在配件库中，单件可连续保存不同规格。整盒螺丝可点选长度、改单格数量，或粘贴 `M3×6 50颗，M4x10 20颗`，核对后整单提交。品名、分类、材质、单位、位置和规范化尺寸都相同才补货。整盒实付只记一笔，留空且原文无金额则仅入库。整盒账单保留购买时信息，不分摊到单件，删除配件也会保留整盒回执。本功能需要新版后端，离线演示只支持单件。首次升级会在原数据库旁创建备份。
 
-在仓库根目录执行以下命令。将地址换为实际运行的服务根地址，桌面版使用启动日志中的端口。
+### 在这台电脑上接入 AI
+
+1. 在桌面或便携版打开「设置 → AI 接入」，默认关闭，第一次开启只允许查询。可切换到「录入与补货」或「库存管理」。
+2. 点击「复制接入指令」，粘贴到同一电脑上能运行本地命令的助手。保持耗材库打开，无需修改 PATH、安装 MCP 或手动复制密钥。
+3. 助手调用随包的 `fv ai guide` 和 `fv ai connect`。请在系统窗口核对权限，只有你发起的请求才点允许。拒绝或等待超过 90 秒不会签发新密钥。授权成功后，通过 `fv ai status` 验证。
+
+服务端生成 API Key，专用端口只监听本机，使用 TLS 1.3 和当前实例证书。服务端仅保存密钥摘要，CLI 在当前系统用户的配置目录 `filament-vault/ai` 中保存私有密钥文件。该文件没有额外的静态加密，同一系统账号下有相应文件权限的程序可以共用这份授权。请勿发给他人。变更权限、撤销或关闭接入会让原密钥失效。设置中显示最近 20 个已认证请求的时间、动作和结果。
+
+新版 CLI 不再接受 `--url` 或 `FV_URL` 直连免登录接口，也不提供删除和系统配置操作。原有网页和 HTTP API 仍免登录，AI 权限仅约束专用通道，不能限制拥有终端、网页或数据库访问权的其他程序。当前 Docker/NAS 保留网页访问，不开放远程 AI 配对。
 
 ```sh
-(cd backend && go build -o ../fv ./cmd/fv)
-export FV_URL=http://127.0.0.1:18080
-./fv status
-./fv accessories --search M3x10
-echo '{"name":"内六角杯头螺丝","material_finish":"304","lines":"M3×6、8、10 各50颗","total_price":"29.90"}' | ./fv box --input - > kit-preview.json
+./fv ai status
+./fv ai accessories --search M3x10
+echo '{"name":"内六角杯头螺丝","material_finish":"304","lines":"M3×6、8、10 各50颗","total_price":"29.90"}' | ./fv ai box --input - > kit-preview.json
 cat kit-preview.json
-# 核对目标、数量和金额，确认需要写入时才执行下一行
-# ./fv apply --input kit-preview.json
+# 核对目标、数量和金额，确认有录入权限且需要写入时再提交
+# ./fv ai apply --input kit-preview.json
 ```
 
-用 `fv help` 查看命令。把 `fv` 放入工具可执行路径，按所用 AI 客户端的方式加载 [filament-vault 技能](skills/filament-vault/SKILL.md)。CLI 和应用共用现有 HTTP 接口，无需给 AI 数据库路径。整盒可用相同预览重试。其他写操作在提交前复查库存快照，并在本机用户配置目录的 `filament-vault/operations` 登记请求摘要，不能跨设备去重。删除额外要求 `--confirm-delete`。这些保护适用于 CLI 流程，现有局域网服务仍免登录。网页打开期间通过 CLI 更改库存后，请刷新查看。
+查看 [AI 操作说明](skills/filament-vault/SKILL.md)。整盒提交可用同一份预览重试，其他写入会复查快照并在本机登记提交摘要。网页打开期间通过 CLI 修改库存后，请刷新查看。开发环境用 `npm run dev` 同时准备服务、CLI 和技能文件。
 
 ---
 

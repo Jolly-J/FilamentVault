@@ -75,7 +75,16 @@ try {
     },
   });
 
+  // 与侧车一同分发，不改系统 PATH 或用户的 AI 客户端配置。
+  const cli = path.join(outBinDir, `fv${target.ext}`);
+  run('go', ['build', '-trimpath', '-ldflags=-s -w', '-o', cli, './cmd/fv'], {
+    cwd: backendDir,
+    env: { ...process.env, CGO_ENABLED: '0', GOOS: target.goos, GOARCH: target.goarch },
+  });
+  fs.mkdirSync(path.join(outBinDir, 'filament-vault'), { recursive: true });
+  fs.copyFileSync(path.join(rootDir, 'skills/filament-vault/SKILL.md'), path.join(outBinDir, 'filament-vault/SKILL.md'));
   if (target.goos !== 'windows') {
+    fs.chmodSync(cli, 0o755);
     fs.chmodSync(outBinary, 0o755);
   }
   console.log(`[desktop] 侧车二进制已生成: ${outBinary}`);

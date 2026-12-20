@@ -53,6 +53,12 @@ CMD
     chmod +x "${pkg_dir}/双击启动.command"
   fi
 
+  local cli="fv"
+  if [ "${goos}" = "windows" ]; then cli="fv.exe"; fi
+  (cd "${ROOT_DIR}/backend" && CGO_ENABLED=0 GOOS="${goos}" GOARCH="${goarch}" go build -trimpath -ldflags="-s -w" -o "${pkg_dir}/${cli}" ./cmd/fv)
+  mkdir -p "${pkg_dir}/filament-vault"
+  cp "${ROOT_DIR}/skills/filament-vault/SKILL.md" "${pkg_dir}/filament-vault/"
+
   [ -f "${ROOT_DIR}/docs/发布与使用/首次打开说明.html" ] && cp "${ROOT_DIR}/docs/发布与使用/首次打开说明.html" "${pkg_dir}/首次打开说明.html"
   [ -f "${ROOT_DIR}/docs/发布与使用/首次打开说明.md" ] && cp "${ROOT_DIR}/docs/发布与使用/首次打开说明.md" "${pkg_dir}/首次打开说明.md"
 
@@ -61,8 +67,10 @@ import os, sys, zipfile
 
 src_dir, out_zip = sys.argv[1], sys.argv[2]
 with zipfile.ZipFile(out_zip, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
-    for name in sorted(os.listdir(src_dir)):
+    for name in sorted(os.listdir(src_dir)) + ["filament-vault/SKILL.md"]:
         full = os.path.join(src_dir, name)
+        if not os.path.isfile(full):
+            continue
         st = os.stat(full)
         zi = zipfile.ZipInfo(name)
         zi.flag_bits |= 0x800  # UTF-8 文件名标记，兼容 Windows 资源管理器与 macOS Finder

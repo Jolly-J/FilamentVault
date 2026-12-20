@@ -3,6 +3,7 @@
  * 所属模块：frontend/src/pages
  * 依赖边界：薄层页面编排，复用 features/settings 下各独立设置卡片。
  */
+import { AIConnectionCard } from '@/features/settings/AIConnectionCard';
 import { CatalogSyncCard } from '@/features/settings/CatalogSyncCard';
 import { DataManagementCard } from '@/features/settings/DataManagementCard';
 import { HierarchyCatalogCard } from '@/features/settings/HierarchyCatalogCard';
@@ -11,6 +12,7 @@ import { RuntimeAccessCard } from '@/features/settings/RuntimeAccessCard';
 import { ThemeSettingsCard } from '@/features/settings/ThemeSettingsCard';
 import { useI18n } from '@/i18n/I18nContext';
 
+/** 编排设置卡片，局域网和 AI 授权独立管理。 */
 export function SettingsPage() {
   const { t } = useI18n();
   return (
@@ -24,6 +26,7 @@ export function SettingsPage() {
 
       <LanguageCurrencyCard />
       <RuntimeAccessCard />
+      <AIConnectionCard />
       <ThemeSettingsCard />
       <CatalogSyncCard />
       <HierarchyCatalogCard />

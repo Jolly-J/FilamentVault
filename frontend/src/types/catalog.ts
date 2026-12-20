@@ -119,3 +119,17 @@ export interface RuntimeInfo {
   lan_urls: string[] | null;
   data_dir: string;
 }
+
+/** AI 专用接口的操作范围，不修改局域网网页访问模式。 */
+export type AIMode = 'off' | 'read' | 'entry' | 'stock';
+
+/** 仅设置页可读的本机状态，不包含凭证。 */
+export interface AIStatus {
+  connected: boolean;
+  paired: boolean;
+  pending: boolean;
+  available: boolean;
+  mode: AIMode;
+  cli?: string;
+  events: { time: string; action: string; success: boolean }[];
+}

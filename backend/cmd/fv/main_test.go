@@ -9,23 +9,29 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"path/filepath"
 	"strings"
 	"sync/atomic"
 	"testing"
+
+	"filament-vault/backend/internal/aiconnect"
 )
 
-// TestWriteLifecycle 核对预览、失效和二次确认。
+// TestWriteLifecycle 核对预览、失效和禁止删除。
 func TestWriteLifecycle(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	t.Setenv("AppData", t.TempDir())
 	var count atomic.Int32
 	var version atomic.Int32
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Authorization") != "Bearer "+strings.Repeat("t", 36) {
+			t.Error("缺少认证")
+		}
 		switch r.URL.Path {
-		case "/api/v1/accessories/snapshot":
+		case "/api/v1/ai/accessories/snapshot":
 			fmt.Fprintf(w, `{"code":0,"data":{"items":[{"id":1,"spec_size":"M3×6","quantity":%d}]}}`, version.Load()+10)
-		case "/api/v1/accessories/1/adjust-stock", "/api/v1/accessories/batch-delete":
+		case "/api/v1/ai/accessories/1/adjust-stock":
 			if r.Method != "POST" {
 				t.Error(r.Method)
 			}
@@ -36,8 +42,19 @@ func TestWriteLifecycle(t *testing.T) {
 		}
 	}))
 	defer server.Close()
-	t.Setenv("FV_URL", server.URL)
-	req := func(input string, args ...string) (any, error) { return run(args, strings.NewReader(input)) }
+	file := filepath.Join(t.TempDir(), "profile")
+	if err := aiconnect.Write(file, aiconnect.Profile{Address: server.URL, Cert: server.Certificate().Raw}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := runWithProfile([]string{"status"}, strings.NewReader(""), file); err == nil {
+		t.Fatal("无密钥不应连接")
+	}
+	if err := aiconnect.StoreKey(file, strings.Repeat("t", 36)); err != nil {
+		t.Fatal(err)
+	}
+	req := func(input string, args ...string) (any, error) {
+		return runWithProfile(args, strings.NewReader(input), file)
+	}
 	for _, raw := range []string{`{"mode":"set"}`, `{"mode":"set","quantity":null}`, `{"mode":"delta","delat":12}`} {
 		if _, err := req(raw, "adjust", "--id", "1", "--input", "-"); err == nil {
 			t.Fatalf("未拒绝 %s", raw)
@@ -68,24 +85,13 @@ func TestWriteLifecycle(t *testing.T) {
 	if _, e := req(b, "apply", "--input", "-"); e == nil {
 		t.Fatal("库存变化未拒绝")
 	}
-	del, e := req("", "accessory-delete", "--id", "1")
-	if e != nil {
-		t.Fatal(e)
-	}
-	raw, _ := json.Marshal(del)
-	if _, e = req(string(raw), "apply", "--input", "-"); e == nil {
-		t.Fatal("未拦截删除")
+	if _, e := req("", "accessory-delete", "--id", "1"); e == nil {
+		t.Fatal("不应允许删除")
 	}
 	if count.Load() != 1 {
 		t.Fatal("写入次数异常")
 	}
-	if _, e = req(string(raw), "apply", "--input", "-", "--confirm-delete"); e != nil {
-		t.Fatal(e)
-	}
-	if count.Load() != 2 {
-		t.Fatal("未按确认删除")
-	}
-	if _, e = req("", "filaments"); e == nil {
+	if _, e := req("", "filaments"); e == nil {
 		t.Fatal("未识别 404")
 	}
 	if !matches("M3x6 304", "M3 × 6", "304") || matches("M3*6", "M3×8") {

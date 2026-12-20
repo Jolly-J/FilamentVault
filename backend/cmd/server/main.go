@@ -8,11 +8,13 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
 	"time"
 
+	"filament-vault/backend/internal/aiconnect"
 	"filament-vault/backend/internal/config"
 	"filament-vault/backend/internal/database"
 	"filament-vault/backend/internal/handler"
@@ -60,14 +62,22 @@ func main() {
 
 	// 使用延迟初始化包装保证 RuntimeService 拿到真实 manager，避免路由初始化循环依赖。
 	rtAdapter := &lazyRuntimeService{}
-	engine := router.New(cfg, router.Handlers{
+	var ai *service.AIService
+	var aiHandler *handler.AIHandler
+	if cfg.RuntimeMode == model.RuntimeModeDesktop {
+		cli, guide, _ := aiconnect.Bundle()
+		ai = service.NewAIService(settingsRepo, runtime.ApproveAI, cli, guide)
+		aiHandler = handler.NewAIHandler(ai)
+	}
+	handlers := router.Handlers{
+		AI:        aiHandler,
 		Health:    handler.NewHealthHandler(healthSvc),
 		Vault:     handler.NewVaultHandler(vaultSvc),
 		Accessory: handler.NewAccessoryHandler(accessorySvc),
 		Catalog:   handler.NewCatalogHandler(catalogSvc),
 		Runtime:   handler.NewRuntimeHandler(rtAdapter),
-	})
-
+	}
+	engine := router.New(cfg, handlers)
 	manager := runtime.NewServerManager(cfg, engine)
 	rtAdapter.inner = service.NewRuntimeService(cfg, settingsRepo, manager)
 
@@ -76,6 +86,25 @@ func main() {
 	}
 
 	mode, _, port := manager.CurrentState()
+	if ai != nil {
+		// AI 专用通道只监听本机，启动失败也不影响常规网页和局域网。
+		ln, profile, err := aiconnect.Listen()
+		if err != nil {
+			log.Print("无法启动本机 AI 通道")
+		} else {
+			if err := ai.Start(context.Background(), profile); err != nil {
+				log.Print("AI 接入未恢复，请在设置中检查。")
+			}
+			secure := &http.Server{Handler: router.NewAI(handlers), ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 30 * time.Second}
+			go func() {
+				if e := secure.Serve(ln); e != nil && e != http.ErrServerClosed {
+					log.Print("AI 通道已停止")
+				}
+			}()
+			defer secure.Close()
+			defer ai.Stop()
+		}
+	}
 	if mode == model.RuntimeModeDesktop && !cfg.NoBrowser {
 		runtime.OpenBrowser(fmt.Sprintf("http://127.0.0.1:%d", port))
 	}

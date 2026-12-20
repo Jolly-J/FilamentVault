@@ -26,16 +26,14 @@ type operation struct {
 }
 
 var operations = map[string]operation{
-	"box":              {"/accessories/boxes/commit", false, func() any { return new(model.BoxPlan) }},
-	"accessory-add":    {"/accessories", false, func() any { return new(model.CreateAccessoryRequest) }},
-	"restock":          {"/accessories/batches", false, func() any { return new(model.AddAccessoryBatchRequest) }},
-	"adjust":           {"/accessories/:id/adjust-stock", true, func() any { return new(model.AdjustAccessoryStockRequest) }},
-	"filament-add":     {"/specs", false, func() any { return new(model.CreateFilamentRequest) }},
-	"purchase":         {"/batches", false, func() any { return new(model.AddBatchRequest) }},
-	"open":             {"/specs/:id/open-spool", true, nil},
-	"deplete":          {"/specs/:id/deplete-spool", true, nil},
-	"accessory-delete": {"/accessories/batch-delete", true, nil},
-	"filament-delete":  {"/specs/batch-delete", true, nil},
+	"box":           {"/accessories/boxes/commit", false, func() any { return new(model.BoxPlan) }},
+	"accessory-add": {"/accessories", false, func() any { return new(model.CreateAccessoryRequest) }},
+	"restock":       {"/accessories/batches", false, func() any { return new(model.AddAccessoryBatchRequest) }},
+	"adjust":        {"/accessories/:id/adjust-stock", true, func() any { return new(model.AdjustAccessoryStockRequest) }},
+	"filament-add":  {"/specs", false, func() any { return new(model.CreateFilamentRequest) }},
+	"purchase":      {"/batches", false, func() any { return new(model.AddBatchRequest) }},
+	"open":          {"/specs/:id/open-spool", true, nil},
+	"deplete":       {"/specs/:id/deplete-spool", true, nil},
 }
 
 type plan struct {
@@ -116,8 +114,13 @@ func (c client) version(op string) (string, error) {
 	return digest(state), nil
 }
 
+// target 绑定当前授权会话，阻止在不同入口、不同实例或重新授权后重放旧预览。
+func (c client) target() string {
+	return c.base + "/api/v1/ai#" + digest(c.token)[:16]
+}
+
 func (c client) preview(op string, id int64, body []byte) (any, error) {
-	p := plan{Target: c.base, Operation: op, ID: id, Body: body, Key: rand.Text()}
+	p := plan{Target: c.target(), Operation: op, ID: id, Body: body, Key: rand.Text()}
 	if op == "box" {
 		if id != 0 || len(body) == 0 {
 			return nil, errors.New("整盒预览需要 --input，不接受 --id")
@@ -145,25 +148,14 @@ func (c client) preview(op string, id int64, body []byte) (any, error) {
 	return p, nil
 }
 
-func (c client) apply(p plan, confirm bool) (any, error) {
-	if p.Target != c.base || p.Key == "" || p.Digest != p.checksum() {
+func (c client) apply(p plan) (any, error) {
+	if p.Target != c.target() || p.Key == "" || p.Digest != p.checksum() {
 		return nil, errors.New("预览被修改或目标不一致，请重新预览")
 	}
 	if err := p.validate(); err != nil {
 		return nil, err
 	}
-	deleting := strings.HasSuffix(p.Operation, "-delete")
-	if deleting != confirm {
-		return nil, errors.New("删除操作必须单独传 --confirm-delete，其他操作不接受此参数")
-	}
 	body := p.Body
-	if deleting {
-		key := "spec_ids"
-		if p.Operation == "accessory-delete" {
-			key = "item_ids"
-		}
-		body, _ = json.Marshal(map[string][]int64{key: {p.ID}})
-	}
 	if p.Operation != "box" {
 		now, err := c.version(p.Operation)
 		if err != nil {

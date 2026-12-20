@@ -12,25 +12,26 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"net/url"
 	"os"
-	"strings"
 	"time"
+
+	"filament-vault/backend/internal/aiconnect"
 )
 
-const usage = `fv <命令> --url http://127.0.0.1:18080 [--input 文件或 -] [--id 编号] [--search 关键词]
-也可使用 FV_URL 指定耗材库服务根地址。所有数据命令输出 JSON。
+const usage = `fv ai connect     请求本机系统授权，批准后自动配置 API Key
+fv ai guide       读取本机操作技能
+fv ai <命令> [--input 文件或 -] [--id 编号] [--search 关键词]
 查询  status | filaments | accessories | purchases | catalog | stats | backup
 预览  box | accessory-add | restock | adjust --id N | filament-add | purchase
-      open --id N | deplete --id N | accessory-delete --id N | filament-delete --id N
-提交  apply --input 预览文件 [--confirm-delete]
-写操作只接受与目标服务一致的预览。整盒提交支持用同一份预览重试。
-示例  echo '{"name":"杯头螺丝","material_finish":"304","lines":"M3×6、8、10 各50颗","total_price":"29.90"}' | fv box --input -
+      open --id N | deplete --id N
+提交  apply --input 预览文件
+所有业务命令均需密钥，不暴露删除或系统设置。整盒提交可使用同一预览重试。
 `
 
 type client struct {
-	base string
-	http *http.Client
+	token string
+	base  string
+	http  *http.Client
 }
 
 func main() {
@@ -50,24 +51,61 @@ func main() {
 }
 
 func run(args []string, stdin io.Reader) (any, error) {
+	if len(args) > 0 && args[0] == "ai" {
+		args = args[1:]
+	}
+	if len(args) == 0 {
+		args = []string{"status"}
+	}
+	cli, guide, err := aiconnect.Bundle()
+	if err != nil {
+		return nil, err
+	}
+	if args[0] == "guide" && len(args) == 1 {
+		data, e := os.ReadFile(guide)
+		if e != nil {
+			return nil, errors.New("未找到配套 SKILL.md")
+		}
+		return map[string]string{"skill": string(data)}, nil
+	}
+	file, err := aiconnect.Path(cli)
+	if err != nil {
+		return nil, err
+	}
+	return runWithProfile(args, stdin, file)
+}
+
+func runWithProfile(args []string, stdin io.Reader, file string) (any, error) {
 	flags := flag.NewFlagSet("fv", flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
-	base := flags.String("url", os.Getenv("FV_URL"), "服务根地址")
+
 	path := flags.String("input", "", "JSON 文件，- 为标准输入")
 	search := flags.String("search", "", "查询条件")
 	id := flags.Int64("id", 0, "目标编号")
-	confirm := flags.Bool("confirm-delete", false, "明确确认删除")
+
 	if err := flags.Parse(args[1:]); err != nil {
 		return nil, err
 	}
 	if flags.NArg() != 0 {
 		return nil, errors.New("存在无效参数，请查看 fv help")
 	}
-	u, err := url.Parse(strings.TrimRight(*base, "/"))
-	if err != nil || u.Hostname() == "" || u.User != nil || u.Path != "" || u.RawQuery != "" || u.Fragment != "" || (u.Scheme != "http" && u.Scheme != "https") {
-		return nil, errors.New("请用 --url 或 FV_URL 指定完整服务根地址，禁止附带路径和凭据")
+	profile, err := aiconnect.Read(file)
+	if err != nil {
+		return nil, err
 	}
-	c := client{u.String(), &http.Client{Timeout: 20 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}}
+	transport, err := aiconnect.Transport(profile)
+	if err != nil {
+		return nil, err
+	}
+	defer transport.CloseIdleConnections()
+	c := client{base: profile.Address, http: &http.Client{Transport: transport, Timeout: 20 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}}
+	if args[0] == "connect" && len(args) == 1 {
+		return c.connect(file)
+	}
+	c.token, err = aiconnect.LoadKey(file)
+	if err != nil {
+		return nil, err
+	}
 	op := args[0]
 	var raw []byte
 	if *path != "" {
@@ -93,10 +131,7 @@ func run(args []string, stdin io.Reader) (any, error) {
 		if err = strict(raw, &p); err != nil {
 			return nil, err
 		}
-		return c.apply(p, *confirm)
-	}
-	if *confirm {
-		return nil, errors.New("只有 apply 删除预览可以使用 --confirm-delete")
+		return c.apply(p)
 	}
 	if _, ok := operations[op]; ok && *search == "" {
 		return c.preview(op, *id, raw)
@@ -115,11 +150,20 @@ func strict(raw []byte, dst any) error {
 
 // 所有操作通过版本化 HTTP 接口，旧服务的 404、HTML 和业务错误均需明确失败。
 func (c client) call(method, path string, body []byte, dst any) error {
-	req, err := http.NewRequest(method, c.base+"/api/v1"+path, bytes.NewReader(body))
+	if c.token == "" && path != "/pair" {
+		return errors.New("未配置 API Key")
+	}
+	prefix := "/api/v1/ai"
+	req, err := http.NewRequest(method, c.base+prefix+path, bytes.NewReader(body))
 	if err != nil {
 		return err
 	}
 	req.Header.Set("Content-Type", "application/json")
+	if path == "/pair" {
+		req.Header.Set("X-FV-Pair", "1")
+	} else {
+		req.Header.Set("Authorization", "Bearer "+c.token)
+	}
 	res, err := c.http.Do(req)
 	if err != nil {
 		return err
@@ -133,6 +177,9 @@ func (c client) call(method, path string, body []byte, dst any) error {
 	if err = json.NewDecoder(res.Body).Decode(&reply); err != nil || reply.Code == nil {
 		return fmt.Errorf("%s HTTP %d，响应无效，请检查服务和版本", path, res.StatusCode)
 	}
+	if res.StatusCode == http.StatusUnauthorized {
+		return errKeyExpired
+	}
 	if res.StatusCode != 200 || *reply.Code != 0 {
 		return fmt.Errorf("%s HTTP %d：%s", path, res.StatusCode, reply.Message)
 	}
@@ -140,4 +187,35 @@ func (c client) call(method, path string, body []byte, dst any) error {
 		return errors.New("服务未返回数据")
 	}
 	return json.Unmarshal(reply.Data, dst)
+}
+
+var errKeyExpired = errors.New("API Key 已失效，请先检查本机设置，再由用户决定是否重新配对")
+
+// connect 不把密钥交给模型。首次申请在本机弹出系统窗口，已连通时复用现有授权。
+func (c client) connect(file string) (any, error) {
+	if key, err := aiconnect.LoadKey(file); err == nil {
+		c.token = key
+		if err = c.call("GET", "/health", nil, new(json.RawMessage)); err == nil {
+			return map[string]bool{"connected": true}, nil
+		}
+		if !errors.Is(err, errKeyExpired) {
+			return nil, err
+		}
+		c.token = ""
+	}
+	c.http.Timeout = 100 * time.Second
+	var reply struct {
+		Key string `json:"api_key"`
+	}
+	if err := c.call("POST", "/pair", nil, &reply); err != nil {
+		return nil, err
+	}
+	if err := aiconnect.StoreKey(file, reply.Key); err != nil {
+		return nil, errors.New("API Key 未能保存，请在设置中撤销后重试")
+	}
+	c.token = reply.Key
+	if err := c.call("GET", "/health", nil, new(json.RawMessage)); err != nil {
+		return nil, err
+	}
+	return map[string]bool{"connected": true}, nil
 }

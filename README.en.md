@@ -24,7 +24,9 @@ A pragmatic 3D printing filament &amp; spool inventory manager — Desktop app +
 
 Add individual accessories or select multiple screw lengths and adjust each count. Paste mixed lists such as `M3x6 50, M4x10 20` and review before applying. Each kit has one optional receipt. Its cost is counted once and stays in purchase history even if an item is removed. Kit entry requires the updated backend. Older databases are backed up before migration.
 
-Run `go build -o fv ./cmd/fv` inside `backend`. Set `FV_URL` to your running service root, then use `./fv status`, `./fv help`, or `./fv accessories --search M3x10`. Write commands produce JSON previews. Review a preview before calling `./fv apply --input preview.json`. Deletion additionally requires `--confirm-delete`. Only kit commits support server-side replay protection. Other writes check a snapshot and register attempts on the local machine. The existing LAN API remains unauthenticated. See the [AI skill and examples](skills/filament-vault/SKILL.md).
+Turn on AI access in Settings on the desktop or portable app. Copy the instructions into a local terminal-capable assistant. The bundled `fv ai connect` requests approval in a system dialog. Approving issues an API key over a dedicated loopback TLS 1.3 connection. Run `fv ai status` to verify. The app stores a digest and the CLI saves the key in a private local file without additional encryption. Tools sharing this OS account and installation can reuse it. Changing permissions, revoking access or switching off invalidates the key.
+
+The new CLI requires a key for data access and no longer supports anonymous URL overrides or deletion. Web and LAN use remain anonymous. These permissions only apply to the dedicated AI channel. Docker/NAS does not enable remote pairing. See the [AI skill and examples](skills/filament-vault/SKILL.md).
 
 ---
 

@@ -3,7 +3,8 @@
  * 所属模块：scripts
  * 依赖边界：仅使用 Node.js 内置模块，支持 macOS / Linux / Windows 在 VS Code 终端中 Ctrl+C 同步退出。
  */
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
@@ -48,7 +49,7 @@ function launchProcess(label, command, args, cwd, extraEnv = {}) {
   const child = spawn(command, args, {
     cwd,
     env: { ...process.env, ...extraEnv },
-    shell: isWin,
+    shell: isWin && command === 'pnpm',
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   pipeWithPrefix(child.stdout, label, process.stdout);
@@ -68,10 +69,20 @@ process.on('SIGTERM', () => shutdown(0));
 
 console.log('==> 正在启动「耗材库」本地开发环境（后端 :8080 + 前端 :5173）...');
 
+// 将同版本 CLI 与后端放在同一构建目录，开发模式也能走正式的本机接入流程。
+const bin = path.join(backendDir, 'tmp', 'dev');
+fs.mkdirSync(path.join(bin, 'filament-vault'), { recursive: true });
+const built = spawnSync('go', ['build', '-o', bin + path.sep, './cmd/server', './cmd/fv'], {
+  cwd: backendDir,
+  stdio: 'inherit',
+});
+if (built.status !== 0) process.exit(built.status ?? 1);
+fs.copyFileSync(path.join(rootDir, 'skills/filament-vault/SKILL.md'), path.join(bin, 'filament-vault/SKILL.md'));
+
 launchProcess(
   '[后端]',
-  'go',
-  ['run', './cmd/server'],
+  path.join(bin, isWin ? 'server.exe' : 'server'),
+  [],
   backendDir,
   {
     APP_RUNTIME_MODE: 'desktop',

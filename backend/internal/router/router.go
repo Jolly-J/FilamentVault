@@ -6,16 +6,19 @@ package router
 
 import (
 	"net/http"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 
 	"filament-vault/backend/internal/config"
 	"filament-vault/backend/internal/handler"
+	"filament-vault/backend/internal/service"
 	"filament-vault/backend/internal/webui"
 )
 
 // Handlers 聚合各业务域控制器，便于路由层统一注入。
 type Handlers struct {
+	AI        *handler.AIHandler
 	Health    *handler.HealthHandler
 	Vault     *handler.VaultHandler
 	Accessory *handler.AccessoryHandler
@@ -33,6 +36,10 @@ func New(cfg config.Config, handlers Handlers) *gin.Engine {
 	v1 := engine.Group("/api/v1")
 	{
 		v1.GET("/health", handlers.Health.Check)
+		if handlers.AI != nil {
+			v1.GET("/system/ai", handlers.AI.Settings)
+			v1.PUT("/system/ai", handlers.AI.Settings)
+		}
 
 		v1.GET("/vault/snapshot", handlers.Vault.GetSnapshot)
 		v1.POST("/specs", handlers.Vault.CreateSpecWithBatch)
@@ -81,6 +88,13 @@ func New(cfg config.Config, handlers Handlers) *gin.Engine {
 // corsMiddleware 为本地开发及局域网跨端调用提供跨域支持。
 func corsMiddleware(allowOrigin string) gin.HandlerFunc {
 	return func(c *gin.Context) {
+		// 专用入口不继承网页的通配跨域响应头。
+		if strings.HasPrefix(c.Request.URL.Path, "/api/v1/ai/") || c.Request.URL.Path == "/api/v1/system/ai" {
+			if c.Request.Method == http.MethodOptions {
+				c.AbortWithStatus(http.StatusForbidden)
+			}
+			return
+		}
 		if allowOrigin != "" {
 			c.Header("Access-Control-Allow-Origin", allowOrigin)
 			c.Header("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
@@ -92,4 +106,27 @@ func corsMiddleware(allowOrigin string) gin.HandlerFunc {
 		}
 		c.Next()
 	}
+}
+
+// NewAI 仅供独立回环 TLS 监听器使用。与网页路由隔离，不暴露删除和系统设置。
+func NewAI(h Handlers) *gin.Engine {
+	engine := gin.New()
+	engine.Use(gin.Recovery())
+	ai := engine.Group("/api/v1/ai")
+	ai.POST("/pair", h.AI.Pair)
+	guard := h.AI.Require
+	ai.GET("/health", guard(service.AIRead, "status"), h.Health.Check)
+	ai.GET("/vault/snapshot", guard(service.AIRead, "filaments"), h.Vault.GetSnapshot)
+	ai.GET("/accessories/snapshot", guard(service.AIRead, "accessories"), h.Accessory.GetSnapshot)
+	ai.GET("/catalog", guard(service.AIRead, "catalog"), h.Catalog.GetState)
+	ai.POST("/accessories/boxes/preview", guard(service.AIRead, "box-preview"), h.Accessory.PreviewBox)
+	ai.POST("/accessories/boxes/commit", guard(service.AIEntry, "box"), h.Accessory.CommitBox)
+	ai.POST("/accessories", guard(service.AIEntry, "accessory-add"), h.Accessory.CreateItem)
+	ai.POST("/accessories/batches", guard(service.AIEntry, "restock"), h.Accessory.AddBatch)
+	ai.POST("/specs", guard(service.AIEntry, "filament-add"), h.Vault.CreateSpecWithBatch)
+	ai.POST("/batches", guard(service.AIEntry, "purchase"), h.Vault.AddBatch)
+	ai.POST("/accessories/:id/adjust-stock", guard(service.AIStock, "adjust"), h.Accessory.AdjustStock)
+	ai.POST("/specs/:id/open-spool", guard(service.AIStock, "open"), h.Vault.OpenOneSpool)
+	ai.POST("/specs/:id/deplete-spool", guard(service.AIStock, "deplete"), h.Vault.DepleteOneSpool)
+	return engine
 }
