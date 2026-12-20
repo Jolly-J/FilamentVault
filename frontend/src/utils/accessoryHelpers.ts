@@ -28,6 +28,20 @@ export const PRESET_ACCESSORY_CATEGORIES = [
 /** 常用配件计数单位快捷预设。 */
 export const PRESET_ACCESSORY_UNITS = ['颗', '个', '根', '米', '盒', '套', '支', '瓶', '包'] as const;
 
+/** 配件库的默认库存视图，采购流水或统计跳转时也使用此入口。 */
+export const DEFAULT_ACCESSORY_VIEW = 'cards';
+
+/** 规格能直接用于选件时突出规格，适配机型和包装说明仍以品名为主。 */
+export function accessoryHeading(item: Pick<AccessoryItem, 'name' | 'spec_size'>) {
+  const spec = item.spec_size.trim();
+  // 只识别完整的尺寸或轴承型号，避免把 X2D / P2S 之类的适配列表当作尺寸。
+  const dimension = /^(?:M|ST|BT|D|Φ|Ø)?\s*\d+(?:\.\d+)?(?:\s*[x×*]\s*\d+(?:\.\d+)?)*(?:\s*mm)?$/i;
+  const specFirst = (dimension.test(spec) && !/^\d+(?:\.\d+)?$/.test(spec))
+    || /^\d{3,5}-?(?:ZZ|2Z|2RS|RS|Z)$/i.test(spec);
+  const [primary, secondary] = specFirst ? [spec, item.name] : [item.name, spec];
+  return { primary, secondary, specFirst, label: [primary, secondary].filter(Boolean).join(' · ') };
+}
+
 /** 计算单条配件的库存状态。 */
 export function getAccessoryStockStatus(item: AccessoryItem): AccessoryStockStatus {
   if (item.quantity <= 0) return 'out_of_stock';

@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { AccessoryCategoryIcon } from '@/features/accessories/AccessoryCategoryIcon';
 import { AccessoryKpiGrid } from '@/features/accessories/AccessoryKpiGrid';
+import { accessoryHeading, DEFAULT_ACCESSORY_VIEW } from '@/utils/accessoryHelpers';
 import { useI18n } from '@/i18n/I18nContext';
 import type { AccessoryDistributionItem } from '@/types/accessory';
 
@@ -78,7 +79,7 @@ export function AccessoryStatsSection() {
   const alertItems = summaries.filter((s) => s.status === 'low_stock' || s.status === 'out_of_stock');
 
   const goToLowStock = () => {
-    setViewMode('table');
+    setViewMode(DEFAULT_ACCESSORY_VIEW);
     setFilters((p) => ({ ...p, stockStatus: 'low_stock' }));
     setActiveTab('accessories');
   };
@@ -89,7 +90,7 @@ export function AccessoryStatsSection() {
         stats={stats}
         activeStatus="all"
         onSelectStatus={(status) => {
-          setViewMode('table');
+          setViewMode(DEFAULT_ACCESSORY_VIEW);
           setFilters((p) => ({ ...p, stockStatus: status }));
           setActiveTab('accessories');
         }}
@@ -127,32 +128,35 @@ export function AccessoryStatsSection() {
           <p className="py-4 text-center text-xs text-muted-foreground">{t('statsAccLowStockEmpty')}</p>
         ) : (
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {alertItems.slice(0, 9).map(({ item, status }) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setActiveTab('accessories');
-                  openDetail(item.id);
-                }}
-                className="flex items-center justify-between gap-2 rounded-xl border border-border/60 bg-background/40 px-3 py-2.5 text-left transition-colors hover:bg-muted/60"
-              >
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <AccessoryCategoryIcon item={item} size="sm" />
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold">{item.name}</p>
-                    {item.spec_size && <p className="truncate text-xs text-muted-foreground">{item.spec_size}</p>}
-                    <p className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-                      <MapPin className="h-3 w-3" />
-                      {item.location || t('accNoLocation')}
-                    </p>
+            {alertItems.slice(0, 9).map(({ item, status }) => {
+              const { primary, secondary } = accessoryHeading(item);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('accessories');
+                    openDetail(item.id);
+                  }}
+                  className="flex items-center justify-between gap-2 rounded-xl border border-border/60 bg-background/40 px-3 py-2.5 text-left transition-colors hover:bg-muted/60"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <AccessoryCategoryIcon item={item} size="sm" />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold tabular-nums">{primary}</p>
+                      {secondary && <p className="truncate text-xs text-muted-foreground">{secondary}</p>}
+                      <p className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                        <MapPin className="h-3 w-3" />
+                        {item.location || t('accNoLocation')}
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <Badge variant={status === 'out_of_stock' ? 'destructive' : 'outline'} className="shrink-0 text-[10px]">
-                  {item.quantity} {labelAccessoryUnit(item.unit)}
-                </Badge>
-              </button>
-            ))}
+                  <Badge variant={status === 'out_of_stock' ? 'destructive' : 'outline'} className="shrink-0 text-[10px]">
+                    {item.quantity} {labelAccessoryUnit(item.unit)}
+                  </Badge>
+                </button>
+              );
+            })}
           </div>
         )}
       </GlassSurface>

@@ -31,7 +31,7 @@ import {
 } from '@/components/ui/table';
 import { AccessoryCategoryIcon } from '@/features/accessories/AccessoryCategoryIcon';
 import { useI18n } from '@/i18n/I18nContext';
-import { getUnitPriceFromBatch, normalizeSpecSearch } from '@/utils/accessoryHelpers';
+import { accessoryHeading, getUnitPriceFromBatch, normalizeSpecSearch } from '@/utils/accessoryHelpers';
 
 const ALL = '__all__';
 
@@ -206,6 +206,7 @@ export function AccessoryPurchasesPanel({ viewSwitch }: { viewSwitch: ReactNode 
                       </TableCell>
                     </TableRow>
                   );
+                  const { primary, secondary } = accessoryHeading(item);
                   const unitCost = getUnitPriceFromBatch(batch);
                   const unitLabel = labelAccessoryUnit(item.unit);
                   return (
@@ -215,10 +216,10 @@ export function AccessoryPurchasesPanel({ viewSwitch }: { viewSwitch: ReactNode 
                         <div className="flex min-w-0 items-center gap-2">
                           <AccessoryCategoryIcon item={item} size="sm" />
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold">{item.name}</p>
-                            {(item.spec_size || batch.notes) && (
+                            <p className="truncate text-sm font-semibold tabular-nums">{primary}</p>
+                            {(secondary || batch.notes) && (
                               <p className="truncate text-xs text-muted-foreground">
-                                {[item.spec_size, batch.notes].filter(Boolean).join(' · ')}
+                                {[secondary, batch.notes].filter(Boolean).join(' · ')}
                               </p>
                             )}
                           </div>

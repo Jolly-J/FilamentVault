@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { useAccessories } from '@/app/AccessoryContext';
+import { accessoryHeading } from '@/utils/accessoryHelpers';
 import { useI18n } from '@/i18n/I18nContext';
 
 const QUICK_DELTAS = [-1, -2, -4, -10, 10] as const;
@@ -41,7 +42,7 @@ export function AccessoryStockAdjuster() {
       open={item !== null}
       onClose={closeAdjustModal}
       title={t('accAdjustTitle')}
-      subtitle={item ? [item.name, item.spec_size].filter(Boolean).join(' · ') : undefined}
+      subtitle={item ? accessoryHeading(item).label : undefined}
       maxWidthClass="sm:max-w-sm"
     >
       {item && (

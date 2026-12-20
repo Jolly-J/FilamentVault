@@ -3,7 +3,7 @@
  * 所属模块：frontend/src/features/accessories
  * 依赖边界：复用 MotionDialog、ChannelLogo、useAccessories 与 useVault。
  */
-import { localDate } from '@/utils/accessoryHelpers';
+import { accessoryHeading, localDate } from '@/utils/accessoryHelpers';
 import { useState } from 'react';
 import { Trash2 } from 'lucide-react';
 import { useAccessories } from '@/app/AccessoryContext';
@@ -117,7 +117,7 @@ function RestockDraft() {
       open
       onClose={() => { if (!busy) handleClose(); }}
       title={isEditing ? t('accEditBatchTitle') : t('accRestockTitle')}
-      subtitle={targetItem ? [targetItem.name, targetItem.spec_size].filter(Boolean).join(' · ') : undefined}
+      subtitle={targetItem ? accessoryHeading(targetItem).label : undefined}
       maxWidthClass="sm:max-w-md"
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">

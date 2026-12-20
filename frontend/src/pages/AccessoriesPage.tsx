@@ -1,5 +1,5 @@
 /**
- * 文件职责：五金/配件库集中管理页面，整合顶部 KPI、分类/位置多维筛选、列表/卡片/采购流水视图切换。
+ * 文件职责：五金/配件库集中管理页面，整合顶部 KPI、分类/位置多维筛选、卡片/列表/采购流水视图切换。
  * 所属模块：frontend/src/pages
  * 依赖边界：薄层页面编排，复用 useAccessories、useVault 与 features/accessories/*。
  */
@@ -19,7 +19,7 @@ import { AccessoryPurchasesPanel } from '@/features/accessories/AccessoryPurchas
 import { AccessoryTable } from '@/features/accessories/AccessoryTable';
 import { useI18n } from '@/i18n/I18nContext';
 import type { AccessoryViewMode } from '@/types/accessory';
-import { filterAndSortAccessories } from '@/utils/accessoryHelpers';
+import { DEFAULT_ACCESSORY_VIEW, filterAndSortAccessories } from '@/utils/accessoryHelpers';
 import { EASE_OUT_FAST, SPRING_GENTLE } from '@/utils/motionPresets';
 
 /** 组织配件库存、独立新增及整盒入库。 */
@@ -71,13 +71,13 @@ export function AccessoriesPage() {
   const viewSwitch = (
     <Tabs value={viewMode} onValueChange={(v) => setViewMode(v as AccessoryViewMode)}>
       <TabsList>
-        <TabsTrigger value="table" className="rounded-4xl px-2.5">
-          <List className="h-3.5 w-3.5" />
-          {t('accTabTable')}
-        </TabsTrigger>
         <TabsTrigger value="cards" className="rounded-4xl px-2.5">
           <LayoutGrid className="h-3.5 w-3.5" />
           {t('accTabCards')}
+        </TabsTrigger>
+        <TabsTrigger value="table" className="rounded-4xl px-2.5">
+          <List className="h-3.5 w-3.5" />
+          {t('accTabTable')}
         </TabsTrigger>
         <TabsTrigger value="purchases" className="rounded-4xl px-2.5">
           <ShoppingCart className="h-3.5 w-3.5" />
@@ -115,7 +115,7 @@ export function AccessoriesPage() {
         stats={stats}
         activeStatus={filters.stockStatus}
         onSelectStatus={(stockStatus) => {
-          if (viewMode === 'purchases') setViewMode('table');
+          if (viewMode === 'purchases') setViewMode(DEFAULT_ACCESSORY_VIEW);
           setFilters((p) => ({ ...p, stockStatus }));
         }}
       />

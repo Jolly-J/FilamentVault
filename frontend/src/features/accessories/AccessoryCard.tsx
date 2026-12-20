@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { AccessoryCategoryIcon } from '@/features/accessories/AccessoryCategoryIcon';
 import { useI18n } from '@/i18n/I18nContext';
 import type { AccessoryItemSummary } from '@/types/accessory';
+import { accessoryHeading } from '@/utils/accessoryHelpers';
 import { SPRING_SNAPPY } from '@/utils/motionPresets';
 
 /** 配件摘要与快捷操作。 */
@@ -33,6 +34,7 @@ export function AccessoryCard({
   const { t, formatPrice, labelAccessoryCategory, labelAccessoryUnit } = useI18n();
   const { item, status, latest_unit_price } = summary;
   const unitLabel = labelAccessoryUnit(item.unit);
+  const { primary, secondary, specFirst } = accessoryHeading(item);
 
   return (
     <motion.div layout="position" transition={SPRING_SNAPPY}>
@@ -43,7 +45,7 @@ export function AccessoryCard({
         <button
           type="button"
           onClick={() => onSelect(item.id)}
-          className="flex w-full min-w-0 flex-col gap-2.5 text-left"
+          className="flex w-full min-w-0 flex-1 flex-col gap-2.5 text-left"
         >
           <div className="flex flex-wrap items-start justify-between gap-1.5">
             <AccessoryCategoryIcon item={item} size="md" className="size-9 sm:size-11" />
@@ -63,10 +65,14 @@ export function AccessoryCard({
           </div>
 
           <div className="w-full min-w-0">
-            <p className="line-clamp-2 break-words text-sm font-semibold">{item.name}</p>
-            {item.spec_size && (
-              <p className="mt-1 line-clamp-2 break-words text-xs font-medium text-foreground/80">
-                {item.spec_size}
+            <p className={specFirst
+              ? 'line-clamp-2 break-words text-xl font-bold leading-tight tracking-tight tabular-nums'
+              : 'line-clamp-2 break-words text-sm font-semibold'}>
+              {primary}
+            </p>
+            {secondary && (
+              <p className="mt-1 line-clamp-2 break-words text-[13px] font-medium text-foreground/85">
+                {secondary}
               </p>
             )}
             {item.material_finish && (
@@ -74,7 +80,7 @@ export function AccessoryCard({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+          <div className="mt-auto flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
             <span className="inline-flex items-center gap-1 rounded-md bg-muted/70 px-1.5 py-0.5 font-medium text-foreground/85">
               <MapPin className="h-3 w-3 text-primary/80" />
               {item.location || t('accNoLocation')}

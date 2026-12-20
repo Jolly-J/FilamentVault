@@ -24,7 +24,7 @@ import type {
   UpdateAccessoryBatchInput,
   UpdateAccessoryInput,
 } from '@/types/accessory';
-import { buildAccessorySummaries, computeAccessoryStats } from '@/utils/accessoryHelpers';
+import { buildAccessorySummaries, computeAccessoryStats, DEFAULT_ACCESSORY_VIEW } from '@/utils/accessoryHelpers';
 
 export type AccessoryFormState =
   | { mode: 'closed' }
@@ -90,7 +90,7 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<AccessorySnapshotData>(EMPTY_ACCESSORIES);
   const [loadState, setLoadState] = useState<AccessoryContextValue['loadState']>('loading');
   const [attempt, setAttempt] = useState(0);
-  const [viewMode, setViewMode] = useState<AccessoryViewMode>('table');
+  const [viewMode, setViewMode] = useState<AccessoryViewMode>(DEFAULT_ACCESSORY_VIEW);
   const [filters, setFilters] = useState<AccessoryFilters>(DEFAULT_ACCESSORY_FILTERS);
   const [detailItemId, setDetailItemId] = useState<number | null>(null);
   const [formState, setFormState] = useState<AccessoryFormState>({ mode: 'closed' });
@@ -192,7 +192,7 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
           const result = await commitBoxApi(plan);
           setData(result.snapshot);
           setFilters(DEFAULT_ACCESSORY_FILTERS);
-          setViewMode('table');
+          setViewMode(DEFAULT_ACCESSORY_VIEW);
           showToast(t('accBoxDone', { count: plan.rows.length, qty: plan.total_qty }), 'success');
         },
         summaries,

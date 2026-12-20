@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { AccessoryCategoryIcon } from '@/features/accessories/AccessoryCategoryIcon';
 import { useI18n } from '@/i18n/I18nContext';
-import { getUnitPriceFromBatch, isSafeHttpUrl } from '@/utils/accessoryHelpers';
+import { accessoryHeading, getUnitPriceFromBatch, isSafeHttpUrl } from '@/utils/accessoryHelpers';
 
 /** 展示单件和整盒历史，单件价格仅统计独立采购。 */
 export function AccessoryDetailDrawer() {
@@ -34,19 +34,20 @@ export function AccessoryDetailDrawer() {
 
   const summary = summaries.find((s) => s.item.id === detailItemId) ?? null;
   const item = summary?.item ?? null;
+  const heading = item && accessoryHeading(item);
   const unitLabel = item ? labelAccessoryUnit(item.unit) : '';
 
   return (
     <MotionDialog
       open={summary !== null}
       onClose={closeDetail}
-      title={item?.name ?? t('accDetailFallback')}
-      headerContent={item && (
+      title={heading?.label ?? t('accDetailFallback')}
+      headerContent={item && heading && (
         <div className="flex min-w-0 items-center gap-3">
           <AccessoryCategoryIcon item={item} size="lg" />
           <div className="min-w-0 break-words">
-            <p className="text-lg font-semibold leading-snug tracking-tight">{item.name}</p>
-            {item.spec_size && <p className="mt-0.5 text-sm font-medium text-foreground/85">{item.spec_size}</p>}
+            <p className="text-lg font-semibold leading-snug tracking-tight tabular-nums">{heading.primary}</p>
+            {heading.secondary && <p className="mt-0.5 text-sm font-medium text-foreground/85">{heading.secondary}</p>}
             <p className="mt-1 text-xs text-muted-foreground">
               {[labelAccessoryCategory(item.category), item.material_finish].filter(Boolean).join(' · ')}
             </p>
@@ -225,7 +226,7 @@ export function AccessoryDetailDrawer() {
                 className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                 onClick={() =>
                   requestConfirm({
-                    title: t('accDetailDeleteTitle', { name: item.name }),
+                    title: t('accDetailDeleteTitle', { name: heading?.label ?? item.name }),
                     description: t('accDetailDeleteDesc'),
                     confirmLabel: t('btnConfirmDelete'),
                     onConfirm: () => void deleteAccessories([item.id]),

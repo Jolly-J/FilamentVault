@@ -5,6 +5,7 @@
  */
 import { useState } from 'react';
 import { MapPin, Minus, Plus, ClipboardList, Trash2 } from 'lucide-react';
+import { accessoryHeading } from '@/utils/accessoryHelpers';
 import { AutoScrollLine } from '@/components/AutoScrollLine';
 import { GlassSurface } from '@/components/GlassSurface';
 import { CollapsiblePresence } from '@/components/MotionPrimitives';
@@ -34,7 +35,7 @@ export interface AccessoryTableProps {
   onBatchDelete: (itemIds: number[]) => void;
 }
 
-/** 先显示品名，规格与备注在下一行按需滚动。 */
+/** 尺寸型配件优先展示规格，保留品名及备注。 */
 export function AccessoryTable({
   summaries,
   onSelectItem,
@@ -97,6 +98,7 @@ export function AccessoryTable({
       <div className="flex flex-col gap-2.5 md:hidden">
         {pageItems.map((summary) => {
           const { item, status } = summary;
+          const { primary, secondary } = accessoryHeading(item);
           const unitLabel = labelAccessoryUnit(item.unit);
           return (
             <GlassSurface variant="card" key={item.id} className="flex flex-col gap-2.5 p-4">
@@ -108,9 +110,9 @@ export function AccessoryTable({
                 >
                   <AccessoryCategoryIcon item={item} size="md" />
                   <div className="min-w-0">
-                    <p className="line-clamp-2 break-words text-sm font-semibold">{item.name}</p>
+                    <p className="line-clamp-2 break-words text-sm font-semibold tabular-nums">{primary}</p>
                     <p className="mt-0.5 line-clamp-2 break-words text-xs text-muted-foreground">
-                      {[item.spec_size, item.material_finish || labelAccessoryCategory(item.category)].filter(Boolean).join(' · ')}
+                      {[secondary, item.material_finish || labelAccessoryCategory(item.category)].filter(Boolean).join(' · ')}
                     </p>
                   </div>
                 </button>
@@ -182,6 +184,7 @@ export function AccessoryTable({
           <TableBody>
             {pageItems.map((summary) => {
               const { item, status, latest_unit_price } = summary;
+              const { primary, secondary, label } = accessoryHeading(item);
               const checked = validSelected.includes(item.id);
               const unitLabel = labelAccessoryUnit(item.unit);
 
@@ -196,19 +199,19 @@ export function AccessoryTable({
                     <Checkbox
                       checked={checked}
                       onCheckedChange={(c) => toggleOne(item.id, Boolean(c))}
-                      aria-label={t('accSelectRowAria', { name: item.name })}
+                      aria-label={t('accSelectRowAria', { name: label })}
                     />
                   </TableCell>
                   <TableCell className="overflow-hidden">
                     <div className="flex min-w-0 items-center gap-2.5">
                       <AccessoryCategoryIcon item={item} size="sm" />
                       <div className="min-w-0 flex-1">
-                        <AutoScrollLine className="text-sm font-semibold">{item.name}</AutoScrollLine>
+                        <AutoScrollLine className="text-sm font-semibold tabular-nums">{primary}</AutoScrollLine>
                         {/* 尺寸始终留在原位，避免长备注滚动时无法区分相邻螺丝。 */}
-                        {item.spec_size ? (
+                        {secondary ? (
                           <div className="mt-0.5 flex items-baseline gap-1.5 text-xs">
                             <span className="max-w-full shrink-0 truncate font-semibold tabular-nums text-foreground/80">
-                              {item.spec_size}
+                              {secondary}
                             </span>
                             {item.notes && <span className="truncate text-muted-foreground">· {item.notes}</span>}
                           </div>
