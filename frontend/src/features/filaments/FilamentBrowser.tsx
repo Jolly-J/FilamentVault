@@ -12,7 +12,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/ui/button';
 import { useVault } from '@/app/VaultContext';
 import { ColorGroupGrid } from '@/features/filaments/ColorGroupGrid';
-import { FilamentCard } from '@/features/filaments/FilamentCard';
+import { FilamentCardGrid } from '@/features/filaments/FilamentCard';
 import { OverviewSidePanel } from '@/features/filaments/OverviewSidePanel';
 import { useI18n } from '@/i18n/I18nContext';
 import type { FilamentSpecSummary, OverviewViewMode } from '@/types/api';
@@ -190,13 +190,7 @@ export function FilamentBrowser({ filteredSummaries, viewMode, compact }: Filame
                   onSelectSpec={openDetail}
                 />
               ) : (
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    {filteredSummaries.map((item) => (
-                      <FilamentCard key={item.spec.id} summary={item} onSelect={openDetail} />
-                    ))}
-                  </AnimatePresence>
-                </div>
+                <FilamentCardGrid summaries={filteredSummaries} onSelect={openDetail} />
               )}
             </motion.div>
           </AnimatePresence>

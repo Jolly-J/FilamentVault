@@ -1,21 +1,23 @@
 /**
  * 文件职责：按色系、材质、产品种类或品牌分组展示耗材色卡网格，支持平滑 layout 重排。
  * 所属模块：frontend/src/features/filaments
- * 依赖边界：复用 FilamentCard、Badge、BrandLogo、ColorSwatch 与 utils/colorFamily、utils/bambuCatalog。
+ * 依赖边界：复用 FilamentCardGrid、Badge、BrandLogo、ColorSwatch 与 utils/colorFamily、utils/bambuCatalog。
  */
 import { AnimatePresence, motion } from 'motion/react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { ColorSwatch } from '@/components/ColorSwatch';
 import { Badge } from '@/components/ui/badge';
-import { FilamentCard } from '@/features/filaments/FilamentCard';
+import { FilamentCardGrid } from '@/features/filaments/FilamentCard';
 import { useI18n } from '@/i18n/I18nContext';
 import type { FilamentSpecSummary } from '@/types/api';
 import { BAMBU_MATERIAL_CATALOG } from '@/utils/bambuCatalog';
 import { COLOR_FAMILIES } from '@/utils/colorFamily';
 import { SPRING_GENTLE } from '@/utils/motionPresets';
 
+/** 耗材卡片支持的分组维度。 */
 export type FilamentGroupBy = 'color_family' | 'material' | 'series' | 'brand';
 
+/** 筛选后的色卡、分组依据和详情入口。 */
 export interface ColorGroupGridProps {
   summaries: FilamentSpecSummary[];
   groupBy?: FilamentGroupBy;
@@ -125,6 +127,7 @@ function buildGroupBuckets(
     }));
 }
 
+/** 按维度排列色卡，组内与普通视图共用同一套列宽规则。 */
 export function ColorGroupGrid({
   summaries,
   groupBy = 'color_family',
@@ -177,13 +180,7 @@ export function ColorGroupGrid({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  {group.items.map((item) => (
-                    <FilamentCard key={item.spec.id} summary={item} onSelect={onSelectSpec} />
-                  ))}
-                </AnimatePresence>
-              </div>
+              <FilamentCardGrid summaries={group.items} onSelect={onSelectSpec} />
             </motion.section>
           );
         })}

@@ -1,9 +1,9 @@
 /**
- * 文件职责：单张耗材色卡组件，采用轻量 card-surface 与高对比实底徽章，避免嵌套 backdrop-filter 导致滚动白块。
+ * 文件职责：耗材色卡与自适应网格，采用轻量 card-surface 与高对比实底徽章，避免嵌套 backdrop-filter 导致滚动白块。
  * 所属模块：frontend/src/features/filaments
  * 依赖边界：复用 ColorSwatch、GlassSurface、Badge 与 MotionPrimitives。
  */
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { AutoScrollLine } from '@/components/AutoScrollLine';
 import { BrandLogo } from '@/components/BrandLogo';
 import { ColorSwatch } from '@/components/ColorSwatch';
@@ -15,6 +15,26 @@ import { useI18n } from '@/i18n/I18nContext';
 import { cn } from '@/lib/utils';
 import type { FilamentSpecSummary } from '@/types/api';
 import { EASE_OUT_FAST, SPRING_GENTLE, SPRING_SNAPPY } from '@/utils/motionPresets';
+
+/** 普通与分组视图共用的色卡数据和详情入口。 */
+interface FilamentCardGridProps {
+  summaries: FilamentSpecSummary[];
+  onSelect: (specId: number) => void;
+}
+
+/** 桌面按扣除导航、辅栏后的可用宽度排布，窄屏沿用精简色卡的列数。 */
+export function FilamentCardGrid({ summaries, onSelect }: FilamentCardGridProps) {
+  // 每张完整色卡至少留 12.5rem 展示价格和库存。auto-fill 保留空列，单项分组也与其他行对齐。
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-[repeat(auto-fill,minmax(12.5rem,1fr))]">
+      <AnimatePresence mode="popLayout" initial={false}>
+        {summaries.map((item) => (
+          <FilamentCard key={item.spec.id} summary={item} onSelect={onSelect} />
+        ))}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 /** 色卡摘要和打开库存详情的回调。 */
 export interface FilamentCardProps {
