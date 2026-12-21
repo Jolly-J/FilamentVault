@@ -145,6 +145,9 @@ export const settingsZhCN = {
   browserToastHiddenOfficial: '已隐藏该官方色卡',
   browserToastOpErr: '操作失败',
 
+  hierarchyExpand: '展开',
+  hierarchyCollapse: '收起',
+  hierarchyShowAll: '展开全部 {count} 项',
   hierarchyTitle: '常用选项与耗材分类',
   hierarchySubtitle: '维护色系、材质系列、品牌与常用购买渠道',
   hierarchyTabColor: '颜色体系',

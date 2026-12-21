@@ -145,6 +145,9 @@ export const settingsEn = {
   browserToastHiddenOfficial: 'Hidden official swatch',
   browserToastOpErr: 'Action failed',
 
+  hierarchyExpand: 'Expand',
+  hierarchyCollapse: 'Collapse',
+  hierarchyShowAll: 'Show all {count}',
   hierarchyTitle: 'Options & Taxonomy',
   hierarchySubtitle: 'Manage color families, materials, series, brands, and purchase channels',
   hierarchyTabColor: 'Color Families',
