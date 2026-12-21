@@ -19,7 +19,7 @@ export function DataManagementCard() {
   const handleExport = () => {
     const payload = {
       schema_version: 4,
-      app_version: '0.2.0',
+      app_version: '0.3.0',
       exported_at: new Date().toISOString(),
       ...data,
       accessory_items: accData.items,
