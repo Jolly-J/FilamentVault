@@ -4,9 +4,9 @@
 
 # FilamentVault
 
-**Your personal stockroom for 3D printing**
+**An inventory app for 3D printing filament and parts**
 
-Track spools, find parts and compare prices.
+Find spools by color and hardware by size. Track what’s left and what you paid.
 
 [macOS ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-mac-arm64.dmg) · [Windows ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-win-x64.zip) · [Docker](#docker) · [简体中文](README.md)
 
@@ -16,50 +16,44 @@ Track spools, find parts and compare prices.
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/screenshots/wall-en-dark-mobile.webp">
   <source media="(max-width: 640px)" srcset="assets/screenshots/wall-en-light-mobile.webp">
   <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/wall-en-dark.webp">
-  <img src="assets/screenshots/wall-en-light.webp" width="100%" alt="FilamentVault features include AI order entry, 2,728 colors across six brands, whole-spool tracking, parts by size, price history, pre-print checks, phone access and local storage.">
+  <img src="assets/screenshots/wall-en-light.webp" width="100%" alt="Track filament by color and spool status, and parts by size and location. See low stock and past prices, use your phone, keep data locally and optionally log orders with AI.">
 </picture>
 
-## Two screenshots, twelve stock entries
+## Why FilamentVault?
 
-> Sort these orders by item, use the amounts paid, and let me check before you save.
+You’re printing a replacement lid for a blue enclosure. You need the same shade of blue and four M3×30 screws.
 
-Send your order screenshots to a connected AI assistant that can read images. It can identify the products, sizes, quantities, order dates and amounts paid, then separate filament from hardware. Fill in any unclear details and review the entries before saving.
+In **Filaments**, find the swatch to check the brand, color code and whether a spool is already open. In **Accessories**, search for M3×30 to see how many screws are left and which bin holds them.
 
-In this example, one order contains **12 spools in four varieties**. The other contains **400 parts in eight sizes and types**. Check each subtotal against the receipt and decide which items to add or restock.
+No account or printer connection is required.
 
-<p align="center">
-  <img src="assets/screenshots/en-order.webp" width="43%" alt="Sample filament order showing 12 spools for ¥537" />
-  &nbsp;
-  <img src="assets/screenshots/en-items.webp" width="43%" alt="Sample hardware order showing 400 parts for ¥76" />
-</p>
+## Inside the app
 
-You can also ask “How many sealed spools of PETG do I have?” or send a parts list to check what’s missing before a print. AI is optional. You can manage your entire inventory by hand.
+### Filaments · Match a color you’ve used before
 
-## Find the right spool at a glance
+Filter your swatches by brand, material, series or color family. Open a card to see the purchase history for that filament. Track spools as **sealed, open or empty**. Update the status when you open or finish a roll.
 
-Printing another enclosure in the same shade of blue? Find the swatch to check the brand, color code and whether a spool is already open. Track whole spools as **sealed, open or empty**. Update the status when you open or finish a roll, without weighing it after each print.
+![A sample library of 32 spools with recent purchases and low stock](assets/screenshots/en-library.webp)
 
-![A sample library of 32 spools with color swatches, recent purchases and low stock](assets/screenshots/en-library.webp)
+Browse **2,728 colors** from Bambu Lab, Polymaker, eSUN, SUNLU, R3D and TINMORRY. Add custom swatches, preview silk and translucent finishes, and review catalog updates before applying them. Your edits are preserved.
 
-Browse **2,728 colors** from Bambu Lab, Polymaker, eSUN, SUNLU, R3D and TINMORRY. Add custom swatches, preview silk and translucent finishes, or group by color family, material, series or brand. Preview catalog updates before applying them and keep your customizations.
+### Accessories · One kit, ten screw lengths
 
-## Buy a kit. Pick a size.
+Track screws, nuts, magnets, bearings and hotends by size. Enter a whole screw kit at once. Each size gets its own stock count, and the kit price appears once in your purchase history.
 
-Got ten lengths of M3 screws in one box? Select sizes or paste a list, review the quantities and add the whole kit. Each size has its own stock count. The kit price appears once in your purchase history.
+![M3 screw sizes, bin locations, restock alerts and recent usage](assets/screenshots/en-parts.webp)
 
-![Ten sizes of M3 screws with individual quantities, a restock list and recent usage](assets/screenshots/en-parts.webp)
+Bin A1 holds **12 M3×30 screws**. Select four and the preview shows eight left before you confirm. Set a minimum quantity for each part to see low stock and empty bins in the restock list.
 
-Bin A1 holds **12 M3×30 screws**. Select four and the preview shows eight left before you confirm. Find parts by bin or drawer, set restock alerts, and undo eligible stock changes. Usage totals exclude physical stock counts and reversed entries.
+### Purchases and analytics · What did you pay last time?
 
-## Did you pay less last time?
+Look up the date, store, quantity and price of each purchase. Compare past prices for the same spool before you reorder. Analytics shows separate totals for filament and hardware, a combined total and a count of unpriced purchases.
 
-Check when and where you bought each spool, how many you ordered and what you paid per spool. Analytics breaks down spending on filament and hardware, then shows the combined total. Unpriced purchases are flagged separately from items you got for free.
+![Total spending, spool status and inventory by color and material](assets/screenshots/en-stats.webp)
 
-![Spending, spool status, colors and material breakdown in Analytics](assets/screenshots/en-stats.webp)
+### Mobile · Update stock at the printer
 
-## Update stock right at the printer
-
-Enable **Settings → LAN Access** on your computer and scan the QR code from a phone on the same network. Keep the desktop app running. Your phone opens the same inventory in a browser, with quick search, color cards and a compact parts picker.
+Enable LAN access on your computer and scan the QR code to open the same inventory in your phone’s browser. Mark a spool as open when you take it out, or log the screws you use during assembly.
 
 <p align="center">
   <img src="assets/screenshots/en-phone.webp" width="35%" alt="Mobile filament search and a two-column swatch view" />
@@ -67,11 +61,24 @@ Enable **Settings → LAN Access** on your computer and scan the QR code from a 
   <img src="assets/screenshots/en-hardware.webp" width="35%" alt="Mobile hardware picker with a preview of the remaining stock" />
 </p>
 
-## Your inventory stays on your hardware
+## Optional AI assistant · Log orders from screenshots
 
-The desktop app stores your data on your computer. For access while your computer is off, run FilamentVault on an always-on NAS. No account is required. Choose English or Simplified Chinese, and light, dark or system appearance. You can switch between five currency symbols without converting prices.
+For a large order, send screenshots to a connected assistant that can read images. It can organize products, sizes, quantities, order dates and amounts paid into a list for you to review before saving. You can also ask it to compare a parts list with your stock.
 
-Export a JSON snapshot from **Settings → Data & Backup**. Keep your data directory when you upgrade. The app creates a backup beside the database before a schema upgrade.
+<details>
+<summary>Example · Two screenshots become twelve inventory entries</summary>
+
+> Sort these orders by item, use the amounts paid, and let me check before you save.
+
+One sample order contains 12 spools in four varieties. The other has 400 parts across eight sizes and types. Check the totals and fill in missing details before you confirm.
+
+<p align="center">
+  <img src="assets/screenshots/en-order.webp" width="43%" alt="Sample filament order showing 12 spools for ¥537" />
+  &nbsp;
+  <img src="assets/screenshots/en-items.webp" width="43%" alt="Sample hardware order showing 400 parts for ¥76" />
+</p>
+
+</details>
 
 ## Download and get started
 
@@ -84,6 +91,42 @@ Export a JSON snapshot from **Settings → Data & Backup**. Keep your data direc
 Both desktop packages include first-open guides in English and Chinese. The macOS build is ad-hoc signed and has not been notarized by Apple. The Windows build is unsigned and has not been fully tested on physical Windows hardware.
 
 [Latest release and full changelogs](https://github.com/Jolly-J/FilamentVault/releases) · [Report an issue or request a brand](https://github.com/Jolly-J/FilamentVault/issues)
+
+### Your first inventory
+
+1. **Add a spool.** In Filaments, select **Add Filament**. Pick a catalog color or create your own, then enter the spool count and status. You can also record the price and store.
+2. **Organize a parts bin.** In Accessories, choose **Add Accessory** or **Add screw kit**. Enter sizes, quantities and a bin location.
+3. **Check and restock.** Search by color or size before printing. Update quantities as you work and add repeat purchases to the existing item.
+
+## FAQ
+
+<details>
+<summary><strong>Do I need to weigh each spool?</strong></summary>
+
+No. Sealed and open spools count toward stock. Empty spools stay in purchase history. FilamentVault does not estimate the grams left after each print.
+
+</details>
+
+<details>
+<summary><strong>Can I use my phone when my computer is off?</strong></summary>
+
+The desktop app must be running. Connect both devices to the same network, then scan the QR code under **Settings → LAN Access**. For access while your computer is off, host FilamentVault on an always-on NAS.
+
+</details>
+
+<details>
+<summary><strong>Where is my data and how do I back it up?</strong></summary>
+
+The desktop app stores data on your computer. Self-hosted installations store it on your server. Export JSON from **Settings → Data & Backup**. Keep the data directory when upgrading. FilamentVault creates a backup before changing the database schema.
+
+</details>
+
+<details>
+<summary><strong>Can I change the language, appearance or currency?</strong></summary>
+
+Settings lets you choose English or Simplified Chinese and light, dark or system appearance. Switching between the five currency symbols does not convert prices.
+
+</details>
 
 ## Technical guides
 
