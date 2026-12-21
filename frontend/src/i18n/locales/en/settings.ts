@@ -6,7 +6,7 @@
 
 export const settingsEn = {
   settingsTitle: 'Settings',
-  settingsSubtitle: 'Language & currency, LAN access, AI access, appearance, catalog sync, taxonomy, and backup',
+  settingsSubtitle: 'Appearance, language & currency, LAN access, AI access, catalog sync, taxonomy, and backup',
 
   aiTitle: 'AI access',
   aiToggle: 'Enable local AI access',
@@ -79,15 +79,11 @@ export const settingsEn = {
   runtimeWinFirewallTip: 'On Windows, allow access on Private networks if Windows Firewall prompts on first toggle.',
 
   themeTitle: 'Appearance',
-  themeSubtitle: 'Tuned glass translucency for light & dark modes while keeping filament swatches 100% opaque',
-  themeSystemLabel: 'System ({mode})',
-  themeSystemDesc: 'Matches your operating system appearance automatically',
   themeLightLabel: 'Light',
-  themeLightDesc: 'Crisp frosted glass with subtle hairline borders',
   themeDarkLabel: 'Dark',
-  themeDarkDesc: 'Calibrated dark surface contrast and soft ambient glow',
-  themeModeDarkWord: 'Dark',
-  themeModeLightWord: 'Light',
+  themeSystemLabel: 'Auto',
+  themeSystemDesc: 'Follows your system. Currently {mode}.',
+  themeFixedDesc: 'Always use {mode} regardless of system appearance.',
 
   catalogTitle: 'Official Swatch Catalog & Sync',
   catalogVersionBadge: 'v{version}',

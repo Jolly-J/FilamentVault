@@ -6,7 +6,7 @@
 
 export const settingsZhCN = {
   settingsTitle: '系统设置',
-  settingsSubtitle: '语言与币种、网络访问、AI 接入、外观主题、官方耗材色库同步、分类字典与数据备份',
+  settingsSubtitle: '外观主题、语言与币种、网络访问、AI 接入、官方耗材色库同步、分类字典与数据备份',
 
   aiTitle: 'AI 接入',
   aiToggle: '开启本机 AI 接入',
@@ -79,15 +79,11 @@ export const settingsZhCN = {
   runtimeWinFirewallTip: 'Windows 首次开启时若弹出安全警报，请勾选「专用网络」并点击允许访问。',
 
   themeTitle: '界面主题',
-  themeSubtitle: '浅色与深色模式分别调校磨砂透明度与边界对比度，色卡色样始终保持真实色彩',
-  themeSystemLabel: '跟随系统（当前{mode}）',
-  themeSystemDesc: '自动跟随设备系统外观动态切换',
-  themeLightLabel: '浅色模式',
-  themeLightDesc: '高通透白昼磨砂玻璃与清晰细边框',
-  themeDarkLabel: '深色模式',
-  themeDarkDesc: '独立调校暗夜玻璃对比度与柔和环境光',
-  themeModeDarkWord: '深色',
-  themeModeLightWord: '浅色',
+  themeLightLabel: '浅色',
+  themeDarkLabel: '深色',
+  themeSystemLabel: '自动',
+  themeSystemDesc: '跟随系统外观，当前为{mode}。',
+  themeFixedDesc: '固定使用{mode}，不随系统切换。',
 
   catalogTitle: '官方耗材色库与同步',
   catalogVersionBadge: '版本 {version}',

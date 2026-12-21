@@ -24,10 +24,10 @@ export function SettingsPage() {
         </p>
       </header>
 
+      <ThemeSettingsCard />
       <LanguageCurrencyCard />
       <RuntimeAccessCard />
       <AIConnectionCard />
-      <ThemeSettingsCard />
       <CatalogSyncCard />
       <HierarchyCatalogCard />
       <DataManagementCard />
