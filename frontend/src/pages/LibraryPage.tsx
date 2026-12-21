@@ -57,7 +57,7 @@ export function LibraryPage() {
   const ledger = usePurchaseLedger();
 
   const cards = libraryViewMode === 'cards';
-  const tabStyle = 'rounded-4xl md:px-2.5 aria-selected:bg-primary! aria-selected:text-primary-foreground! aria-selected:font-semibold';
+  const tabStyle = 'md:px-2.5';
   const viewSwitch = (
     <Tabs className="max-md:w-full" value={libraryViewMode} onValueChange={(v) => setLibraryViewMode(v as LibraryViewMode)}>
       <TabsList

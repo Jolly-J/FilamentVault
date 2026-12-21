@@ -76,7 +76,7 @@ export function AccessoriesPage() {
             <TabsList aria-label={t('accTitle')} className="max-md:w-full max-md:group-data-horizontal/tabs:h-10">
               {views.map(([id, Icon, label]) => (
                 <TabsTrigger key={id} value={id}
-                  className="rounded-4xl md:px-2.5 aria-selected:bg-primary! aria-selected:text-primary-foreground! aria-selected:font-semibold">
+                  className="md:px-2.5">
                   <Icon className="size-3.5 max-[410px]:hidden" />{t(label)}
                 </TabsTrigger>
               ))}
