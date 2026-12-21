@@ -6,9 +6,9 @@
 
 **你的 3D 打印私人仓管员**
 
-从一卷耗材到一颗螺丝，库存和花费一目了然。
+耗材按卷管，配件按规格找。
 
-[macOS 下载](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-mac-arm64.dmg) · [Windows 下载](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-win-x64.zip) · [Docker](#docker) · [English](README.en.md)
+[macOS ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-mac-arm64.dmg) · [Windows ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-win-x64.zip) · [Docker](#docker) · [English](README.en.md)
 
 </div>
 

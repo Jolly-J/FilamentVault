@@ -6,9 +6,9 @@
 
 **Your personal stockroom for 3D printing**
 
-Check which spools are open, find the right screw, and log what you use from your phone.
+Track spools, find parts and compare prices.
 
-[macOS DMG](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-mac-arm64.dmg) · [Windows ZIP](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-win-x64.zip) · [Docker](#docker) · [简体中文](README.md)
+[macOS ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-mac-arm64.dmg) · [Windows ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-win-x64.zip) · [Docker](#docker) · [简体中文](README.md)
 
 </div>
 
