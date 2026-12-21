@@ -1,12 +1,19 @@
 <div align="center">
 
-<img src="frontend/public/logo.png" width="68" alt="FilamentVault" />
-
 # 耗材库 · FilamentVault
 
 **3D 打印耗材与配件管理 App**
 
-按颜色找线材，按规格找配件，随手记采购。<br>
+</div>
+
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/screenshots/hero-zh-mobile.webp">
+  <img src="assets/screenshots/hero-zh.webp" width="100%" alt="打印 8 小时，等一颗螺丝 3 天。装配需要 4 颗 M3×30 螺丝，手边只有 3 颗。开打前，先查耗材库。">
+</picture>
+
+<div align="center">
+
+按颜色找线材，按规格找配件，补货前查价。<br>
 数据保存在本机，无需注册或连接打印机。
 
 [macOS ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-mac-arm64.dmg) · [Windows ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-win-x64.zip) · [Docker](#docker) · [English](README.en.md)
@@ -20,37 +27,46 @@
   <img src="assets/screenshots/wall-zh-light.webp" width="100%" alt="耗材库按颜色和拆封状态管理线材，配件库按规格和位置管理零件。支持低库存提醒、历史价格查询、手机访问、本地存储和可选的 AI 截图录入。">
 </picture>
 
-## 从备料到补货
-
-### 耗材库 · 找回上次用的那款蓝色
-
-给蓝色外壳补打一个盖子，怎么找到同款蓝色线材？按品牌、材质、系列或色系筛选，点开色卡就能查到色号、购买记录和拆封状态。
-
-耗材按 **未拆封、已拆封、已耗尽** 三种状态管理。拆封或用完一卷时记一次，不用每次打印后称重。
+<h2 align="center">上次那抹蓝，还剩 2 卷。</h2>
 
 ![按颜色浏览 32 卷示例库存，右侧可见最近采购和只剩一卷的规格](assets/screenshots/zh-library.webp)
 
-内置 Bambu Lab、Polymaker、eSUN、SUNLU、R3D 和 TINMORRY 共 **2,728 色**，支持自定义色卡和透明、丝绸外观预览。同步官方色库前可以查看差异，已修改的条目会保留。
+<details>
+<summary>从 2,728 色里找同款，按卷记库存</summary>
 
-### 配件库 · 整盒入库，按颗领用
+要补打一个蓝色盖子？按色系筛选，再核对品牌和色号。图里的宝石蓝还剩 2 卷，其中 1 卷已经拆封。拆封或用完时记一次，不用每次打印后称重。
 
-装好这个盖子还需要 4 颗 M3×30 螺丝。搜一下规格，就知道该去哪个盒子拿、还剩多少颗。
+内置 Bambu Lab、Polymaker、eSUN、SUNLU、R3D 和 TINMORRY 共 **2,728 色**。可自定义色卡，预览透明与丝绸效果。同步前能查看差异，自己修改过的条目会保留。
+
+</details>
+
+<h2 align="center">差的那颗螺丝，就在 A1 盒。</h2>
 
 ![配件库中的 M3 螺丝规格矩阵、收纳位置、待补货和最近领用](assets/screenshots/zh-parts.webp)
 
-图中 A1 盒有 12 颗，**拿走 4 颗，还剩 8 颗**。一盒螺丝有十种长度，也可以整盒录入，每种长度单独记库存，整盒实付只记一次。
+<details>
+<summary>整盒入库，按颗领用</summary>
 
-螺母、磁铁、轴承和热端也能按规格管理。设好库存下限，快用完和已缺货的配件会出现在「待补货」里。
+装盖子要用 4 颗螺丝，手边只有 3 颗。打开配件库搜 `M3×30`，之前记下的 A1 盒里还有 12 颗。选中这个规格，领用 4 颗，确认前就能看到还剩 8 颗。
 
-### 采购与统计 · 补货前，查查上次花了多少
+十种长度的螺丝可以整盒录入，按规格记数量，整盒实付只记一次。螺母、轴承、磁铁和热端也可以记录位置、设置补货提醒。
 
-采购流水保留每次购买的日期、渠道、数量和价格。补货时对照同一规格的历史单价，统计时分别看线材、配件花费和总支出。未填写价格的批次单独提示。
+</details>
+
+<h2 align="center">1,927 元，都买了什么？</h2>
 
 ![打印总支出、在库卷数、颜色与材质分布](assets/screenshots/zh-stats.webp)
 
-### 手机端 · 在打印机旁直接记
+<details>
+<summary>查历史单价，看耗材和配件各花多少</summary>
 
-在电脑上开启「局域网访问」，手机扫码就能查看同一份库存。拿出一卷料时标记拆封，装配时选中螺丝规格扣减数量，无需再装手机 App。
+采购流水记下日期、渠道、数量和价格。补货前可以查同一规格上次的成交价。
+
+图中线材花了 1,727 元，配件花了 200 元，合计 **1,927 元**。没填价格的采购单独提示，零元订单照常记录。
+
+</details>
+
+<h2 align="center">换卷料，何必跑回电脑前？</h2>
 
 <p align="center">
   <img src="assets/screenshots/zh-phone.webp" width="35%" alt="手机上的耗材搜索与双列色卡" />
@@ -58,27 +74,41 @@
   <img src="assets/screenshots/zh-hardware.webp" width="35%" alt="手机上的配件矩阵和领用余量预览" />
 </p>
 
-## 可选功能 · 用 AI 批量录入订单
+<details>
+<summary>同一局域网，手机扫码就能用</summary>
 
-一次买了十几种耗材和配件？在桌面版接入一个支持看图的外部 AI 助手，把订单截图发给它，再说一句话。
+电脑上打开「设置 → 局域网访问」，用同一网络下的手机扫码。浏览器直接打开同一份库存，电脑端要保持运行。
 
-> 帮我把这批订单分类入库，按实付算，先给我核对一下。
+拿出一卷料就能标记拆封，装配时选中螺丝规格就能扣减数量。
 
-以这两笔模拟订单为例，助手把 **2 张截图整理成 12 条入库明细**，列出下单时间、规格、数量和实付小计。
+</details>
 
-- 京东买的 **4 种耗材**，共 12 卷，实付 537 元。
-- 淘宝买的 **8 种配件**，共 400 件，实付 76 元。
+<h2 align="center">12 条明细，让 AI 先填。</h2>
 
 <p align="center">
   <img src="assets/screenshots/zh-order.webp" width="380" alt="模拟订单中的耗材明细，共 12 卷，实付 537 元" />
   <img src="assets/screenshots/zh-items.webp" width="380" alt="模拟订单中的配件明细，共 400 件，实付 76 元" />
 </p>
 
-两单合计 **613 元**。补齐截图里看不清的信息，核对无误后，再让助手分别录入耗材库和配件库。
+<details>
+<summary>可选 · 外部助手整理，核对后入库</summary>
+
+在桌面版接入支持看图的外部 AI 助手，把两张订单截图和这句话一起发给它。
+
+> 帮我把这批订单分类入库，按实付算，先给我核对一下。
+
+示例中，京东一单有 4 种耗材、12 卷，实付 537 元。淘宝一单有 8 种配件、400 件，实付 76 元。核对下单时间、规格、数量和 **613 元** 的总金额，补齐缺失信息后，再让助手分别入库。
 
 开打前也可以把模型的零件清单发给助手，问一句「还缺哪些零件，各差多少？」
 
+</details>
+
 ## 下载与开始使用
+
+[最新版与全部更新日志](https://github.com/Jolly-J/FilamentVault/releases) · [反馈问题或建议新品牌](https://github.com/Jolly-J/FilamentVault/issues)
+
+<details>
+<summary>下载与安装说明</summary>
 
 | 平台 | 安装方式 |
 | --- | --- |
@@ -88,13 +118,16 @@
 
 桌面安装包附中英文首次打开说明。macOS 版使用本地签名，未经 Apple 公证。Windows 版未使用商业代码签名，尚未在 Windows 实机上完整验证。
 
-[最新版与全部更新日志](https://github.com/Jolly-J/FilamentVault/releases) · [反馈问题或建议新品牌](https://github.com/Jolly-J/FilamentVault/issues)
+</details>
 
-### 第一次使用
+<details>
+<summary>第一次用？先记一卷料、一盒螺丝</summary>
 
-1. **记一卷料**。在「耗材库」点「新增耗材」，从官方色库选颜色或自定义，填入卷数和拆封状态。买过的价格和渠道也可以一起记下。
-2. **整理一盒配件**。在「配件库」点「新增配件」或「整盒入库」，填好规格和数量，顺手记下盒号。
-3. **查库存和补货**。开打前搜索颜色或规格，使用时更新余量。再次买到同一款，直接在原记录上补货。
+1. **从打印机上那卷料开始**。在「耗材库」点「新增耗材」，选好颜色，填 1 卷，状态选「已拆封」。
+2. **挑一盒常用螺丝**。在「配件库」点「整盒入库」，选尺寸、填数量，顺手记下盒号。
+3. **搜一次刚录入的规格**。看看余量和位置。下一次开打前，就从这里查起。
+
+</details>
 
 ## 常见问题
 
