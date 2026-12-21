@@ -10,7 +10,7 @@ export const settingsZhCN = {
 
   aiTitle: 'AI 接入',
   aiToggle: '开启本机 AI 接入',
-  aiWhen: '想让 AI 助手查库存或录入采购时再开启。平时用网页或手机管理库存，无需配置。',
+  aiWhen: '像聊天一样管库存。查余量、记领用，直接说就行。只用网页或手机手动管理，无需开启。',
   aiIntro: '开启后默认只读。把接入指令发给这台电脑上的助手，首次连接时在系统弹窗中确认授权。',
   aiLocalOnly: '仅限本机配置',
   aiWhyLocal: '为什么这里没有开关？',

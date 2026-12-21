@@ -1,0 +1,129 @@
+/**
+ * 文件职责：AI 仓管员展示墙的订单识别主卡与对话缩略图。
+ * 所属模块：frontend/src/features/settings
+ * 依赖边界：仅渲染模拟订单，不依赖真实采购或上传接口。
+ */
+.ai-scene-order {
+  grid-column: span 7;
+  --tone: light-dark(#9b3d12, #ffc590);
+  background:
+    radial-gradient(ellipse at 88% 115%, light-dark(#ff985a, #ed7930), transparent 56%),
+    radial-gradient(ellipse at 79% 12%, light-dark(#ffb9b8, #80374b), transparent 55%),
+    linear-gradient(115deg, light-dark(#fff4e6, #231a19) 18%, light-dark(#ffdcc1, #693128));
+}
+.ai-scene-order .ai-scene-title {
+  font-size: clamp(25px, 3.3cqw, 42px);
+  line-height: 1.2;
+}
+.ai-scene-order .ai-scene-title > span {
+  background: linear-gradient(95deg, light-dark(#b03900, #ffb264), light-dark(#bd2759, #ffa5bf));
+  background-clip: text;
+  color: transparent;
+}
+.ai-scene-order .ai-scene-link { color: var(--tone); padding-top: 14px; }
+.ai-order-desc {
+  margin-top: 12px;
+  max-width: 52%;
+  font-size: clamp(12px, 1.15cqw, 15px);
+  line-height: 1.6;
+  color: light-dark(#693e30, #e5d4cf);
+}
+.ai-order-art {
+  position: absolute;
+  top: 50%;
+  right: 6%;
+  width: 35%;
+  transform: translateY(-55%);
+  pointer-events: none;
+}
+.ai-order-art::before {
+  content: '';
+  position: absolute;
+  inset: 2% 3%;
+  border-radius: 1em;
+  transform: rotate(-9deg);
+  background: light-dark(#fff6edaa, #ffe4d577);
+}
+.ai-order-art .ai-receipt {
+  transform: rotate(6deg);
+  font-size: clamp(9px, 1.04cqw, 13px);
+  box-shadow: 0 12px 30px #43150540;
+}
+.ai-receipt {
+  display: grid;
+  gap: .65em;
+  border-radius: 1.2em;
+  padding: 1.2em;
+  color: light-dark(#241c1c, #f7f4f4);
+  background: light-dark(#fff, #272325);
+  border: 1px solid light-dark(#52210b15, #ffffff25);
+  text-align: left;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.ai-receipt-head, .ai-receipt-item, .ai-receipt-row, .ai-order-result {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+}
+.ai-receipt-head { font-weight: 650; }
+.ai-receipt-head svg { color: light-dark(#ba5000,#ffb374); width: 1.35em; }
+.ai-receipt-thumb {
+  width: 3em;
+  height: 3em;
+  flex: none;
+  border-radius: .8em;
+  background: light-dark(#f9f2f0,#42383a) url('./ai-reel.webp') center / 115% no-repeat;
+}
+.ai-receipt-parts { background-image: url('./ai-screws.webp'); background-size: contain; }
+.ai-receipt-item b { font-weight: 600; }
+.ai-receipt-item > b { margin-left: auto; }
+.ai-receipt-item small { display: block; opacity: .76; margin-top: .35em; }
+.ai-receipt-row { font-size: .9em; justify-content: space-between; }
+.ai-receipt-row:last-child { border-top: 1px dashed #8887; padding-top: .7em; }
+.ai-receipt-row strong { font-size: 1.4em; }
+.ai-order-result {
+  position: absolute;
+  left: -6%;
+  bottom: -2em;
+  border-radius: 2em;
+  padding: .65em 1em;
+  font-size: clamp(10px, 1.08cqw, 13px);
+  font-weight: 600;
+  white-space: nowrap;
+  background: light-dark(#292021,#fff2df);
+  color: light-dark(#fff3e3,#592c13);
+  box-shadow: 0 6px 20px #43150530;
+}
+.ai-showcase:lang(en) .ai-scene-order .ai-scene-title { font-size: clamp(21px, 2.55cqw, 34px); }
+
+/* 在双栏放不下时先让主卡独占一行，再把介绍移到图文下方。 */
+@container (max-width: 810px) {
+  .ai-scene-order { grid-column: span 12; min-height: 235px; }
+  .ai-scene-order .ai-scene-title { font-size: clamp(26px, 5cqw, 36px); }
+  .ai-order-art { width: min(36%, 220px); right: 7%; }
+  .ai-order-art .ai-receipt { font-size: clamp(10px, 1.9cqw, 12px); }
+  .ai-order-result { font-size: 11px; }
+}
+@container (max-width: 510px) {
+  .ai-scene-order { min-height: 0; }
+  .ai-scene-order .ai-scene-title { font-size: clamp(19px, 6.4cqw, 28px); margin-top: 20px; }
+  .ai-showcase:lang(en) .ai-scene-order .ai-scene-title { font-size: clamp(15px, 4.65cqw, 21px); }
+  .ai-order-art { top: 20px; right: 6%; width: 36%; transform: none; }
+  .ai-order-art .ai-receipt { font-size: clamp(8px, 2.35cqw, 10px); gap: .5em; padding: .8em; }
+  .ai-order-art .ai-receipt-head { display: none; }
+  .ai-order-art .ai-receipt-row { font-size: 1em; }
+  .ai-order-art .ai-receipt-item > b { display: none; }
+  .ai-order-art .ai-receipt-item b { font-size: 10px; }
+  .ai-order-art .ai-receipt-item small { display: none; }
+  .ai-order-result { font-size: 10px; padding: .45em .7em; left: auto; right: 0; bottom: -2.4em; }
+  .ai-order-desc { max-width: none; margin-top: 54px; }
+  .ai-scene-order .ai-scene-link { font-size: 12px; padding-top: 10px; }
+}
+@container (max-width: 295px) {
+  .ai-order-art { display: none; }
+  .ai-order-desc { margin-top: 10px; }
+}
+@media (forced-colors: active) {
+  .ai-scene-order .ai-scene-title > span { color: CanvasText; }
+}

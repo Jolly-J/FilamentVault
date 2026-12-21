@@ -71,16 +71,16 @@
   pointer-events: none;
   filter: drop-shadow(0 12px 13px #16023630);
 }
-.ai-scene-stock, .ai-scene-kit { min-height: clamp(209px, 22.8cqw, 275px); }
+.ai-scene-stock, .ai-scene-order { min-height: clamp(244px, 24cqw, 300px); }
 .ai-scene-stock {
-  grid-column: span 7;
+  grid-column: span 5;
   --tone: light-dark(#6551b5, #c5b9ff);
   background:
     radial-gradient(ellipse at 83% 108%, light-dark(#ffc194, #ae482b) 0%, transparent 46%),
     radial-gradient(ellipse at 82% 27%, light-dark(#dfb2ff, #6831a1), transparent 54%),
     linear-gradient(115deg, light-dark(#efefff, #171726) 15%, light-dark(#d5e0ff, #34346e) 65%, light-dark(#ffbbcb, #994063));
 }
-.ai-scene-stock .ai-scene-title { font-size: clamp(29px, 3.55cqw, 44px); margin-top: .42em; line-height: 1.14; }
+.ai-scene-stock .ai-scene-title { font-size: clamp(24px, 2.8cqw, 36px); margin-top: .42em; line-height: 1.14; }
 .ai-scene-stock .ai-scene-title > span {
   background: linear-gradient(100deg, light-dark(#3645bb,#9eaeff), light-dark(#a1228e,#ffa6e4) 60%, light-dark(#cc4919,#ffac76));
   background-clip: text;
@@ -88,28 +88,33 @@
 }
 .ai-scene-stock .ai-scene-object {
   background-image: url('./ai-reel.webp');
-  width: 59%;
+  width: 55%;
   height: 114%;
-  right: -1%;
+  right: -2%;
   top: -7%;
 }
 .ai-scene-kit {
-  grid-column: span 5;
+  grid-column: span 3;
   --tone: light-dark(#974507, #ffbb79);
   background:
     radial-gradient(ellipse at 100% 95%, light-dark(#ebac70,#88411e),transparent 66%),
     linear-gradient(135deg, light-dark(#fff3dd,#261f1b),light-dark(#ffe2cb,#473431));
 }
-.ai-scene-kit .ai-scene-title { margin-top: .7em; font-size: clamp(23px, 2.6cqw, 34px); }
+.ai-scene-kit .ai-scene-title { max-width: 56%; }
+.ai-scene-kit, .ai-scene-price, .ai-scene-use, .ai-scene-parts {
+  --scene-pad: clamp(14px, 1.65cqw, 21px);
+}
+.ai-scene-kit .ai-scene-title, .ai-scene-price .ai-scene-title,
+.ai-scene-use .ai-scene-title, .ai-scene-parts .ai-scene-title { font-size: clamp(17px, 1.7cqw, 22px); }
 .ai-scene-kit .ai-scene-object {
   background-image: url('./ai-screws.webp');
-  width: 65%;
-  height: 104%;
-  right: -5%;
-  bottom: -5%;
+  width: 61%;
+  height: 80%;
+  right: -2%;
+  bottom: -4%;
 }
 .ai-scene-price {
-  grid-column: span 4;
+  grid-column: span 3;
   --tone: light-dark(#1d63ae, #83c3ff);
   background: linear-gradient(145deg, light-dark(#ecf6ff,#17212b), light-dark(#cedfff,#18305c));
 }
@@ -138,7 +143,7 @@
   box-shadow: 0 0 0 2px var(--card), 0 0 0 7px color-mix(in srgb, currentColor 24%, transparent);
 }
 .ai-scene-use {
-  grid-column: span 4;
+  grid-column: span 3;
   --tone: light-dark(#974600, #ffc065);
   background: radial-gradient(ellipse at 54% 117%,light-dark(#ffc174,#864713),transparent 64%),light-dark(#faf1e6,#251f1a);
 }
@@ -150,7 +155,7 @@
   bottom: -2%;
 }
 .ai-scene-parts {
-  grid-column: span 4;
+  grid-column: span 3;
   --tone: light-dark(#0b7165,#6be8cd);
   background: linear-gradient(130deg, light-dark(#e6f9f2,#152925),light-dark(#ceedeb,#183939));
 }
@@ -178,8 +183,8 @@
   text-wrap: balance;
 }
 .ai-showcase:lang(en) .ai-scene-title { max-width: 98%; }
-.ai-showcase:lang(en) .ai-scene-stock .ai-scene-title { font-size: clamp(23px, 3cqw, 38px); }
-.ai-showcase:lang(en) .ai-scene-kit .ai-scene-title { font-size: clamp(20px, 2.35cqw, 30px); }
+.ai-showcase:lang(en) .ai-scene-stock .ai-scene-title { font-size: clamp(19px, 2.3cqw, 30px); }
+.ai-showcase:lang(en) .ai-scene-kit .ai-scene-title { max-width: 58%; }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .ai-scene-object, .ai-scene-open, .ai-scene-link { transition: transform .32s ease; }
@@ -189,13 +194,16 @@
 }
 
 /* 按卡片实际可用宽度换行，兼顾有侧栏的小窗口及平板。 */
-@container (max-width: 760px) {
+@container (max-width: 960px) {
+  .ai-scene-kit, .ai-scene-price, .ai-scene-use, .ai-scene-parts { grid-column: span 6; min-height: 165px; }
+  .ai-scene-kit .ai-scene-object { height: 96%; right: 0; }
+  .ai-scene-kit .ai-scene-title { font-size: 20px; }
+}
+@container (max-width: 810px) {
   .ai-wall { --scene-gap: 9px; }
-  .ai-scene-stock { grid-column: span 12; }
+  .ai-scene-stock { grid-column: span 12; min-height: 190px; }
   .ai-scene-stock .ai-scene-object { width: 55%; right: 0; }
   .ai-scene-stock .ai-scene-title { font-size: clamp(28px, 6cqw, 38px); }
-  .ai-scene-kit, .ai-scene-price, .ai-scene-use, .ai-scene-parts { grid-column: span 6; min-height: 165px; }
-  .ai-scene-kit .ai-scene-title { font-size: 20px; }
   .ai-scene-kit .ai-scene-object { width: 60%; height: 96%; bottom: -5%; }
 }
 
@@ -208,14 +216,19 @@
   .ai-scene-stock { min-height: 175px; }
   .ai-scene-stock .ai-scene-object { width: 57%; right: -4%; }
   .ai-scene-stock .ai-scene-title { font-size: clamp(22px, 6.8cqw, 30px); }
-  .ai-showcase:lang(en) .ai-scene-stock .ai-scene-title { font-size: clamp(17px, 5.6cqw, 25px); }
   .ai-scene-stock .ai-scene-link { font-size: 11px; }
   .ai-scene .ai-scene-title { letter-spacing: -.03em; }
   .ai-scene-kit .ai-scene-title, .ai-showcase:lang(en) .ai-scene-kit .ai-scene-title { font-size: 17px; }
-  .ai-scene-kit { grid-column: span 12; min-height: 133px; }
-  .ai-scene-kit .ai-scene-title { font-size: 21px; }
-  .ai-scene-kit .ai-scene-object { width: 61%; height: 106%; bottom: -6%; right: 1%; }
-  .ai-scene-parts { grid-column: span 12; min-height: 145px; }
+  .ai-scene-kit { min-height: 153px; }
+  .ai-scene-kit .ai-scene-title, .ai-showcase:lang(en) .ai-scene-kit .ai-scene-title { max-width: 100%; font-size: 16px; }
+  .ai-scene-kit .ai-scene-object { width: 69%; height: 57%; bottom: -6%; right: 0; }
+  .ai-scene-parts { min-height: 145px; }
+  .ai-scene-parts .ai-scene-title { font-size: 16px; }
+  .ai-parts-list { font-size: 11px; }
+  .ai-parts-list > span { grid-template-columns: 1.1fr auto auto; gap: 3px; }
+  .ai-parts-list strong { font-size: 10px; }
+  .ai-scene-price .ai-scene-tag, .ai-scene-use .ai-scene-tag, .ai-scene-parts .ai-scene-tag, .ai-scene-kit .ai-scene-tag { padding-right: 17px; }
+  .ai-showcase:lang(en) .ai-scene-stock .ai-scene-title { font-size: clamp(15px, 5.1cqw, 23px); }
   .ai-scene-use .ai-scene-object { height: 54%; bottom: 0; }
   .ai-price-line { height: 32%; }
   .ai-price-line span { font-size: 11px; }
@@ -223,7 +236,7 @@
 }
 @container (max-width: 295px) {
   .ai-scene { grid-column: span 12; }
-  .ai-scene-kit .ai-scene-object { width: 58%; height: 98%; right: -4%; }
+  .ai-scene-kit .ai-scene-object { width: 52%; height: 94%; right: 0; }
   .ai-scene-stock .ai-scene-object { width: 52%; right: -4%; top: 4%; }
   .ai-showcase:lang(en) .ai-scene-stock .ai-scene-object { top: 11%; height: 88%; }
   .ai-scene-use .ai-scene-object { height: 62%; }

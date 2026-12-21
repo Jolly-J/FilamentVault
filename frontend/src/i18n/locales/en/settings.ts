@@ -10,7 +10,7 @@ export const settingsEn = {
 
   aiTitle: 'AI access',
   aiToggle: 'Enable local AI access',
-  aiWhen: 'Enable this to let an AI assistant check stock or log purchases. No setup is needed for everyday web or mobile use.',
+  aiWhen: 'Manage stock in plain language. Ask what’s left or tell your assistant what you used. Setup is optional for manual entry.',
   aiIntro: 'Access starts as read-only. Copy the instructions to an assistant on this computer, then approve the first connection in the system dialog.',
   aiLocalOnly: 'Local setup only',
   aiWhyLocal: 'Why is the switch missing?',

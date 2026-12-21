@@ -6,15 +6,19 @@
 import { useId, useState } from 'react';
 import {
   ArrowRight, ChartNoAxesCombined, Check, CircleMinus, ClipboardCheck, Copy,
-  ListChecks, PackagePlus, Plus, Sparkles,
+  ListChecks, MessageCircle, PackagePlus, Plus, Sparkles,
 } from 'lucide-react';
 import { MotionDialog } from '@/components/MotionOverlays';
+import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/I18nContext';
+import { OrderAttachments, OrderBreakdown, OrderIllustration } from './AIOrderExample';
 import './ai-showcase.css';
 
 const examples = [
-  { id: 'stock', icon: Sparkles, label: 'wallStock', title: 'wallStockTitle', accent: 'wallStockAccent',
+  { id: 'order', icon: Sparkles, label: 'wallOrder', title: 'wallOrderTitle', accent: 'wallOrderAccent',
+    ask: 'wallOrderQ', answer: 'wallOrderA', scope: 'aiEntry' },
+  { id: 'stock', icon: MessageCircle, label: 'wallStock', title: 'wallStockTitle', accent: 'wallStockAccent',
     ask: 'wallStockQ', answer: 'wallStockA', scope: 'aiRead' },
   { id: 'kit', icon: PackagePlus, label: 'wallKit', title: 'wallKitTitle', accent: 'wallKitAccent',
     ask: 'wallKitQ', answer: 'wallKitA', scope: 'aiEntry' },
@@ -85,16 +89,22 @@ export function AIShowcase() {
           return (
             <button key={item.id} type="button" className={`ai-scene ai-scene-${item.id}`}
               aria-haspopup="dialog"
-              aria-label={`${t(item.label)} · ${t('wallView')}`}
+              aria-label={`${t(item.label)} · ${t(item.title)}${'accent' in item ? t(item.accent) : ''} · ${t(item.id === 'order' ? 'wallOrderView' : 'wallView')}`}
               onClick={() => { setCopy('idle'); setActive(item); }}>
               <span className="ai-scene-tag"><Icon size={16} aria-hidden="true" />{t(item.label)}</span>
               <span className="ai-scene-title">
                 {t(item.title)}
                 {'accent' in item && <span>{t(item.accent)}</span>}
               </span>
-              {item.id === 'price' ? <PriceIllustration /> : item.id === 'parts'
+              {item.id === 'order' ? <OrderIllustration />
+                : item.id === 'price' ? <PriceIllustration /> : item.id === 'parts'
                 ? <PartsIllustration /> : <span className="ai-scene-object" aria-hidden="true" />}
-              {item.id === 'stock' ? (
+              {item.id === 'order' ? (
+                <>
+                  <span className="ai-order-desc">{t('wallOrderHow')}</span>
+                  <span className="ai-scene-link">{t('wallOrderView')}<ArrowRight size={15} /></span>
+                </>
+              ) : item.id === 'stock' ? (
                 <span className="ai-scene-link">{t('wallView')}<ArrowRight size={15} /></span>
               ) : <span className="ai-scene-open" aria-hidden="true"><Plus size={15} /></span>}
             </button>
@@ -104,25 +114,31 @@ export function AIShowcase() {
       <p className="ai-examples-note">{t('wallNote')}</p>
       {active && (
         <MotionDialog open onClose={() => setActive(null)} title={t(active.label)}
-          subtitle={t('wallDemo')} maxWidthClass="sm:max-w-md">
+          subtitle={t('wallDemo')} maxWidthClass={active.id === 'order' ? 'sm:max-w-lg' : 'sm:max-w-md'}>
           <div className="flex flex-col gap-4 text-sm leading-relaxed">
             <div className="max-w-[90%] self-end">
               <p className="mb-1.5 text-right text-xs text-muted-foreground">{t('wallUser')}</p>
+              {active.id === 'order' && <OrderAttachments />}
               <p className="select-text rounded-2xl rounded-tr-sm bg-primary/10 px-4 py-3">{t(active.ask)}</p>
             </div>
-            <div className="max-w-[94%]">
+            <div className={active.id === 'order' ? 'w-full' : 'max-w-[94%]'}>
               <p className="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">
                 <Sparkles size={14} />{t('wallAI')}
               </p>
-              <p className="rounded-2xl rounded-tl-sm bg-muted/70 px-4 py-3">{t(active.answer)}</p>
+              {active.id === 'order' ? <OrderBreakdown /> : (
+                <p className="rounded-2xl rounded-tl-sm bg-muted/70 px-4 py-3">{t(active.answer)}</p>
+              )}
             </div>
+            {active.id === 'order' && (
+              <p className="text-xs leading-relaxed text-muted-foreground">{t('wallOrderTip')}</p>
+            )}
             <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
               <span className="text-xs text-muted-foreground">{t('wallScope')} · {t(active.scope)}</span>
               <Button onClick={() => void copyExample(active)}>
                 {copy === 'done' ? <ClipboardCheck /> : <Copy />}{t(copy === 'done' ? 'aiCopied' : 'wallCopy')}
               </Button>
             </div>
-            {copy === 'manual' && <textarea readOnly rows={4} value={t(active.ask)}
+            {copy === 'manual' && <Textarea readOnly rows={4} value={t(active.ask)}
               aria-label={t('aiManual')} onFocus={(e) => e.target.select()}
               className="select-text rounded-xl border p-3" />}
           </div>
