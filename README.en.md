@@ -6,7 +6,8 @@
 
 **An inventory app for 3D printing filament and parts**
 
-Find spools by color and hardware by size. Track what’s left and what you paid.
+Find spools by color and parts by size. Track what you paid.<br>
+Your data stays on your device. No account or printer connection required.
 
 [macOS ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-mac-arm64.dmg) · [Windows ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-win-x64.zip) · [Docker](#docker) · [简体中文](README.md)
 
@@ -19,35 +20,31 @@ Find spools by color and hardware by size. Track what’s left and what you paid
   <img src="assets/screenshots/wall-en-light.webp" width="100%" alt="Track filament by color and spool status, and parts by size and location. See low stock and past prices, use your phone, keep data locally and optionally log orders with AI.">
 </picture>
 
-## Why FilamentVault?
+## From print prep to restocking
 
-You’re printing a replacement lid for a blue enclosure. You need the same shade of blue and four M3×30 screws.
+### Filaments · Match the blue you used last time
 
-In **Filaments**, find the swatch to check the brand, color code and whether a spool is already open. In **Accessories**, search for M3×30 to see how many screws are left and which bin holds them.
+Printing a replacement lid for a blue enclosure? Filter by brand, material, series or color family. Open the swatch to check the color code, purchase history and whether you already have an open spool.
 
-No account or printer connection is required.
-
-## Inside the app
-
-### Filaments · Match a color you’ve used before
-
-Filter your swatches by brand, material, series or color family. Open a card to see the purchase history for that filament. Track spools as **sealed, open or empty**. Update the status when you open or finish a roll.
+Track each spool as **sealed, open or empty**. Update it when you open or finish a roll, without weighing it after every print.
 
 ![A sample library of 32 spools with recent purchases and low stock](assets/screenshots/en-library.webp)
 
 Browse **2,728 colors** from Bambu Lab, Polymaker, eSUN, SUNLU, R3D and TINMORRY. Add custom swatches, preview silk and translucent finishes, and review catalog updates before applying them. Your edits are preserved.
 
-### Accessories · One kit, ten screw lengths
+### Parts · Buy a kit and track each size
 
-Track screws, nuts, magnets, bearings and hotends by size. Enter a whole screw kit at once. Each size gets its own stock count, and the kit price appears once in your purchase history.
+The lid needs four M3×30 screws. Search by size to see which bin holds them and how many you have.
 
 ![M3 screw sizes, bin locations, restock alerts and recent usage](assets/screenshots/en-parts.webp)
 
-Bin A1 holds **12 M3×30 screws**. Select four and the preview shows eight left before you confirm. Set a minimum quantity for each part to see low stock and empty bins in the restock list.
+Bin A1 has 12 screws. **Take four and you’ll have eight left.** Log a kit with ten screw lengths in one go. Each size has its own count, and the kit price appears only once in your purchase history.
+
+You can also track nuts, magnets, bearings and hotends. Set a minimum quantity for each part to see what’s running low or out of stock.
 
 ### Purchases and analytics · What did you pay last time?
 
-Look up the date, store, quantity and price of each purchase. Compare past prices for the same spool before you reorder. Analytics shows separate totals for filament and hardware, a combined total and a count of unpriced purchases.
+Look up the date, store, quantity and price of each purchase. Compare past prices for the same spool before you reorder. Analytics shows separate totals for filament and parts, a combined total and a count of unpriced purchases.
 
 ![Total spending, spool status and inventory by color and material](assets/screenshots/en-stats.webp)
 
@@ -58,27 +55,28 @@ Enable LAN access on your computer and scan the QR code to open the same invento
 <p align="center">
   <img src="assets/screenshots/en-phone.webp" width="35%" alt="Mobile filament search and a two-column swatch view" />
   &nbsp;&nbsp;
-  <img src="assets/screenshots/en-hardware.webp" width="35%" alt="Mobile hardware picker with a preview of the remaining stock" />
+  <img src="assets/screenshots/en-hardware.webp" width="35%" alt="Mobile parts picker with a preview of the remaining stock" />
 </p>
 
-## Optional AI assistant · Log orders from screenshots
+## Optional AI assistant · Log orders in bulk
 
-For a large order, send screenshots to a connected assistant that can read images. It can organize products, sizes, quantities, order dates and amounts paid into a list for you to review before saving. You can also ask it to compare a parts list with your stock.
-
-<details>
-<summary>Example · Two screenshots become twelve inventory entries</summary>
+Connect the desktop app to an external AI assistant that can read images. Then send your order screenshots to the assistant with a short request.
 
 > Sort these orders by item, use the amounts paid, and let me check before you save.
 
-One sample order contains 12 spools in four varieties. The other has 400 parts across eight sizes and types. Check the totals and fill in missing details before you confirm.
+**Two screenshots, 12 entries to review.** In this example the assistant sorts items by type and lists the order dates, sizes, quantities and amounts paid.
+
+- The JD order includes **12 spools** in four varieties for ¥537.
+- The Taobao order includes **400 parts** in eight sizes and types for ¥76.
 
 <p align="center">
-  <img src="assets/screenshots/en-order.webp" width="43%" alt="Sample filament order showing 12 spools for ¥537" />
-  &nbsp;
-  <img src="assets/screenshots/en-items.webp" width="43%" alt="Sample hardware order showing 400 parts for ¥76" />
+  <img src="assets/screenshots/en-order.webp" width="380" alt="Sample filament order showing 12 spools for ¥537" />
+  <img src="assets/screenshots/en-items.webp" width="380" alt="Sample parts order showing 400 parts for ¥76" />
 </p>
 
-</details>
+Check that the two orders add up to **¥613** and fill in any missing details before you confirm.
+
+Before your next print, send the assistant a parts list and ask, “What am I missing, and how many more do I need?”
 
 ## Download and get started
 
