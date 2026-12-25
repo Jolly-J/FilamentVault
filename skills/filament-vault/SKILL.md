@@ -29,9 +29,11 @@ description: 通过 fv CLI 查询 FilamentVault 的耗材、配件、色库和�
 | 单件补货 | `fv restock --input -` | `{"item_id":7,"quantity":12,"total_price":16}` |
 | 领用 | `fv adjust --id 7 --input -` | `{"mode":"delta","delta":-4}` |
 | 盘点 | `fv adjust --id 7 --input -` | `{"mode":"set","quantity":32}` |
-| 新购线材 | `fv filament-add --input -` | `{"brand":"示例","material":"PLA","series":"PLA Matte","color_name":"黑","color_hex":"#000000","quantity":2,"unit_price":35,"purchase_date":"2026-12-01"}` |
+| 新购线材 | `fv filament-add --input -` | `{"brand":"示例","material":"PLA","series":"PLA Matte","color_name":"黑","color_hex":"#000000","color_family":"黑色系","quantity":2,"unit_price":35,"purchase_date":"2026-12-01"}` |
 | 已有线材补货 | `fv purchase --input -` | `{"spec_id":8,"quantity":1,"unit_price":35,"purchase_date":"2026-12-01"}` |
 | 拆一卷或耗尽一卷 | `fv open --id 8` 或 `fv deplete --id 8` | 无 |
+
+新购线材的 `color_family` 为必填项，取值：`透明色`、`白色系`、`灰色系`、`黑色系`、`红色系`、`橙色系`、`黄色系`、`绿色系`、`蓝色系`、`紫色系`、`粉色系`、`棕色系`、`多色`、`其他`；`color_appearance` 可选，取值 `solid` / `matte` / `transparent` / `silk` / `multicolor`（默认 `solid`，`color_family` 含“透明”时自动按 `transparent` 处理，透明线材建议填 `color_family:"透明色"`、`color_appearance:"transparent"`）。
 
 整盒支持混合清单 `M3×6 20颗，M4×10 30颗`。每次最多 200 种，价格传元字符串，省略且原文无价格时只更新库存。单件录入要同时记账时加 `record_purchase: true`，按实际购入数量传 `purchase_quantity`，总价用数字。普通写入只预览请求，不承诺服务端校验已通过。领用量超过现有量时先报告差额，后端会把负库存截为零。
 

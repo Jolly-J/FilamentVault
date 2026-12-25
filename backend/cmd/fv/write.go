@@ -91,8 +91,13 @@ func (p plan) validate() error {
 			return errors.New("补货需要有效的 item_id 和 quantity")
 		}
 	case *model.CreateFilamentRequest:
-		if v.Quantity <= 0 || v.Brand == "" || v.Material == "" || v.ColorName == "" || v.ColorHex == "" {
-			return errors.New("请提供品牌、材质、颜色、色值和卷数")
+		if v.Quantity <= 0 ||
+			strings.TrimSpace(v.Brand) == "" ||
+			strings.TrimSpace(v.Material) == "" ||
+			strings.TrimSpace(v.ColorName) == "" ||
+			strings.TrimSpace(v.ColorHex) == "" ||
+			strings.TrimSpace(v.ColorFamily) == "" {
+			return errors.New("请提供品牌、材质、颜色、色值、色系(color_family)和卷数")
 		}
 	case *model.AddBatchRequest:
 		if v.SpecID <= 0 || v.Quantity <= 0 {

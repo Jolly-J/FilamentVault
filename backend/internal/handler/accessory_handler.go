@@ -37,7 +37,7 @@ func (h *AccessoryHandler) GetSnapshot(c *gin.Context) {
 func (h *AccessoryHandler) CreateItem(c *gin.Context) {
 	var req model.CreateAccessoryRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, "配件参数格式错误"))
+		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, formatBindError(err, "配件参数格式错误", &req)))
 		return
 	}
 	createdID, snap, err := h.svc.CreateItem(c.Request.Context(), req)
@@ -58,7 +58,7 @@ func (h *AccessoryHandler) UpdateItem(c *gin.Context) {
 	}
 	var req model.UpdateAccessoryRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, "配件更新参数格式错误"))
+		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, formatBindError(err, "配件更新参数格式错误", &req)))
 		return
 	}
 	snap, err := h.svc.UpdateItem(c.Request.Context(), itemID, req)
@@ -91,7 +91,7 @@ func (h *AccessoryHandler) AdjustStock(c *gin.Context) {
 	}
 	var req model.AdjustAccessoryStockRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, "库存调整参数格式错误"))
+		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, formatBindError(err, "库存调整参数格式错误", &req)))
 		return
 	}
 	snap, err := h.svc.AdjustStock(c.Request.Context(), itemID, req)
@@ -119,7 +119,7 @@ func (h *AccessoryHandler) DeleteItems(c *gin.Context) {
 func (h *AccessoryHandler) AddBatch(c *gin.Context) {
 	var req model.AddAccessoryBatchRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, "补货记录参数格式错误"))
+		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, formatBindError(err, "补货记录参数格式错误", &req)))
 		return
 	}
 	snap, err := h.svc.AddBatch(c.Request.Context(), req)
@@ -137,7 +137,7 @@ func (h *AccessoryHandler) UpdateBatch(c *gin.Context) {
 	}
 	var req model.UpdateAccessoryBatchRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, "配件批次参数格式错误"))
+		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, formatBindError(err, "配件批次参数格式错误", &req)))
 		return
 	}
 	snap, err := h.svc.UpdateBatch(c.Request.Context(), batchID, req)

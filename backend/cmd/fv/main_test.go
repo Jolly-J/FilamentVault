@@ -98,3 +98,24 @@ func TestWriteLifecycle(t *testing.T) {
 		t.Fatal("规格筛选错误")
 	}
 }
+
+// TestFilamentAddValidation 核对新购线材在预览阶段即校验必填色系 color_family。
+func TestFilamentAddValidation(t *testing.T) {
+	missing := plan{
+		Target:    "https://127.0.0.1/api/v1/ai#0123456789abcdef",
+		Operation: "filament-add",
+		Body:      json.RawMessage(`{"brand":"示例","material":"PLA","series":"PLA Matte","color_name":"黑","color_hex":"#000000","quantity":2}`),
+	}
+	if err := missing.validate(); err == nil || !strings.Contains(err.Error(), "color_family") {
+		t.Fatalf("缺少 color_family 应在预览阶段拦截，实际 err=%v", err)
+	}
+
+	valid := plan{
+		Target:    "https://127.0.0.1/api/v1/ai#0123456789abcdef",
+		Operation: "filament-add",
+		Body:      json.RawMessage(`{"brand":"示例","material":"PLA","series":"PLA Matte","color_name":"黑","color_hex":"#000000","color_family":"黑色系","quantity":2}`),
+	}
+	if err := valid.validate(); err != nil {
+		t.Fatalf("完整新购线材参数应通过预览校验，实际 err=%v", err)
+	}
+}

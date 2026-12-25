@@ -38,7 +38,7 @@ func (h *VaultHandler) GetSnapshot(c *gin.Context) {
 func (h *VaultHandler) CreateSpecWithBatch(c *gin.Context) {
 	var req model.CreateFilamentRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, "请求体参数格式错误"))
+		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, formatBindError(err, "请求体参数格式错误", &req)))
 		return
 	}
 	createdID, snap, err := h.svc.CreateSpecWithBatch(c.Request.Context(), req)
@@ -59,7 +59,7 @@ func (h *VaultHandler) UpdateSpec(c *gin.Context) {
 	}
 	var req model.UpdateSpecRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, "规格信息参数格式错误"))
+		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, formatBindError(err, "规格信息参数格式错误", &req)))
 		return
 	}
 	snap, err := h.svc.UpdateSpec(c.Request.Context(), specID, req)
@@ -73,7 +73,7 @@ func (h *VaultHandler) UpdateSpec(c *gin.Context) {
 func (h *VaultHandler) AddBatch(c *gin.Context) {
 	var req model.AddBatchRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, "采购批次参数格式错误"))
+		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, formatBindError(err, "采购批次参数格式错误", &req)))
 		return
 	}
 	snap, err := h.svc.AddBatch(c.Request.Context(), req)
@@ -91,7 +91,7 @@ func (h *VaultHandler) UpdateBatch(c *gin.Context) {
 	}
 	var req model.UpdateBatchRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, "批次更新参数格式错误"))
+		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, formatBindError(err, "批次更新参数格式错误", &req)))
 		return
 	}
 	snap, err := h.svc.UpdateBatch(c.Request.Context(), batchID, req)
