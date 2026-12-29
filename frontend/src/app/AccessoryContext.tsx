@@ -5,6 +5,7 @@
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useAccessoryActions } from '@/app/useAccessoryActions';
+import { useForegroundRefresh } from '@/app/useForegroundRefresh';
 import { useVault } from '@/app/VaultContext';
 import { toast } from '@/components/ui/toast';
 import { useI18n } from '@/i18n/I18nContext';
@@ -85,7 +86,7 @@ const AccessoryContext = createContext<AccessoryContextValue | null>(null);
 
 /** 区分加载中、接口失败与真实空库，统一更新配件快照。 */
 export function AccessoryProvider({ children }: { children: ReactNode }) {
-  const { backendConnected, offlineDemoMode, showToast } = useVault();
+  const { backendConnected, offlineDemoMode, activeTab, showToast } = useVault();
   const { t } = useI18n();
 
   const [data, setData] = useState<AccessorySnapshotData>(EMPTY_ACCESSORIES);
@@ -131,6 +132,19 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (offlineDemoMode && !backendConnected && loadState === 'ready') saveAccessoryDemoData(data);
   }, [offlineDemoMode, backendConnected, data, loadState]);
+
+  // 窗口切回前台或切换主导航时静默同步配件库快照，不触发全屏 loading 闪烁。
+  const silentSyncAccessories = useCallback(async () => {
+    try {
+      const snap = await fetchAccessorySnapshot();
+      setData(snap);
+      setLoadState('ready');
+    } catch {
+      // 后台静默同步失败时保留当前界面数据，不误报断连
+    }
+  }, []);
+
+  useForegroundRefresh(backendConnected && !offlineDemoMode, activeTab, silentSyncAccessories);
 
   const summaries = useMemo(() => buildAccessorySummaries(data.items, data.batches, data.boxes), [data]);
   const stats = useMemo(() => computeAccessoryStats(summaries, data.batches, data.boxes), [summaries, data]);

@@ -4,6 +4,7 @@
  * 依赖边界：编排 useVaultActions、catalogApi、runtimeApi 与 utils/formatters，向下游提供上下文。
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useForegroundRefresh } from '@/app/useForegroundRefresh';
 import { useVaultActions } from '@/app/useVaultActions';
 import { fetchSnapshotWithRetry, getInitialNavState, TAB_STORAGE_KEY } from '@/app/vaultContextUtils';
 import { toast, type ToastType } from '@/components/ui/toast';
@@ -151,6 +152,15 @@ export function VaultProvider({ children }: { children: ReactNode }) {
     setOfflineDemoMode(false);
     setData(snap);
   }, []);
+
+  // 窗口切回前台或切换主导航时静默同步最新耗材与色库快照，避免 AI 外部写入后界面停留在旧缓存。
+  const silentSyncVault = useCallback(async () => {
+    const [vaultRes, catRes] = await Promise.allSettled([fetchVaultSnapshot(), fetchCatalogState()]);
+    if (vaultRes.status === 'fulfilled') setData(vaultRes.value);
+    if (catRes.status === 'fulfilled') setCatalogState(catRes.value);
+  }, []);
+
+  useForegroundRefresh(backendConnected && !offlineDemoMode, activeTab, silentSyncVault);
 
   useEffect(() => {
     let active = true;
