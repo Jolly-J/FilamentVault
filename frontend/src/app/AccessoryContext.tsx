@@ -133,11 +133,11 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
     if (offlineDemoMode && !backendConnected && loadState === 'ready') saveAccessoryDemoData(data);
   }, [offlineDemoMode, backendConnected, data, loadState]);
 
-  // 窗口切回前台或切换主导航时静默同步配件库快照，不触发全屏 loading 闪烁。
+  // 窗口切回前台、切换主导航或可见态轮询时静默同步配件库快照，仅在数据确实变化时更新状态，不触发全屏 loading 闪烁。
   const silentSyncAccessories = useCallback(async () => {
     try {
       const snap = await fetchAccessorySnapshot();
-      setData(snap);
+      setData((prev) => (JSON.stringify(prev) === JSON.stringify(snap) ? prev : snap));
       setLoadState('ready');
     } catch {
       // 后台静默同步失败时保留当前界面数据，不误报断连

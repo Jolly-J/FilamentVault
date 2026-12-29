@@ -153,11 +153,17 @@ export function VaultProvider({ children }: { children: ReactNode }) {
     setData(snap);
   }, []);
 
-  // 窗口切回前台或切换主导航时静默同步最新耗材与色库快照，避免 AI 外部写入后界面停留在旧缓存。
+  // 窗口切回前台、切换主导航或可见态轮询时静默同步耗材与色库快照，仅在数据确实变化时更新状态避免无谓重渲染。
   const silentSyncVault = useCallback(async () => {
     const [vaultRes, catRes] = await Promise.allSettled([fetchVaultSnapshot(), fetchCatalogState()]);
-    if (vaultRes.status === 'fulfilled') setData(vaultRes.value);
-    if (catRes.status === 'fulfilled') setCatalogState(catRes.value);
+    if (vaultRes.status === 'fulfilled') {
+      const next = vaultRes.value;
+      setData((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+    }
+    if (catRes.status === 'fulfilled') {
+      const next = catRes.value;
+      setCatalogState((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+    }
   }, []);
 
   useForegroundRefresh(backendConnected && !offlineDemoMode, activeTab, silentSyncVault);

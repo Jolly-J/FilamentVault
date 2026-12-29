@@ -6,10 +6,12 @@
 import { useEffect, useRef } from 'react';
 
 const MIN_REFRESH_INTERVAL_MS = 1500;
+const VISIBLE_POLL_INTERVAL_MS = 6000;
 
 /**
- * 监听前台聚焦与主导航切换并节流执行静默刷新。
- * 跳过首次挂载触发（由各 Context 自身初始化负责），并在并发在途或短时间窗口内去重。
+ * 监听前台聚焦、主导航切换及可见态轻量轮询并节流执行静默刷新。
+ * 覆盖 AI 通道分屏写入、局域网多端操作与切回窗口等全部外部变更场景；
+ * 跳过首次挂载触发（由各 Context 自身初始化负责），窗口不可见时自动暂停轮询。
  */
 export function useForegroundRefresh(
   enabled: boolean,
@@ -46,6 +48,9 @@ export function useForegroundRefresh(
 
     window.addEventListener('focus', handleFocus);
     document.addEventListener('visibilitychange', handleVisibility);
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') run(false);
+    }, VISIBLE_POLL_INTERVAL_MS);
 
     if (prevTriggerRef.current !== triggerKey) {
       prevTriggerRef.current = triggerKey;
@@ -53,6 +58,7 @@ export function useForegroundRefresh(
     }
 
     return () => {
+      window.clearInterval(timer);
       window.removeEventListener('focus', handleFocus);
       document.removeEventListener('visibilitychange', handleVisibility);
     };

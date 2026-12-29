@@ -13,7 +13,7 @@ import (
 )
 
 // AppVersion 为当前后端服务与 API 对外报告的语义化版本号。
-const AppVersion = "0.3.1"
+const AppVersion = "0.3.2"
 
 // HealthService 定义系统健康检查服务接口。
 type HealthService interface {
