@@ -122,6 +122,11 @@ type CreateCatalogColorRequest struct {
 	Appearance   string `json:"appearance"`
 }
 
+// BatchCreateCatalogColorsRequest 为批量添加自定义色卡的请求体（单次最多 200 条）。
+type BatchCreateCatalogColorsRequest struct {
+	Items []CreateCatalogColorRequest `json:"items" binding:"required,min=1,max=200,dive"`
+}
+
 // UpdateCatalogColorRequest 为修改色库颜色属性或显隐状态的请求体。
 type UpdateCatalogColorRequest struct {
 	Name         *string `json:"name"`

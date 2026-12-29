@@ -172,10 +172,28 @@ func (h *VaultHandler) DeleteSpecs(c *gin.Context) {
 func (h *VaultHandler) AddOption(c *gin.Context) {
 	var req model.CreateOptionRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, "字典选项参数不完整"))
+		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, formatBindError(err, "字典选项参数不完整", &req)))
 		return
 	}
 	snap, err := h.svc.AddOption(c.Request.Context(), req)
+	if err != nil {
+		writeServiceError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, model.NewSuccessResponse(snap))
+}
+
+// AddBrandOption 仅允许向 brand 分类写入自定义品牌字典，供 AI 通道收窄权限使用。
+func (h *VaultHandler) AddBrandOption(c *gin.Context) {
+	var req model.CreateBrandRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, formatBindError(err, "品牌名称参数不完整", &req)))
+		return
+	}
+	snap, err := h.svc.AddOption(c.Request.Context(), model.CreateOptionRequest{
+		Category: model.OptionCategoryBrand,
+		Value:    req.Brand,
+	})
 	if err != nil {
 		writeServiceError(c, err)
 		return

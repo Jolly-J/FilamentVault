@@ -21,6 +21,7 @@ var ErrCatalogColorNotFound = errors.New("未找到对应色库颜色")
 type CatalogRepository interface {
 	ListColors(ctx context.Context, includeHidden bool) ([]model.CatalogColor, error)
 	CreateCustomColor(ctx context.Context, req model.CreateCatalogColorRequest, appearance string) (model.CatalogColor, error)
+	CreateCustomColors(ctx context.Context, items []model.CreateCatalogColorRequest, appearances []string) ([]model.CatalogColor, error)
 	UpdateColor(ctx context.Context, id int64, req model.UpdateCatalogColorRequest) error
 	DeleteOrHideColor(ctx context.Context, id int64) error
 	RestoreOfficialDefaults(ctx context.Context, bundle model.CatalogBundle) error
@@ -74,59 +75,80 @@ func (r *catalogRepo) ListColors(ctx context.Context, includeHidden bool) ([]mod
 }
 
 func (r *catalogRepo) CreateCustomColor(ctx context.Context, req model.CreateCatalogColorRequest, appearance string) (model.CatalogColor, error) {
+	items, err := r.CreateCustomColors(ctx, []model.CreateCatalogColorRequest{req}, []string{appearance})
+	if err != nil {
+		return model.CatalogColor{}, err
+	}
+	return items[0], nil
+}
+
+// CreateCustomColors 在单个事务内批量插入自定义色卡并幂等补充对应品牌与材质字典。
+func (r *catalogRepo) CreateCustomColors(ctx context.Context, items []model.CreateCatalogColorRequest, appearances []string) ([]model.CatalogColor, error) {
 	now := time.Now().UTC().Format(time.RFC3339)
-	brand := strings.TrimSpace(req.Brand)
-	slug := normalizeBrandSlug(brand)
-	key := fmt.Sprintf("custom:%s:%d", slug, time.Now().UnixNano())
-	hexVal := strings.ToUpper(strings.TrimSpace(req.Hex))
+	baseNano := time.Now().UnixNano()
 
 	tx, err := r.db.BeginTx(ctx, nil)
 	if err != nil {
-		return model.CatalogColor{}, err
+		return nil, err
 	}
 	defer func() { _ = tx.Rollback() }()
 
-	res, err := tx.ExecContext(ctx, `
-		INSERT INTO catalog_colors (
-			catalog_key, brand_slug, brand, material, series, finish, name, official_code, hex, appearance, source, updated_at
-		) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'custom', ?)
-	`, key, slug, brand, strings.TrimSpace(req.Material), strings.TrimSpace(req.Series), strings.TrimSpace(req.Finish),
-		strings.TrimSpace(req.Name), strings.TrimSpace(req.OfficialCode), hexVal, appearance, now)
-	if err != nil {
-		return model.CatalogColor{}, fmt.Errorf("新增自定义色卡失败: %w", err)
-	}
-	id, err := res.LastInsertId()
-	if err != nil {
-		return model.CatalogColor{}, err
-	}
+	created := make([]model.CatalogColor, 0, len(items))
+	for i, req := range items {
+		brand := strings.TrimSpace(req.Brand)
+		material := strings.TrimSpace(req.Material)
+		series := strings.TrimSpace(req.Series)
+		finish := strings.TrimSpace(req.Finish)
+		name := strings.TrimSpace(req.Name)
+		officialCode := strings.TrimSpace(req.OfficialCode)
+		slug := normalizeBrandSlug(brand)
+		// 追加序号避免批量同纳秒写入触发 catalog_key 唯一键冲突。
+		key := fmt.Sprintf("custom:%s:%d:%d", slug, baseNano, i)
+		hexVal := strings.ToUpper(strings.TrimSpace(req.Hex))
+		appearance := appearances[i]
 
-	// 自动将自定义色卡涉及的品牌与材质幂等补充至字典选项，避免选色与筛选缺项。
-	if err := ensureCustomOptionInTx(ctx, tx, model.OptionCategoryBrand, brand, "", "custom", now); err != nil {
-		return model.CatalogColor{}, err
-	}
-	if err := ensureCustomOptionInTx(ctx, tx, model.OptionCategoryMaterial, strings.TrimSpace(req.Material), "", "custom", now); err != nil {
-		return model.CatalogColor{}, err
+		res, err := tx.ExecContext(ctx, `
+			INSERT INTO catalog_colors (
+				catalog_key, brand_slug, brand, material, series, finish, name, official_code, hex, appearance, source, updated_at
+			) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'custom', ?)
+		`, key, slug, brand, material, series, finish, name, officialCode, hexVal, appearance, now)
+		if err != nil {
+			return nil, fmt.Errorf("新增自定义色卡失败: %w", err)
+		}
+		id, err := res.LastInsertId()
+		if err != nil {
+			return nil, err
+		}
+
+		// 自动将自定义色卡涉及的品牌与材质幂等补充至字典选项，避免选色与筛选缺项。
+		if err := ensureCustomOptionInTx(ctx, tx, model.OptionCategoryBrand, brand, "", "custom", now); err != nil {
+			return nil, err
+		}
+		if err := ensureCustomOptionInTx(ctx, tx, model.OptionCategoryMaterial, material, "", "custom", now); err != nil {
+			return nil, err
+		}
+
+		created = append(created, model.CatalogColor{
+			ID:           id,
+			CatalogKey:   key,
+			BrandSlug:    slug,
+			Brand:        brand,
+			Material:     material,
+			Series:       series,
+			Finish:       finish,
+			Name:         name,
+			OfficialCode: officialCode,
+			Hex:          hexVal,
+			Appearance:   appearance,
+			Source:       "custom",
+			UpdatedAt:    now,
+		})
 	}
 
 	if err := tx.Commit(); err != nil {
-		return model.CatalogColor{}, err
+		return nil, err
 	}
-
-	return model.CatalogColor{
-		ID:           id,
-		CatalogKey:   key,
-		BrandSlug:    slug,
-		Brand:        brand,
-		Material:     strings.TrimSpace(req.Material),
-		Series:       strings.TrimSpace(req.Series),
-		Finish:       strings.TrimSpace(req.Finish),
-		Name:         strings.TrimSpace(req.Name),
-		OfficialCode: strings.TrimSpace(req.OfficialCode),
-		Hex:          hexVal,
-		Appearance:   appearance,
-		Source:       "custom",
-		UpdatedAt:    now,
-	}, nil
+	return created, nil
 }
 
 func (r *catalogRepo) UpdateColor(ctx context.Context, id int64, req model.UpdateCatalogColorRequest) error {

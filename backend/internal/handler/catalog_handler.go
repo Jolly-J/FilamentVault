@@ -81,7 +81,7 @@ func (h *CatalogHandler) ExportBundle(c *gin.Context) {
 func (h *CatalogHandler) CreateCustomColor(c *gin.Context) {
 	var req model.CreateCatalogColorRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, "自定义色卡参数不完整"))
+		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, formatBindError(err, "自定义色卡参数不完整", &req)))
 		return
 	}
 	created, err := h.svc.CreateCustomColor(c.Request.Context(), req)
@@ -92,6 +92,24 @@ func (h *CatalogHandler) CreateCustomColor(c *gin.Context) {
 	c.JSON(http.StatusOK, model.NewSuccessResponse(created))
 }
 
+// CreateCustomColors 批量新增自定义色卡，供 AI 通道一次录入多条色卡使用。
+func (h *CatalogHandler) CreateCustomColors(c *gin.Context) {
+	var req model.BatchCreateCatalogColorsRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, formatBindError(err, "批量自定义色卡参数不完整", &req)))
+		return
+	}
+	created, err := h.svc.CreateCustomColors(c.Request.Context(), req.Items)
+	if err != nil {
+		writeServiceError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, model.NewSuccessResponse(gin.H{
+		"created": created,
+		"count":   len(created),
+	}))
+}
+
 func (h *CatalogHandler) UpdateColor(c *gin.Context) {
 	id, ok := parseIDParam(c, "id")
 	if !ok {
@@ -99,7 +117,7 @@ func (h *CatalogHandler) UpdateColor(c *gin.Context) {
 	}
 	var req model.UpdateCatalogColorRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, "色卡修改参数格式错误"))
+		c.JSON(http.StatusBadRequest, model.NewErrorResponse(model.CodeInvalidParam, formatBindError(err, "色卡修改参数格式错误", &req)))
 		return
 	}
 	if err := h.svc.UpdateColor(c.Request.Context(), id, req); err != nil {

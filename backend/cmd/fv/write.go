@@ -20,30 +20,36 @@ import (
 )
 
 type operation struct {
+	method     string
 	path       string
 	requiresID bool
 	body       func() any
 }
 
 var operations = map[string]operation{
-	"box":           {"/accessories/boxes/commit", false, func() any { return new(model.BoxPlan) }},
-	"accessory-add": {"/accessories", false, func() any { return new(model.CreateAccessoryRequest) }},
-	"restock":       {"/accessories/batches", false, func() any { return new(model.AddAccessoryBatchRequest) }},
-	"adjust":        {"/accessories/:id/adjust-stock", true, func() any { return new(model.AdjustAccessoryStockRequest) }},
-	"filament-add":  {"/specs", false, func() any { return new(model.CreateFilamentRequest) }},
-	"purchase":      {"/batches", false, func() any { return new(model.AddBatchRequest) }},
-	"open":          {"/specs/:id/open-spool", true, nil},
-	"deplete":       {"/specs/:id/deplete-spool", true, nil},
+	"box":             {"POST", "/accessories/boxes/commit", false, func() any { return new(model.BoxPlan) }},
+	"accessory-add":   {"POST", "/accessories", false, func() any { return new(model.CreateAccessoryRequest) }},
+	"restock":         {"POST", "/accessories/batches", false, func() any { return new(model.AddAccessoryBatchRequest) }},
+	"adjust":          {"POST", "/accessories/:id/adjust-stock", true, func() any { return new(model.AdjustAccessoryStockRequest) }},
+	"filament-add":    {"POST", "/specs", false, func() any { return new(model.CreateFilamentRequest) }},
+	"filament-update": {"PUT", "/specs/:id", true, func() any { return new(model.UpdateSpecRequest) }},
+	"purchase":        {"POST", "/batches", false, func() any { return new(model.AddBatchRequest) }},
+	"catalog-add":     {"POST", "/catalog/colors/batch", false, func() any { return new(model.BatchCreateCatalogColorsRequest) }},
+	"catalog-update":  {"PUT", "/catalog/colors/:id", true, func() any { return new(model.UpdateCatalogColorRequest) }},
+	"brand-add":       {"POST", "/brands", false, func() any { return new(model.CreateBrandRequest) }},
+	"open":            {"POST", "/specs/:id/open-spool", true, nil},
+	"deplete":         {"POST", "/specs/:id/deplete-spool", true, nil},
 }
 
 type plan struct {
-	Target    string          `json:"target"`
-	Operation string          `json:"operation"`
-	ID        int64           `json:"id,omitempty"`
-	Body      json.RawMessage `json:"body,omitempty"`
-	Snapshot  string          `json:"snapshot,omitempty"`
-	Key       string          `json:"key"`
-	Digest    string          `json:"digest"`
+	Target    string               `json:"target"`
+	Operation string               `json:"operation"`
+	ID        int64                `json:"id,omitempty"`
+	Body      json.RawMessage      `json:"body,omitempty"`
+	Changes   map[string]fieldDiff `json:"changes,omitempty"`
+	Snapshot  string               `json:"snapshot,omitempty"`
+	Key       string               `json:"key"`
+	Digest    string               `json:"digest"`
 }
 
 func digest(v any) string {
@@ -99,9 +105,38 @@ func (p plan) validate() error {
 			strings.TrimSpace(v.ColorFamily) == "" {
 			return errors.New("请提供品牌、材质、颜色、色值、色系(color_family)和卷数")
 		}
+	case *model.UpdateSpecRequest:
+		if strings.TrimSpace(v.Brand) == "" ||
+			strings.TrimSpace(v.Material) == "" ||
+			strings.TrimSpace(v.ColorName) == "" ||
+			strings.TrimSpace(v.ColorHex) == "" ||
+			strings.TrimSpace(v.ColorFamily) == "" {
+			return errors.New("规格信息需包含品牌、材质、颜色、色值和色系(color_family)")
+		}
 	case *model.AddBatchRequest:
 		if v.SpecID <= 0 || v.Quantity <= 0 {
 			return errors.New("采购需要有效的 spec_id 和 quantity")
+		}
+	case *model.BatchCreateCatalogColorsRequest:
+		if len(v.Items) == 0 || len(v.Items) > 200 {
+			return errors.New("自定义色卡一次需提交 1 到 200 条")
+		}
+		for i, item := range v.Items {
+			if strings.TrimSpace(item.Brand) == "" ||
+				strings.TrimSpace(item.Material) == "" ||
+				strings.TrimSpace(item.Name) == "" ||
+				strings.TrimSpace(item.Hex) == "" {
+				return fmt.Errorf("第 %d 条色卡缺少品牌、材质、颜色名或色值(hex)", i+1)
+			}
+		}
+	case *model.UpdateCatalogColorRequest:
+		if v.Name == nil && v.Hex == nil && v.Series == nil && v.Finish == nil &&
+			v.OfficialCode == nil && v.Appearance == nil && v.Hidden == nil {
+			return errors.New("至少提供一个需要修改的色卡字段")
+		}
+	case *model.CreateBrandRequest:
+		if strings.TrimSpace(v.Brand) == "" {
+			return errors.New("请提供有效的品牌名称(brand)")
 		}
 	}
 	return nil
@@ -109,8 +144,11 @@ func (p plan) validate() error {
 
 func (c client) version(op string) (string, error) {
 	path := "/vault/snapshot"
-	if strings.HasPrefix(operations[op].path, "/accessories") {
+	switch {
+	case strings.HasPrefix(operations[op].path, "/accessories"):
 		path = "/accessories/snapshot"
+	case strings.HasPrefix(operations[op].path, "/catalog"):
+		path = "/catalog"
 	}
 	var state json.RawMessage
 	if err := c.call("GET", path, nil, &state); err != nil {
@@ -140,6 +178,28 @@ func (c client) preview(op string, id int64, body []byte) (any, error) {
 		p.Body, _ = json.Marshal(box)
 		p.Key = box.RequestID
 	} else {
+		switch op {
+		case "catalog-add":
+			normalized, err := normalizeCatalogAdd(body)
+			if err != nil {
+				return nil, err
+			}
+			p.Body = normalized
+		case "filament-update":
+			merged, changes, err := prepareFilamentUpdate(c, id, body)
+			if err != nil {
+				return nil, err
+			}
+			p.Body = merged
+			p.Changes = changes
+		case "catalog-update":
+			merged, changes, err := prepareCatalogUpdate(c, id, body)
+			if err != nil {
+				return nil, err
+			}
+			p.Body = merged
+			p.Changes = changes
+		}
 		if err := p.validate(); err != nil {
 			return nil, err
 		}
@@ -175,9 +235,10 @@ func (c client) apply(p plan) (any, error) {
 		return nil, err
 	}
 	defer log.Close()
-	path := strings.Replace(operations[p.Operation].path, ":id", strconv.FormatInt(p.ID, 10), 1)
+	op := operations[p.Operation]
+	path := strings.Replace(op.path, ":id", strconv.FormatInt(p.ID, 10), 1)
 	var result json.RawMessage
-	err = c.call("POST", path, body, &result)
+	err = c.call(op.method, path, body, &result)
 	if err != nil {
 		fmt.Fprintln(log, "unconfirmed", time.Now().UTC())
 		return nil, fmt.Errorf("提交未确认，请先核对库存：%w", err)

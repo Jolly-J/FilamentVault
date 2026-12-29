@@ -26,6 +26,7 @@ type CatalogService interface {
 	ImportBundle(ctx context.Context, bundle model.CatalogBundle) (model.CatalogSyncResult, error)
 	ExportBundle(ctx context.Context, includeCustom bool) (model.CatalogBundle, error)
 	CreateCustomColor(ctx context.Context, req model.CreateCatalogColorRequest) (model.CatalogColor, error)
+	CreateCustomColors(ctx context.Context, items []model.CreateCatalogColorRequest) ([]model.CatalogColor, error)
 	UpdateColor(ctx context.Context, id int64, req model.UpdateCatalogColorRequest) error
 	DeleteOrHideColor(ctx context.Context, id int64) error
 	RestoreOfficialDefaults(ctx context.Context) (model.CatalogState, error)
@@ -222,13 +223,30 @@ func (s *catalogService) ExportBundle(ctx context.Context, includeCustom bool) (
 }
 
 func (s *catalogService) CreateCustomColor(ctx context.Context, req model.CreateCatalogColorRequest) (model.CatalogColor, error) {
-	hexVal := normalizeHex(req.Hex)
-	if strings.TrimSpace(req.Brand) == "" || strings.TrimSpace(req.Material) == "" || strings.TrimSpace(req.Name) == "" || hexVal == "" {
-		return model.CatalogColor{}, ErrInvalidInput
+	created, err := s.CreateCustomColors(ctx, []model.CreateCatalogColorRequest{req})
+	if err != nil {
+		return model.CatalogColor{}, err
 	}
-	req.Hex = hexVal
-	app := normalizeAppearance(req.Appearance, req.Finish+" "+req.Series)
-	return s.repo.CreateCustomColor(ctx, req, app)
+	return created[0], nil
+}
+
+// CreateCustomColors 批量校验并写入自定义色卡（单次 1~200 条，原子事务提交）。
+func (s *catalogService) CreateCustomColors(ctx context.Context, items []model.CreateCatalogColorRequest) ([]model.CatalogColor, error) {
+	if len(items) == 0 || len(items) > 200 {
+		return nil, ErrInvalidInput
+	}
+	normalized := make([]model.CreateCatalogColorRequest, len(items))
+	appearances := make([]string, len(items))
+	for i, req := range items {
+		hexVal := normalizeHex(req.Hex)
+		if strings.TrimSpace(req.Brand) == "" || strings.TrimSpace(req.Material) == "" || strings.TrimSpace(req.Name) == "" || hexVal == "" {
+			return nil, ErrInvalidInput
+		}
+		req.Hex = hexVal
+		normalized[i] = req
+		appearances[i] = normalizeAppearance(req.Appearance, req.Finish+" "+req.Series)
+	}
+	return s.repo.CreateCustomColors(ctx, normalized, appearances)
 }
 
 func (s *catalogService) UpdateColor(ctx context.Context, id int64, req model.UpdateCatalogColorRequest) error {

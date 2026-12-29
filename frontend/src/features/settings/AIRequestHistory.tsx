@@ -7,7 +7,7 @@ import { useId, useState } from 'react';
 import {
   Activity, BookOpen, Box, Boxes, Check, ChevronDown, ChevronLeft, ChevronRight,
   CircleAlert, CircleCheck, ClipboardList, Database, FileSearch, Layers, PackageCheck,
-  PackageMinus, PackageOpen, PackagePlus, Palette, RefreshCw, SlidersHorizontal, X,
+  PackageMinus, PackageOpen, PackagePlus, Palette, Pencil, RefreshCw, SlidersHorizontal, Tag, X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -32,6 +32,10 @@ const actions = new Map<string, Action>([
   ['restock', ['aiActionRestock', Box, 'aiLevelTwo']],
   ['filament-add', ['aiActionFilamentAdd', Database, 'aiLevelTwo']],
   ['purchase', ['aiActionPurchase', ClipboardList, 'aiLevelTwo']],
+  ['catalog-add', ['aiActionCatalogAdd', Palette, 'aiLevelTwo']],
+  ['brand-add', ['aiActionBrandAdd', Tag, 'aiLevelTwo']],
+  ['filament-update', ['aiActionFilamentUpdate', Pencil, 'aiLevelThree']],
+  ['catalog-update', ['aiActionCatalogUpdate', Pencil, 'aiLevelThree']],
   ['adjust', ['aiActionAdjust', SlidersHorizontal, 'aiLevelThree']],
   ['open', ['aiActionOpen', PackageOpen, 'aiLevelThree']],
   ['deplete', ['aiActionDeplete', PackageMinus, 'aiLevelThree']],

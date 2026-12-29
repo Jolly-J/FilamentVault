@@ -30,6 +30,11 @@ type CreateOptionRequest struct {
 	ParentMaterial string `json:"parent_material"`
 }
 
+// CreateBrandRequest 为 AI 通道专用的自定义品牌名称新增请求体。
+type CreateBrandRequest struct {
+	Brand string `json:"brand" binding:"required"`
+}
+
 // HealthStatus 表示健康检查接口返回的服务与数据库状态。
 type HealthStatus struct {
 	AppName   string `json:"app_name"`

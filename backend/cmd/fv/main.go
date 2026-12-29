@@ -23,6 +23,7 @@ fv ai guide       读取本机操作技能
 fv ai <命令> [--input 文件或 -] [--id 编号] [--search 关键词]
 查询  status | filaments | accessories | purchases | catalog | stats | backup
 预览  box | accessory-add | restock | adjust --id N | filament-add | purchase
+      filament-update --id N | catalog-add | catalog-update --id N | brand-add
       open --id N | deplete --id N
 提交  apply --input 预览文件
 所有业务命令均需密钥，不暴露删除或系统设置。整盒提交可使用同一预览重试。
@@ -122,8 +123,8 @@ func runWithProfile(args []string, stdin io.Reader, file string) (any, error) {
 			return nil, err
 		}
 		raw = bytes.TrimSpace(raw)
-		if len(raw) == 0 || len(raw) > 1<<20 || raw[0] != '{' || !json.Valid(raw) {
-			return nil, errors.New("输入须为一个 JSON 对象，最大 1 MiB")
+		if len(raw) == 0 || len(raw) > 1<<20 || (raw[0] != '{' && raw[0] != '[') || !json.Valid(raw) {
+			return nil, errors.New("输入须为有效 JSON 对象或数组，最大 1 MiB")
 		}
 	}
 	if op == "apply" && *id == 0 && *search == "" {
