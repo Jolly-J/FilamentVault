@@ -120,9 +120,12 @@ jobs:
           path: release-assets
           merge-multiple: true
 
-      - name: 合并 SHA256SUMS.txt
+      - name: 汇总并合并 SHA256SUMS.txt
         run: |
           cd release-assets
+          # upload-artifact 会保留 v*/ 子目录层级，这里先将所有资产平铺到当前目录
+          find . -mindepth 2 -type f -exec mv -f {} . \;
+          find . -mindepth 1 -type d -empty -delete
           cat SHA256SUMS-*.txt | sort -k2 > SHA256SUMS.txt
           rm -f SHA256SUMS-*.txt
           echo "==> 发布清单:"
