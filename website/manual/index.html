@@ -1,0 +1,168 @@
+<!doctype html>
+<!-- 用户手册的静态正文，版本号与下载入口由构建脚本自动注入。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用户手册 · 耗材库 FilamentVault</title>
+  <meta name="description" content="安装耗材库，按品牌和颜色整理线材，整盒录入配件，用手机扫码管理库存，接入 AI 助手并备份数据。">
+  <link rel="canonical" href="{{site}}/manual/"><link rel="icon" href="/media/logo.png">
+  <link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/navbar.css"><link rel="stylesheet" href="/manual/manual.css">
+  <script src="/common.js" defer></script><script src="/manual/manual.js" defer></script>
+</head>
+<body>
+<!--nav-->
+<main class="docs wrap">
+  <aside>
+    <div class="contents">
+      <div class="tools">
+        <button id="chapters" aria-controls="toc" aria-expanded="false">[i:List] 目录</button>
+        <label class="search">[i:Search] <input type="search" id="search" aria-label="搜索手册" placeholder="搜索手册" autocomplete="off"><kbd>/</kbd></label>
+      </div>
+      <div id="results" hidden><div id="matches" role="status"></div><div id="hits"></div></div>
+      <div id="toc" aria-label="手册目录">
+        <strong>开始使用</strong>
+        <a href="#start">[i:Rocket] 快速上手</a><a href="#install">[i:Download] 下载与安装</a>
+        <strong>管理库存</strong>
+        <a href="#filament">[i:SwatchBook] 线材与色卡</a><a href="#parts">[i:Boxes] 配件与整盒入库</a>
+        <a href="#spending">[i:ChartNoAxesColumn] 采购与统计</a><a href="#mobile">[i:Smartphone] 手机访问</a>
+        <strong>更多用法</strong>
+        <a href="#ai">[i:Sparkles] AI 助手接入</a><a href="#docker">[i:Server] Docker 与 NAS</a>
+        <a href="#backup">[i:DatabaseBackup] 备份与升级</a><a href="#help">[i:CircleHelp] 常见问题</a>
+      </div>
+    </div>
+  </aside>
+  <article class="guide">
+    <div class="crumb"><a href="/">耗材库</a> [i:ChevronRight] 使用指南 <span>v{{version}}</span></div>
+    <h1>用户手册</h1>
+    <p class="lead">从手边的一卷线材开始。按需录入，换料时记一次，补货前查一眼。</p>
+    <section id="start">
+      <h2>快速上手</h2>
+      <div class="shortcuts">
+        <a href="#install">[i:MonitorDown]<b>安装电脑版</b><span>Windows 或 Mac</span></a>
+        <a href="#filament">[i:SwatchBook]<b>记第一卷线材</b><span>选色、填数量</span></a>
+        <a href="#mobile">[i:ScanLine]<b>手机扫码</b><span>打开同一份库存</span></a>
+      </div>
+      <ol>
+        <li>打开耗材库，无需注册。想在 NAS 上常开，可以直接看<a href="#docker">部署步骤</a>。</li>
+        <li>在「耗材库」点「新增耗材」，选好品牌和颜色。先记打印机上那卷，数量填 1，初始状态选「已拆封（直接上机）」。</li>
+        <li>保存后按颜色名或色号搜索。点开色卡，确认在库 1 卷、已拆封 1 卷。完成第一次打印后，只要这卷还有料，就不用更新。</li>
+      </ol>
+      <figure><button data-zoom><img src="/media/deskAll.webp" alt="电脑端耗材库首页，按颜色展示库存与最近采购"></button><figcaption>电脑端示例库存 · 点击截图放大</figcaption></figure>
+    </section>
+    <section id="install">
+      <h2>下载与安装</h2>
+      <p>根据电脑选择版本。手机通过浏览器访问，<a href="#mobile">无需下载手机安装包</a>。</p>
+      <h3 id="windows">Windows x64</h3>
+      <ol><li><a href="#download" data-get="win">下载 Windows 安装包压缩文件</a>，右键 ZIP 选择「全部解压缩」，先看同目录的「首次打开说明.pdf」。</li>
+      <li>双击运行「FilamentVault-*-win-x64-setup.exe」完成安装（无需管理员权限），之后从桌面或开始菜单启动「耗材库」。若出现 SmartScreen 提示，点「更多信息 → 仍要运行」。</li></ol>
+      <p>从旧版便携 ZIP 升级的用户请先退出旧程序，再运行安装版；原有库存数据保存在 <code>%APPDATA%\耗材库\data\</code>，安装后自动保留。</p>
+      <h3 id="mac">macOS · Apple 芯片</h3>
+      <ol><li>在苹果菜单的「关于本机」查看芯片信息。当前 Mac 下载包适用于 Apple M 系列。</li>
+      <li><a href="#download" data-get="mac">下载 Mac 版</a>，打开 DMG，把「耗材库」拖入「应用程序」，从那里启动。</li></ol>
+      <div class="note"><b>第一次打开</b>Mac 版使用本地签名，未经 Apple 公证。Windows 版未使用商业代码签名，尚未完成 Windows 实机全流程验证。如果出现系统提示，请先核对来源、文件名和下载窗口里的 SHA-256 校验值，再查看包内的首次打开说明。校验不符请勿运行。</div>
+    </section>
+    <section id="filament">
+      <h2>线材与色卡</h2>
+      <h3 id="choose">用卷盘色号找同款</h3>
+      <p>点「新增耗材 → 官方色库选取」，先选品牌和材质，再搜色名、系列或色号。例如选 Bambu Lab、PLA，输入 <code>11600</code>，核对 PLA Matte 海蓝。屏幕颜色仅供参考，补打同款还要对照卷盘标签。</p>
+      <div class="pair">
+        <figure><button data-zoom><img src="/media/pick.webp" loading="lazy" alt="搜索 11600，选中海蓝"></button><figcaption>按品牌和色号找料</figcaption></figure>
+        <figure><button data-zoom><img src="/media/detail.webp" loading="lazy" alt="海蓝库存为两卷，一卷拆封，一卷未拆"></button><figcaption>查看拆封状态和历史单价</figcaption></figure>
+      </div>
+      <h3 id="rolls">拆封、耗尽和补货</h3>
+      <ul>
+        <li><b>新开一卷</b>。在色卡详情点「拆封 1 卷」。未拆封减一，已拆封加一，在库总数不变。</li>
+        <li><b>用完一卷</b>。点「耗尽 1 卷」，库存减一，历史采购保留。用「显示已耗尽」可以找回已经用完的规格。</li>
+        <li><b>再买同款</b>。点「补充同款采购」，或在新增时选择「追加到同款」。这笔采购单独记录日期、数量和单价，不用新建一张重复色卡。</li>
+      </ul>
+      <p>单卷标称克重用于区分规格。库存按卷数管理，不会自动读取打印机耗材用量，也不推算剩余克数。</p>
+      <h3 id="catalog">找不到我的品牌或颜色</h3>
+      <p>切换到「自定义耗材」，分别填品牌、材质、系列、颜色名称和色值。勾选「同时保存到我的自定义色库」，下次便可直接选择。</p>
+      <p>在「设置 → 官方耗材色库与同步」点「检查更新」，先查看差异，再确认同步。自建及修改过的条目会保留。无法连接 GitHub 时，仍可用内置色库，也可从这里导入离线色库包。</p>
+    </section>
+    <section id="parts">
+      <h2>配件与整盒入库</h2>
+      <p>单个热端、喷嘴、轴承或磁铁可用「新增配件」。同一盒有多种长度的螺丝，用「整盒入库」分别计数，整盒实付只记一笔。</p>
+      <h3 id="box">一次录入多种长度</h3>
+      <ol><li>打开「配件库 → 整盒入库」，填品名、材质和收纳位置，例如 A1。</li>
+      <li>用「点选规格」选螺纹和各个长度，逐格修改数量。也可以切到「粘贴清单」，试试下面这行。</li></ol>
+      <div class="snippet"><code id="box-text">M3×6、8、10 各50颗</code><button data-copy="box-text" aria-label="复制规格清单">[i:Copy] 复制</button></div>
+      <p>点「核对入库」，示例应为 3 种规格、150 颗。检查整盒实付金额后再点「确认入库」。金额留空时只记库存。</p>
+      <h3 id="usage">从 A1 盒领用 4 颗螺丝</h3>
+      <p>搜索 <code>M3×30</code>，核对位置和材质。选中长度，数量调到 4。看到「领用后剩 8 颗」后点「领用」。如果实际清点数量与记录不同，使用「盘点」核对并修正。</p>
+      <figure><button data-zoom><img src="/media/deskReady.webp" loading="lazy" alt="配件库选择 M3×30，12 颗领用 4 颗后剩 8 颗"></button><figcaption>示例库存 · 10 种长度分开记录</figcaption></figure>
+      <p>为常用规格设置低库存预警值。需要补货时查看「低库存待补货」和「已缺货」，先检查盒号，再决定买多少。</p>
+    </section>
+    <section id="spending">
+      <h2>采购与统计</h2>
+      <p>补货前先点开色卡，向下看「采购批次与历史价格」。要比较多个品牌或渠道，进入「采购流水」，用颜色、材质、品牌和渠道筛选。</p>
+      <ul><li>买两卷一共花了 118 元，单卷成交价填 59 元。没记住的价格留空。零元赠品可以填 0。</li>
+      <li>在库卷数为未拆封与已拆封之和。已耗尽的卷不计在库，已记录的采购金额仍计入累计支出。</li>
+      <li>线材按数量乘单价，整盒配件只计一次实付。未记价的订单会单独提示。切换货币符号不会自动换算历史金额。</li></ul>
+      <figure><button data-zoom><img src="/media/deskStats.webp" loading="lazy" alt="统计分析中的线材、配件总花费与色系分布"></button></figure>
+    </section>
+    <section id="mobile">
+      <h2>手机访问</h2>
+      <ol><li>在电脑端打开「设置 → 局域网访问」，开启「允许局域网设备访问」。</li>
+      <li>手机连入同一局域网，扫描「手机扫码打开」中的二维码，或在浏览器输入页面列出的局域网地址。</li>
+      <li>保持电脑端运行。手机和电脑使用同一份数据，切回前台或切换页面时会自动静默同步，如仍未更新可手动刷新。</li></ol>
+      <div class="note"><b>请只在可信网络开启</b>局域网页面及常规接口免登录，同网段能访问该地址的设备可以修改库存。不要将其直接暴露到公网。不用手机时可以关掉开关。</div>
+      <h3 id="no-phone">扫码后打不开</h3>
+      <p>确认电脑没有休眠，程序仍在运行。手机不要使用蜂窝网络或隔离访客 Wi-Fi。电脑更换网络后，重新扫描当前二维码。Windows 用户可检查专用网络是否允许耗材库访问。不要把电脑上的 <code>127.0.0.1</code> 地址直接填在手机上。</p>
+    </section>
+    <section id="ai">
+      <h2>AI 助手接入</h2>
+      <p>AI 库存托管是桌面版的可选功能。需要同一台电脑上能执行本地命令的外部助手，识别订单还需要它支持看图。助手可能将内容发往外部服务，请先遮住姓名、电话、地址和订单号。</p>
+      <h3 id="pairing">连接并选择操作权限</h3>
+      <ol><li>在电脑本机打开「设置 → AI 接入」，打开「开启本机 AI 接入」。手机、局域网页和 Docker 版不能发起配对。</li>
+      <li>根据用途选择下表中的权限，再点击「复制接入指令」，发给同一台电脑上的助手。</li>
+      <li>在系统弹窗里核对请求和权限，由你本人决定是否允许。回到设置查看「本机助手已连接」。不需要把密钥发给助手。</li></ol>
+      <table><thead><tr><th>权限</th><th>能做什么</th></tr></thead><tbody>
+        <tr><td>只读查询</td><td>默认。查询库存、历史价格和色库，预览整盒入库。</td></tr>
+        <tr><td>录入与补货</td><td>另可新增线材、配件、自定义色卡与品牌，录入订单和补货。</td></tr>
+        <tr><td>库存管理</td><td>另可修改线材规格与色卡信息，领用、盘点、拆封和标记耗尽。</td></tr>
+      </tbody></table>
+      <p>上述权限只约束 AI 专用接口，均不允许删除。切换权限、关闭接入或撤销授权后，旧密钥会失效。需要继续使用时重新配对。</p>
+      <h3 id="orders">批量录入订单截图</h3>
+      <p>选择「录入与补货」或更高权限。将打码后的多张订单截图和下面的要求一起发给已接入的助手。</p>
+      <div class="snippet"><code id="orders-text">按实付金额整理订单，分成耗材和配件两份清单。列出日期、规格、数量、金额，缺失信息标出来，等我确认后再入库。</code><button data-copy="orders-text" aria-label="复制订单录入问法">[i:Copy] 复制</button></div>
+      <div class="pair">
+        <figure><button data-zoom><img src="/media/orderA.webp" loading="lazy" alt="耗材订单示例，12 卷共 537 元"></button></figure>
+        <figure><button data-zoom><img src="/media/orderB.webp" loading="lazy" alt="配件订单示例，400 件共 76 元"></button></figure>
+      </div>
+      <p>示例中两单实付共 613 元。核对 4 条线材和 8 条配件明细，补齐缺失信息后再确认。操作完成后切回库存会自动同步，也可手动刷新核对采购流水。遇到超时先查是否已入库，避免重复。</p>
+      <h3 id="checklist">开打前核对缺件</h3>
+      <div class="snippet"><code id="check-text">这个模型要 8 颗 M3×10 杯头螺丝和 4 个 608ZZ 轴承。按规格列出需要量、现有量、缺口和收纳位置，先不要扣库存。</code><button data-copy="check-text" aria-label="复制备料核对问法">[i:Copy] 复制</button></div>
+      <p>「只读查询」即可完成核对。实际装完后，如需助手扣减，请确认规格、数量和位置，并授权「库存管理」。可在设置查看最近的 AI 请求。</p>
+    </section>
+    <section id="docker">
+      <h2>Docker 与 NAS</h2>
+      <p>需要电脑关机后仍能查库存，可以在常开的 NAS 上部署。准备支持 Docker Compose 的主机、Git 和能拉取镜像及构建依赖的网络。以下命令从 GitHub 获取对应版本源码。</p>
+      <div class="snippet"><code id="compose-text">git clone --branch v{{version}} --depth 1 https://github.com/Jolly-J/FilamentVault.git
+cd FilamentVault/deploy
+docker compose up -d --build</code><button data-copy="compose-text" aria-label="复制 Docker 命令">[i:Copy] 复制</button></div>
+      <p>容器就绪后，在浏览器打开 <code>http://NAS的局域网地址:18080</code>，将中文部分替换为实际 IP。端口被占用时可调整 <code>docker-compose.yml</code> 中映射左侧的 18080。</p>
+      <div class="note"><b>注意数据卷</b>标准部署使用 <code>filament-data</code> 持久卷。升级前先备份并保留原卷，避免删除卷或换到空卷。仅限可信局域网访问，NAS 版暂不支持桌面 AI 配对。</div>
+    </section>
+    <section id="backup">
+      <h2>备份与升级</h2>
+      <p>在「设置 → 数据管理与备份」选择「导出 JSON 备份」，把文件存到另一台设备或备份盘。备份里可能有采购信息，请妥善保管。</p>
+      <p>桌面安装版自 v0.4.0 起可在「设置 → 关于与更新」直接从 GitHub Releases 检查更新，下载并完成 SHA-256 校验后点击「立即重启并更新」即可自动覆盖升级（需网络环境支持访问 GitHub）。升级前建议保留备份，旧版 Windows 便携版切换安装版时数据也会自动保留。</p>
+      <p>Docker / NAS 部署用户升级前请保留原数据卷。数据库结构需要升级时，程序会先创建数据库备份。色库的「导入离线色库包」只处理色卡，不能拿来恢复库存 JSON。</p>
+    </section>
+    <section id="help">
+      <h2>常见问题</h2>
+      <h3 id="lost">为什么手机和电脑的库存不一致？</h3>
+      <p>先切回页面等待自动同步或手动刷新，再核对手机地址是否对应当前这台电脑。桌面版和单独部署的 NAS 各自保存数据，不会自动互相同步。</p>
+      <h3 id="price">为什么开了新卷，在库数量没少？</h3>
+      <p>拆封只改变状态。等到整卷用完，再点「耗尽 1 卷」，在库数量才会减一。</p>
+      <h3 id="no-ai">为什么能看到 AI 示例，却找不到接入开关？</h3>
+      <p>示例只用模拟数据。请在已安装完整桌面包的电脑上从本机打开设置，检查是否使用了局域网地址，或是否缺少随包的助手工具和技能文件。</p>
+      <p>还有疑问？可以在 <a href="https://github.com/Jolly-J/FilamentVault/issues" target="_blank" rel="noopener">GitHub 反馈</a>。请写明版本、系统和复现步骤，截图前先遮住私人信息。</p>
+    </section>
+    <a class="inline" href="#start">[i:ArrowUp] 回到快速上手</a>
+  </article>
+</main>
+<!--footer-->
+</body>
+</html>

@@ -1,0 +1,207 @@
+name: Deploy Website
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: 要同步到官网的正式版 Release 标签（例如 v0.4.0）
+        required: false
+        type: string
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 要同步到官网的正式版标签（留空则自动使用最新正式版）
+        required: false
+        type: string
+  push:
+    branches:
+      - main
+    paths:
+      - "website/**"
+      - ".github/workflows/deploy-website.yml"
+
+concurrency:
+  group: deploy-website
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: 构建并同步官网至阿里云
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SITE_URL: https://3d.charfloat.online
+      INPUT_TAG: ${{ inputs.tag }}
+      WEBSITE_SSH_HOST: ${{ secrets.WEBSITE_SSH_HOST }}
+      WEBSITE_SSH_PORT: ${{ secrets.WEBSITE_SSH_PORT }}
+      WEBSITE_SSH_USER: ${{ secrets.WEBSITE_SSH_USER }}
+      WEBSITE_SSH_DIR: ${{ secrets.WEBSITE_SSH_DIR }}
+      WEBSITE_SSH_KEY: ${{ secrets.WEBSITE_SSH_KEY }}
+      WEBSITE_SSH_HOST_KEY: ${{ secrets.WEBSITE_SSH_HOST_KEY }}
+    steps:
+      - name: 校验部署 Secrets 配置
+        run: |
+          missing=""
+          for name in WEBSITE_SSH_HOST WEBSITE_SSH_USER WEBSITE_SSH_DIR WEBSITE_SSH_KEY WEBSITE_SSH_HOST_KEY; do
+            if [ -z "${!name}" ]; then
+              missing="$missing $name"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::缺少必填的官网部署 Secrets:$missing，请在仓库 Settings -> Secrets and variables -> Actions 中配置。"
+            exit 1
+          fi
+          echo "SSH_PORT=${WEBSITE_SSH_PORT:-22}" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 安装官网构建依赖（Lucide / React）
+        run: pnpm --dir frontend install --frozen-lockfile
+
+      - name: 确定目标正式版标签
+        run: |
+          TAG="$(printf '%s' "${INPUT_TAG:-}" | xargs)"
+          if [ -z "$TAG" ]; then
+            TAG="$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName')"
+          fi
+          if [ -z "$TAG" ] || [ "${TAG#v}" = "$TAG" ]; then
+            echo "::error::未找到有效的正式版 Release 标签（当前值：$TAG）"
+            exit 1
+          fi
+          case "$TAG" in
+            *-*)
+              echo "::error::拒绝将预发布版本推送到正式官网：$TAG"
+              exit 1
+              ;;
+          esac
+          VER="${TAG#v}"
+          echo "TARGET_TAG=$TAG" >> "$GITHUB_ENV"
+          echo "TARGET_VER=$VER" >> "$GITHUB_ENV"
+          echo "目标正式版：$TAG（版本号 $VER）"
+
+      - name: 下载 Release 发行包与校验文件
+        run: |
+          mkdir -p release-assets
+          gh release download "$TARGET_TAG" \
+            --dir release-assets \
+            --pattern "FilamentVault-${TARGET_VER}-win-x64-installer.zip" \
+            --pattern "FilamentVault-${TARGET_VER}-mac-arm64.dmg" \
+            --pattern "SHA256SUMS.txt"
+          for f in \
+            "release-assets/FilamentVault-${TARGET_VER}-win-x64-installer.zip" \
+            "release-assets/FilamentVault-${TARGET_VER}-mac-arm64.dmg" \
+            "release-assets/SHA256SUMS.txt"; do
+            if [ ! -f "$f" ]; then
+              echo "::error::Release $TARGET_TAG 缺少必要文件：$f"
+              exit 1
+            fi
+          done
+          ls -lh release-assets
+
+      - name: 构建静态官网并核验产物
+        run: |
+          WEBSITE_VERSION="$TARGET_VER" \
+          WEBSITE_RELEASE_DIR="$PWD/release-assets" \
+          WEBSITE_KEEP_VIDEO=1 \
+          WEBSITE_REQUIRE_PACKAGES=1 \
+          node website/build.mjs
+
+          test -f deploy/dist/website/index.html
+          test -f deploy/dist/website/manual/index.html
+          grep -q "v${TARGET_VER}" deploy/dist/website/index.html
+          grep -q "v${TARGET_VER}" deploy/dist/website/manual/index.html
+          test -f "deploy/dist/website/release/${TARGET_VER}/win/FilamentVault-${TARGET_VER}-win-x64-installer.zip"
+          test -f "deploy/dist/website/release/${TARGET_VER}/mac/FilamentVault-${TARGET_VER}-mac-arm64.dmg"
+          echo "本地产物校验通过：v${TARGET_VER}"
+
+      - name: 配置 SSH 连接
+        run: |
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$WEBSITE_SSH_KEY" > "$HOME/.ssh/deploy_key"
+          chmod 600 "$HOME/.ssh/deploy_key"
+          printf '%s\n' "$WEBSITE_SSH_HOST_KEY" > "$HOME/.ssh/known_hosts"
+          chmod 644 "$HOME/.ssh/known_hosts"
+
+      - name: 流式上传并安全覆盖服务器站点目录
+        run: |
+          SSH_OPTS="-i $HOME/.ssh/deploy_key -p $SSH_PORT -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=15"
+          STAGE_DIR="/tmp/filament-website-stage-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          echo "创建远端暂存目录并上传产物..."
+          ssh $SSH_OPTS "${WEBSITE_SSH_USER}@${WEBSITE_SSH_HOST}" "rm -rf '$STAGE_DIR' && mkdir -p '$STAGE_DIR'"
+          tar -C deploy/dist/website -cf - . | ssh $SSH_OPTS "${WEBSITE_SSH_USER}@${WEBSITE_SSH_HOST}" "tar -C '$STAGE_DIR' -xf -"
+
+          echo "在远端校验并安全切换..."
+          ssh $SSH_OPTS "${WEBSITE_SSH_USER}@${WEBSITE_SSH_HOST}" bash -s -- "$STAGE_DIR" "$WEBSITE_SSH_DIR" "$TARGET_VER" <<'EOF'
+          set -euo pipefail
+          STAGE="$1"
+          SITE_DIR="$2"
+          VER="$3"
+          trap 'rm -rf "$STAGE"' EXIT
+
+          # 先校验上传完整，避免中途中断把站点写残。
+          test -f "$STAGE/index.html"
+          test -f "$STAGE/manual/index.html"
+          test -f "$STAGE/release/$VER/win/FilamentVault-${VER}-win-x64-installer.zip"
+          test -f "$STAGE/release/$VER/mac/FilamentVault-${VER}-mac-arm64.dmg"
+
+          mkdir -p "$SITE_DIR/manual" "$SITE_DIR/media" "$SITE_DIR/release"
+
+          # 先落盘新版本安装包目录，再切换网页入口，保证用户点击下载时文件已就绪。
+          rm -rf "$SITE_DIR/release/$VER"
+          mv "$STAGE/release/$VER" "$SITE_DIR/release/$VER"
+
+          # 仅覆盖顶层静态文件，保留宝塔/SSL 的 .htaccess、.user.ini、.well-known 与 404.html。
+          find "$STAGE" -maxdepth 1 -type f -exec cp -f {} "$SITE_DIR/" \;
+
+          # 覆盖手册与构建出的图片资源，保留线上既有的 demo.mp4 / portrait.mp4 / demo.vtt。
+          cp -f "$STAGE"/manual/* "$SITE_DIR/manual/"
+          cp -f "$STAGE"/media/* "$SITE_DIR/media/"
+
+          # 确保新写入文件对 Nginx 可读。
+          find "$STAGE" -maxdepth 1 -type f -printf '%f\n' | while IFS= read -r f; do
+            chmod a+r "$SITE_DIR/$f"
+          done
+          chmod -R a+rX "$SITE_DIR/manual" "$SITE_DIR/media" "$SITE_DIR/release/$VER"
+
+          # 全部切换成功后，清理历史版本安装包目录。
+          for entry in "$SITE_DIR/release"/*; do
+            [ -e "$entry" ] || continue
+            base="$(basename "$entry")"
+            if [ "$base" != "$VER" ]; then
+              echo "清理旧版本目录：$base"
+              rm -rf "$entry"
+            fi
+          done
+
+          echo "远端站点已更新为 v${VER}"
+          ls -la "$SITE_DIR/release"
+          EOF
+
+      - name: 线上冒烟验证
+        run: |
+          echo "==> 校验首页版本"
+          curl -fsS "$SITE_URL/" | grep -q "v${TARGET_VER}"
+          echo "==> 校验手册版本"
+          curl -fsS "$SITE_URL/manual/" | grep -q "v${TARGET_VER}"
+          echo "==> 校验 Windows 安装包"
+          curl -fsSI "$SITE_URL/release/${TARGET_VER}/win/FilamentVault-${TARGET_VER}-win-x64-installer.zip" | head -n 5
+          echo "==> 校验 macOS 安装包"
+          curl -fsSI "$SITE_URL/release/${TARGET_VER}/mac/FilamentVault-${TARGET_VER}-mac-arm64.dmg" | head -n 5
+          echo "==> 校验线上演示视频"
+          curl -fsSI "$SITE_URL/media/demo.mp4" | head -n 5
+          echo "线上验证全部通过：v${TARGET_VER}"
+
+      - name: 清理临时 SSH 密钥
+        if: always()
+        run: rm -f "$HOME/.ssh/deploy_key" "$HOME/.ssh/known_hosts"

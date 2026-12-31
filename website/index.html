@@ -1,0 +1,309 @@
+<!doctype html>
+<!-- 耗材库官网首页：瑞士网格 × 新粗野波普平面风格，复刻终末地三套过场动画 UI。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>耗材库 FilamentVault · 3D 打印线材与五金配件管理</title>
+  <meta name="description" content="免费开源的 3D 打印耗材与五金配件管理工具。按色卡找线材，按规格领螺丝，查成交价、手机扫码、AI 截图录单。支持 Windows、Apple 芯片 Mac 和 Docker。">
+  <link rel="canonical" href="{{site}}/"><link rel="icon" href="/media/logo.png">
+  <meta property="og:title" content="耗材库 FilamentVault · 3D 打印线材与五金配件管理">
+  <meta property="og:image" content="{{site}}/media/deskAll.webp">
+  <link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/navbar.css"><link rel="stylesheet" href="/hero.css"><link rel="stylesheet" href="/home.css"><link rel="stylesheet" href="/motion.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"耗材库 FilamentVault","url":"{{site}}/","softwareVersion":"{{version}}","operatingSystem":"Windows, macOS","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":0,"priceCurrency":"CNY"}}</script>
+  <script src="/common.js" defer></script><script src="/home.js" defer></script>
+</head>
+<body class="home">
+<!-- 过场 1：丰富版终末地精密工程开屏（黑白灰 + 荧光黄工业色块，遮屏瞬间隐藏底板零闪动） -->
+<div id="ef-intro" role="presentation" aria-hidden="true">
+  <div class="i-stage">
+    <div class="i-axis-x"></div>
+    <div class="i-axis-y"></div>
+    <div class="i-ring"></div>
+    <div class="i-floor"></div>
+    <div class="i-poster">
+      <div class="i-top-hatch"><b>SYS // FV-03</b><span>2,728 COLORS · SQLITE</span></div>
+      <div class="i-arrow-bar"><span>LOADING</span><em>&gt;&gt;&gt;</em></div>
+      <div class="i-center">
+        <div class="i-badge">
+          <div class="i-word">FILAMENT<br><small>VAULT</small></div>
+          <img src="/media/logo.png" alt="">
+        </div>
+        <div class="i-meta">LOCAL-FIRST <b>// INIT</b></div>
+        <div class="i-progress"></div>
+      </div>
+      <div class="i-plus-box">+</div>
+      <div class="i-rail"></div>
+      <div class="i-plate"><span>MODULE // DESK &amp; LAN</span><strong>READY TO LAUNCH</strong><div class="i-bars"><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+  <div class="i-curtain"></div>
+  <span class="i-skip">点击跳过 · SKIP</span>
+</div>
+<!--nav-->
+<main>
+  <!-- 首屏 -->
+  <section class="hero" aria-labelledby="headline">
+    <div class="hero-wm" aria-hidden="true">FILAMENT</div>
+    <div class="wrap">
+      <div class="intro">
+        <div class="eyebrow-row">
+          <div class="eyebrow"><span class="tag-ver">v{{version}}</span><span>LOCAL-FIRST · MIT</span></div>
+          <button type="button" class="replay-btn" id="replay-intro">[i:RotateCcw] 重播开场过场</button>
+        </div>
+        <h1 id="headline">打印 8 小时，别再等一颗螺丝 3 天<br><em>线材与五金，开打前一次查清</em></h1>
+        <p class="lead">按色卡找同款线材，按规格领 M3 螺丝，补货前查历史成交价。<br>免费开源，数据存本机，不用称重也不用注册。</p>
+        <ul class="badges"><li>按卷记不称重</li><li>线材 + 五金同库</li><li>零云端本地存</li><li>手机局域网扫码</li></ul>
+        <div class="actions">
+          <div class="picker">
+            <a class="btn" href="#download" data-get>[i:Download] 免费下载电脑版</a>
+            <button class="btn" id="platform-toggle" aria-label="选择系统版本" aria-controls="platform-menu" aria-expanded="false">[i:ChevronDown]</button>
+            <div id="platform-menu" hidden>
+              <button data-get="win">[i:Monitor] Windows 版 <small>x64</small></button>
+              <button data-get="mac">[i:Laptop] macOS 版 <small>Apple 芯片</small></button>
+              <a href="/manual/#docker">[i:Server] Docker / NAS <small>部署指南</small></a>
+            </div>
+          </div>
+          <a class="btn outline" href="https://github.com/Jolly-J/FilamentVault" target="_blank" rel="noopener">[i:Github] GitHub 开源地址</a>
+        </div>
+      </div>
+      <div class="showcase">
+        <div class="frame-meta">
+          <span><strong>VIEW // 00</strong> 真实桌面与移动界面</span>
+          <span class="desk-only">DEMO DATASET · 96 卷 / 48 色 / 15 项五金</span>
+        </div>
+        <div class="devices">
+          <button class="interface" data-zoom aria-label="放大耗材库界面">
+            <picture>
+              <source media="(max-width:620px)" srcset="/media/mobileAll.webp" width="389" height="800">
+              <img src="/media/deskAll.webp" alt="耗材库真实界面，按颜色展示线材、卷数和拆封状态" fetchpriority="high" width="800" height="489">
+            </picture>
+          </button>
+          <button class="companion" data-zoom aria-label="放大手机端库存界面">
+            <img src="/media/mobileAll.webp" width="389" height="800" alt="同一份线材库存的手机端色卡">
+          </button>
+        </div>
+        <!--video--><button class="watch" id="watch">[i:CirclePlay] 观看 90 秒演示</button><!--endvideo-->
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 色硬边色带 + 6 大官方品牌色库 -->
+  <section class="brands-band" aria-label="内置品牌色库">
+    <div class="swatch-bar" aria-hidden="true">
+      <span style="background:#dc444f"></span><span style="background:#ec7828"></span><span style="background:#ebc944"></span><span style="background:#41c58d"></span>
+      <span style="background:#2650ad"></span><span style="background:#1c74d9"></span><span style="background:#8a5cd3"></span><span style="background:#e0ddd0"></span>
+      <span style="background:#202328"></span><span style="background:#b85842"></span><span style="background:#009999"></span><span style="background:#e594b0"></span>
+    </div>
+    <div class="wrap brands">
+      <div class="brands-label"><strong>2,728 COLORS</strong><span>内置 6 大品牌官方色库</span></div>
+      <div class="logos">
+        <span><img src="/media/bambulab.svg" alt="">Bambu Lab</span>
+        <span><img src="/media/polymaker.svg" alt="">Polymaker</span>
+        <span><img src="/media/esun.png" alt="">eSUN</span>
+        <span><img src="/media/sunlu.png" alt="">SUNLU</span>
+        <span><img src="/media/r3d.png" alt="">R3D</span>
+        <span><img src="/media/tinmorry.png" alt="">TINMORRY</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心五场景动态展示台（复刻视频 1 的 9–11s 刷卡 + 18–21s 圆环像素解码） -->
+  <section id="hub" class="section section-bg">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="kicker">01 // FEATURE HUB · 切换体验过场</span>
+        <h2>切换功能模块，查看你的桌面库存。</h2>
+        <p>线材色卡、五金螺丝矩阵、手机扫码、消费统计与 AI 截图录单——每一项都为省事而生。</p>
+      </div>
+      <div class="hub" data-reveal>
+        <div class="hub-menu" role="tablist" aria-label="核心功能切换">
+          <button class="hub-tab ef-slash-card" role="tab" aria-selected="true" data-scene="filament" data-word="FILAMENT">
+            <span class="tab-meta"><span>01 // SWATCH</span><span class="tab-badge">SELECTED</span></span>
+            <strong>线材色卡找同款</strong><span class="tab-sub">2,728 色官方库，按卷不称重</span>
+          </button>
+          <button class="hub-tab ef-slash-card" role="tab" aria-selected="false" data-scene="hardware" data-word="HARDWARE">
+            <span class="tab-meta"><span>02 // MATRIX</span><span class="tab-badge">SELECTED</span></span>
+            <strong>五金配件按颗领</strong><span class="tab-sub">M3 螺丝整盒入，定位到 A1 盒</span>
+          </button>
+          <button class="hub-tab ef-slash-card" role="tab" aria-selected="false" data-scene="mobile" data-word="LAN SYNC">
+            <span class="tab-meta"><span>03 // MOBILE</span><span class="tab-badge">SELECTED</span></span>
+            <strong>手机扫码随手改</strong><span class="tab-sub">同 Wi-Fi 打开同一份库存</span>
+          </button>
+          <button class="hub-tab ef-slash-card" role="tab" aria-selected="false" data-scene="stats" data-word="COST LOG">
+            <span class="tab-meta"><span>04 // STATS</span><span class="tab-badge">SELECTED</span></span>
+            <strong>历史成交与花费</strong><span class="tab-sub">线材配件分开算，补货查单价</span>
+          </button>
+          <button class="hub-tab ef-slash-card" role="tab" aria-selected="false" data-scene="ai" data-word="AI ORDER">
+            <span class="tab-meta"><span>05 // COPILOT</span><span class="tab-badge">SELECTED</span></span>
+            <strong>AI 截图拆 12 单</strong><span class="tab-sub">外部助手分类核对，打印查缺件</span>
+          </button>
+        </div>
+
+        <div class="hub-stage">
+          <!-- 过场 3：三拍折线色带 + 大字擦除定格 + 细圆环 + 8x3 像素解码 -->
+          <div class="ef-stage-fx" id="stage-fx" aria-hidden="true">
+            <div class="fx-backdrop"></div>
+            <div class="fx-chevrons"><i></i><i></i><i></i></div>
+            <div class="fx-ring"></div>
+            <div class="fx-title-box">
+              <div class="fx-word" id="fx-word">FILAMENT</div>
+              <div class="fx-sub" id="fx-sub">FILAMENT VAULT // MODULE 01</div>
+            </div>
+            <div class="fx-pixels" id="fx-pixels"></div>
+          </div>
+
+          <div class="stage-top">
+            <span class="stage-id"><b id="stage-code">01</b><span id="stage-label">FILAMENT SWATCHES</span></span>
+            <button type="button" class="stage-replay" id="replay-stage">[i:Sparkles] 重播转场</button>
+          </div>
+
+          <!-- 场景 1：线材色卡 -->
+          <div class="scene" data-panel="filament">
+            <div class="scene-media phones">
+              <button data-zoom aria-label="放大蓝色筛选截图"><img loading="lazy" src="/media/blue.webp" width="389" height="800" alt="筛选出六种蓝色线材"></button>
+              <button data-zoom aria-label="放大海蓝详情截图"><img loading="lazy" src="/media/detail.webp" width="389" height="800" alt="海蓝色号 11600，未拆和已拆各一卷"></button>
+            </div>
+            <div class="scene-info">
+              <h3>上次那抹蓝，还剩 2 卷。</h3>
+              <p>补打蓝色盖子不用翻三个收纳箱。先按色系筛，再核对材质、系列与色号，一眼锁定同款。</p>
+              <div class="points">
+                <div class="point"><strong>色卡保真，材质系列独立</strong><span><code>PLA</code> 与 <code>PLA Matte</code> 分开管，纯色块不加蒙版。</span></div>
+                <div class="point"><strong>按卷计数，不用电子秤</strong><span>拆封或用完点一次即可，不估算克重。</span></div>
+                <div class="point"><strong>自定义色卡可复用</strong><span>冷门品牌与自定颜色随时加入个人色库。</span></div>
+              </div>
+              <a class="inline" href="/manual/#filament">查看线材管理教程 [i:ArrowRight]</a>
+            </div>
+          </div>
+
+          <!-- 场景 2：五金配件矩阵 -->
+          <div class="scene scene-wide" data-panel="hardware" hidden>
+            <div class="scene-media desk">
+              <button data-zoom aria-label="放大五金配件矩阵"><img loading="lazy" src="/media/deskReady.webp" width="800" height="489" alt="M3×30 螺丝领用 4 颗后剩余 8 颗"></button>
+            </div>
+            <div class="scene-info">
+              <div class="scene-head-row">
+                <h3>差的那颗 M3×30，就在 A1 盒。</h3>
+                <a class="inline" href="/manual/#parts">查看配件整盒入库教程 [i:ArrowRight]</a>
+              </div>
+              <div class="points row-3">
+                <div class="point"><strong>整盒录入，实付只记一次</strong><span>一盒 10 种长度一次建好，无需拆单。</span></div>
+                <div class="point"><strong>规格矩阵，领用防出错</strong><span>选 <code>M3×30</code> 领 4 颗，确认前即预览剩 8 颗。</span></div>
+                <div class="point"><strong>低库存集中预警</strong><span>热端、轴承、磁铁快见底时提前补货。</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 场景 3：手机扫码 -->
+          <div class="scene" data-panel="mobile" hidden>
+            <div class="scene-media phones">
+              <button data-zoom aria-label="放大手机端色卡"><img loading="lazy" src="/media/mobileAll.webp" width="389" height="800" alt="手机端按颜色浏览库存"></button>
+              <button data-zoom aria-label="放大手机端领用"><img loading="lazy" src="/media/screw4.webp" width="389" height="800" alt="手机端选择螺丝规格和领用数量"></button>
+            </div>
+            <div class="scene-info">
+              <h3>换卷料，何必跑回电脑前？</h3>
+              <p>同一 Wi-Fi 下打开「设置 → 局域网访问」，手机扫码直接操作同一份库存，拿料拆封、领用螺丝就地完成。</p>
+              <div class="points">
+                <div class="point"><strong>零 App 安装</strong><span>手机浏览器扫码即开，桌面与手机实时同步。</span></div>
+                <div class="point"><strong>NAS 常开随时用</strong><span>不想让电脑常亮？Docker 部署到家庭 NAS。</span></div>
+              </div>
+              <a class="inline" href="/manual/#mobile">怎么用手机扫码？ [i:ArrowRight]</a>
+            </div>
+          </div>
+
+          <!-- 场景 4：消费统计 -->
+          <div class="scene scene-wide" data-panel="stats" hidden>
+            <div class="scene-media desk">
+              <button data-zoom aria-label="放大消费统计界面"><img loading="lazy" src="/media/deskStats.webp" width="800" height="489" alt="按色系和材质盘点库存与采购花费"></button>
+            </div>
+            <div class="scene-info">
+              <div class="scene-head-row">
+                <h3>囤了多少料，花了多少钱？</h3>
+                <a class="inline" href="/manual/#spending">查看采购与统计口径 [i:ArrowRight]</a>
+              </div>
+              <div class="points row-3">
+                <div class="point"><strong>线材与配件分开汇总</strong><span>清楚看到每类花了多少，不混账。</span></div>
+                <div class="point"><strong>补货前查历史单价</strong><span>采购流水记录日期、渠道与实付价。</span></div>
+                <div class="point"><strong>缺价订单单独提示</strong><span>零元赠品照常记录，统计口径透明。</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 场景 5：AI 录单 -->
+          <div class="scene" data-panel="ai" hidden>
+            <div class="scene-media single-phone">
+              <button data-zoom aria-label="放大 AI 示例对话"><img loading="lazy" id="ai-img" src="/media/orderA.webp" width="389" height="800" alt="模拟订单整理成四条耗材明细"></button>
+            </div>
+            <div class="scene-info">
+              <h3>两张订单截图，拆出 12 条明细。</h3>
+              <p>发给已授权、支持看图的外部 AI 助手，12 卷线材、400 件配件自动分类核对，确认后再入库。</p>
+              <div class="ai-cases" aria-label="AI 示例对话">
+                <button type="button" aria-pressed="true" data-example="orderA">01 订单里的耗材</button>
+                <button type="button" aria-pressed="false" data-example="orderB">02 订单里的配件</button>
+                <button type="button" aria-pressed="false" data-example="bom">03 打印前查缺件</button>
+                <button type="button" aria-pressed="false" data-example="use">04 用完记领用</button>
+              </div>
+              <a class="inline" href="/manual/#ai">如何安全接入外部助手 [i:ArrowRight]</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 特性规格（复刻武陵白卡 + 左下 45° 斜切装饰角） -->
+  <section id="features" class="section section-white">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="kicker">02 // SYSTEM SPECS</span>
+        <h2>克制、本地、开箱即用。</h2>
+        <p>去掉繁琐的称重、注册与云端绑定，只保留 3D 打印玩家天天用得上的能力。</p>
+      </div>
+      <div class="bento">
+        <article class="spec-card" style="--corner:#14161a" data-reveal><div class="spec-top"><span class="spec-icon">[i:Scale]</span><span class="spec-id">SPEC.01</span></div><h3>按卷记，不称重</h3><p>不需要电子秤，也不必每次打印扣克数。库存只用整数卷数表达，维护零负担。</p></article>
+        <article class="spec-card" style="--corner:#ffe600;--delay:40ms" data-reveal><div class="spec-top"><span class="spec-icon">[i:Tag]</span><span class="spec-id">SPEC.02</span></div><h3>历史成交价可查</h3><p>记录每批次实付价、渠道与日期，零元赠品照常录入，大促补货不吃亏。</p></article>
+        <article class="spec-card" style="--corner:#14161a;--delay:80ms" data-reveal><div class="spec-top"><span class="spec-icon">[i:HardDrive]</span><span class="spec-id">SPEC.03</span></div><h3>数据完全本地</h3><p>桌面版保存于本机 SQLite，无需注册账号，支持导出 JSON 与升级前自动备份。</p></article>
+        <article class="spec-card" style="--corner:#ffe600" data-reveal><div class="spec-top"><span class="spec-icon">[i:Server]</span><span class="spec-id">SPEC.04</span></div><h3>Docker / NAS 部署</h3><p>提供标准 Compose 与极空间模板，电脑关机后手机和浏览器依然随时可用。</p></article>
+        <article class="spec-card" style="--corner:#14161a;--delay:40ms" data-reveal><div class="spec-top"><span class="spec-icon">[i:Palette]</span><span class="spec-id">SPEC.05</span></div><h3>透明与丝绸预览</h3><p>2,728 色库同步前可先看差异并保留本地修改，支持中英文与深浅色外观。</p></article>
+        <article class="spec-card" style="--corner:#ffe600;--delay:80ms" data-reveal><div class="spec-top"><span class="spec-icon">[i:ShieldCheck]</span><span class="spec-id">SPEC.06</span></div><h3>MIT 免费开源</h3><p>不接 AI 也能完整使用。AI 专用通道仅限本机授权，且严禁执行删除操作。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section section-bg">
+    <div class="wrap faq-grid">
+      <div data-reveal>
+        <span class="kicker">03 // FAQ</span>
+        <h2>常见问题</h2>
+        <p style="color:var(--sub);margin-top:12px;font-size:15px">完整步骤和排障说明都在用户手册里。</p>
+        <a class="inline" style="margin-top:16px" href="/manual/">打开用户手册 [i:ArrowRight]</a>
+      </div>
+      <div data-reveal>
+        <details open><summary>要注册账号或连接打印机吗？</summary><p>都不用。下载安装后就能手动管理库存，桌面版数据保存在本机。需要和手机共用时，再开启局域网访问。</p></details>
+        <details><summary>可以记录其他品牌和自定义颜色吗？</summary><p>可以。在「新增耗材」里切到「自定义耗材」，分别填写品牌、材质、系列和颜色。也可以把这张卡加入自己的色库。</p></details>
+        <details><summary>能估算还剩多少克吗？</summary><p>耗材库按整卷计数。未拆封和已拆封都计入库存，耗尽后仍保留采购记录。开打大件前请另外确认剩余重量。</p></details>
+        <details><summary>不使用 AI 也能管理库存吗？</summary><p>可以。线材、配件、采购和统计都能独立使用。AI 需要另行接入外部助手，助手的费用和数据处理方式取决于所选服务。</p></details>
+        <details><summary>可以在 NAS 上运行吗？</summary><p>可以通过 Docker 部署，家里的设备用浏览器访问。当前 NAS 版不支持桌面 AI 配对。<a class="inline" href="/manual/#docker">查看部署方法</a></p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 收尾下载区 -->
+  <section class="closing">
+    <div class="closing-wm" aria-hidden="true">READY</div>
+    <div class="wrap" data-reveal>
+      <span class="kicker">READY // v{{version}}</span>
+      <h2>就从打印机上那卷料开始。</h2>
+      <p>免费开源，库存留在自己的设备上。Windows、Apple 芯片 Mac 与 Docker / NAS 均已就绪。</p>
+      <div class="actions">
+        <a class="btn" href="#download" data-get>[i:Download] 免费下载电脑版</a>
+        <a class="btn dark-ghost" href="https://github.com/Jolly-J/FilamentVault" target="_blank" rel="noopener">[i:Github] GitHub 开源地址</a>
+        <a class="btn dark-ghost" href="/manual/">[i:BookOpen] 用户手册</a>
+      </div>
+    </div>
+  </section>
+</main>
+<!--video--><dialog id="movie" aria-label="耗材库 90 秒演示"><button class="close" data-close aria-label="关闭视频">[i:X]</button><video controls playsinline preload="none"><!--portrait--><source src="/media/demo.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="中文" src="/media/demo.vtt"></video></dialog><!--endvideo-->
+<!--footer-->
+</body>
+</html>

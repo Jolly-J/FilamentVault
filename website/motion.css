@@ -1,0 +1,340 @@
+/**
+ * 文件职责：终末地精密工业三套过场动画（丰富版零闪动开屏 / 45°斜切刷卡 / 三拍折线箭头+大字定格+像素解码）。
+ * 所属模块：website
+ * 依赖边界：纯 CSS 关键帧与状态类；仅使用黑白灰 + 荧光黄，prefers-reduced-motion 下完全降级。
+ */
+:root {
+  --mg-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --mg-hard: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* ---------- 过场 1：丰富版无缝工业开屏（~1.48s，零闪动） ---------- */
+#ef-intro { position: fixed; inset: 0; z-index: 99; background: transparent; overflow: hidden; cursor: pointer; }
+#ef-intro.is-done { display: none; }
+
+#ef-intro .i-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: #eceef2;
+  background-image:
+    linear-gradient(rgba(20, 22, 26, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 22, 26, .06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  /* 关键：在闸门幕布 100% 遮屏的 1.04s 瞬间隐藏底板，拉起时无缝露出主界面。 */
+  animation: i-stage-hide .01s linear 1.06s forwards;
+}
+#ef-intro .i-axis-x { position: absolute; left: 0; right: 0; top: 54%; height: 1px; background: rgba(20, 22, 26, .35); transform: scaleX(0); animation: i-scale-x .26s var(--mg-snap) forwards; }
+#ef-intro .i-axis-y { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(20, 22, 26, .2); transform: scaleY(0); animation: i-scale-y .26s var(--mg-snap) forwards; }
+#ef-intro .i-ring { position: absolute; left: 50%; top: 54%; width: 320px; height: 320px; border-radius: 50%; border: 1px solid rgba(20, 22, 26, .26); transform: translate(-50%, -50%) scale(.35); opacity: 0; animation: i-ring-in .62s var(--mg-snap) .08s forwards; }
+#ef-intro .i-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 18vh; background: repeating-linear-gradient(-45deg, rgba(20, 22, 26, .06) 0 1px, transparent 1px 10px); border-top: 1px solid rgba(20, 22, 26, .16); }
+
+/* 居中海报框架：承载全部黑白灰 + 荧光黄工业色块与 UI 铭牌 */
+#ef-intro .i-poster { position: relative; width: min(740px, 92vw); aspect-ratio: 16 / 9; display: grid; place-items: center; }
+
+/* 左上：45° 细斜纹块 + 坐标数据铭牌 */
+#ef-intro .i-top-hatch {
+  position: absolute;
+  left: 0;
+  top: 4%;
+  width: 28%;
+  height: 26%;
+  border: 1px solid rgba(20, 22, 26, .28);
+  background: repeating-linear-gradient(-45deg, rgba(20, 22, 26, .12) 0 2px, transparent 2px 8px);
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: clamp(9.5px, 1.3vw, 11.5px);
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  animation: i-snap-in .22s var(--mg-snap) .14s forwards;
+}
+#ef-intro .i-top-hatch b { display: inline-block; width: fit-content; background: var(--ink); color: var(--yellow); padding: 1px 6px; font-size: 10px; }
+
+/* 右上：荧光黄宽条 + 纯黑连续粗箭头 >>> 从左向右刷出 */
+#ef-intro .i-arrow-bar {
+  position: absolute;
+  right: 0;
+  top: 6%;
+  width: 48%;
+  height: 15%;
+  background: var(--yellow);
+  border: 1px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-family: var(--mono);
+  font-weight: 900;
+  color: var(--ink);
+  clip-path: inset(0 100% 0 0);
+  animation: i-wipe-l .32s var(--mg-snap) .22s forwards;
+}
+#ef-intro .i-arrow-bar span { font-size: clamp(10px, 1.3vw, 12px); letter-spacing: .12em; }
+#ef-intro .i-arrow-bar em { font-style: normal; font-size: clamp(20px, 3.8vw, 34px); letter-spacing: -4px; line-height: 1; }
+
+/* 中心：双层工业框 Logo + 左侧双行标题 + 刻度进度轨 */
+#ef-intro .i-center { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+#ef-intro .i-badge {
+  position: relative;
+  width: clamp(82px, 13vw, 108px);
+  aspect-ratio: 1;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  outline: 4px solid rgba(20, 22, 26, .08);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 -5px 0 var(--yellow);
+  animation: i-badge-pop .28s var(--mg-snap) .04s both;
+}
+#ef-intro .i-badge img { width: 64%; height: 64%; object-fit: contain; }
+#ef-intro .i-word {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--mono);
+  font-size: clamp(13px, 2vw, 19px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: .04em;
+  text-align: right;
+  color: var(--ink);
+  white-space: nowrap;
+  opacity: 0;
+  animation: i-fade-in .24s var(--mg-snap) .16s forwards;
+}
+#ef-intro .i-word small { display: inline-block; margin-top: 3px; padding: 1px 5px; background: var(--dark); color: var(--yellow); font-size: .7em; }
+#ef-intro .i-meta { font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--ink); opacity: 0; animation: i-fade-up .24s var(--mg-snap) .22s forwards; }
+#ef-intro .i-meta b { color: var(--ink); background: var(--yellow); padding: 1px 6px; margin-left: 2px; }
+#ef-intro .i-progress { width: 196px; height: 3px; background: rgba(20, 22, 26, .15); position: relative; overflow: hidden; }
+#ef-intro .i-progress::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(0); animation: i-scale-x .62s var(--mg-snap) .06s forwards; }
+
+/* 左下：深炭黑方块 + 荧光黄旋转 +/× + 精密滑轨 */
+#ef-intro .i-plus-box {
+  position: absolute;
+  left: 0;
+  bottom: 8%;
+  width: clamp(46px, 7.5vw, 62px);
+  aspect-ratio: 1;
+  background: var(--dark);
+  color: var(--yellow);
+  display: grid;
+  place-items: center;
+  font-size: clamp(26px, 4.4vw, 38px);
+  font-weight: 700;
+  line-height: 1;
+  transform: scale(0);
+  animation: i-pop .22s var(--mg-snap) .26s forwards, i-spin-cross .46s var(--mg-snap) .36s forwards;
+}
+#ef-intro .i-rail {
+  position: absolute;
+  left: 12%;
+  bottom: 13%;
+  width: 46%;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: i-scale-x .26s var(--mg-snap) .30s forwards;
+}
+#ef-intro .i-rail::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -5px;
+  width: 12px;
+  height: 12px;
+  background: var(--yellow);
+  border: 1.5px solid var(--ink);
+  animation: i-rail-dot .42s var(--mg-snap) .34s forwards;
+}
+
+/* 右下：深炭黑工业铭牌 + 4 格条形色块 */
+#ef-intro .i-plate {
+  position: absolute;
+  right: 0;
+  bottom: 6%;
+  width: 26%;
+  height: 36%;
+  background-color: var(--dark);
+  background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 8px);
+  border-top: 3px solid var(--yellow);
+  color: #f1f2f5;
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: clamp(9.5px, 1.25vw, 11px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  animation: i-scale-y .26s var(--mg-snap) .28s forwards;
+}
+#ef-intro .i-bars { display: flex; gap: 4px; height: 8px; }
+#ef-intro .i-bars i { flex: 1; background: #3b404c; display: block; }
+#ef-intro .i-bars i:first-child { background: var(--yellow); }
+#ef-intro .i-bars i:nth-child(2) { background: #e6e8ee; }
+
+/* 深炭黑工业闸门幕布 */
+#ef-intro .i-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background-color: var(--dark);
+  background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 12px);
+  border-bottom: 4px solid var(--yellow);
+  transform: translateY(102%);
+  animation: i-curtain-pass .62s var(--mg-hard) .84s forwards;
+}
+#ef-intro .i-skip {
+  position: absolute;
+  bottom: 18px;
+  right: 20px;
+  z-index: 6;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  padding: 4px 9px;
+  background: rgba(255, 255, 255, .9);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  animation: i-stage-hide .01s linear .96s forwards;
+}
+
+@keyframes i-scale-x { to { transform: scaleX(1); } }
+@keyframes i-scale-y { to { transform: scaleY(1); } }
+@keyframes i-wipe-l { to { clip-path: inset(0 0 0 0); } }
+@keyframes i-pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes i-badge-pop { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: scale(1); } }
+@keyframes i-fade-in { to { opacity: 1; } }
+@keyframes i-fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes i-snap-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes i-spin-cross { 0% { transform: rotate(0deg); } 50% { transform: rotate(45deg); } 100% { transform: rotate(90deg); } }
+@keyframes i-rail-dot { from { left: 0; } to { left: calc(100% - 12px); } }
+@keyframes i-ring-in { 0% { transform: translate(-50%, -50%) scale(.35); opacity: 0; } 45% { opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.75); opacity: 0; } }
+@keyframes i-stage-hide { to { opacity: 0; visibility: hidden; } }
+@keyframes i-curtain-pass { 0% { transform: translateY(102%); } 32% { transform: translateY(0%); } 46% { transform: translateY(0%); } 100% { transform: translateY(-102%); } }
+
+/* ---------- 过场 2：45° 荧光黄斜切刷卡（复刻视频 1 · 9–11s） ---------- */
+.ef-slash-card { position: relative; overflow: hidden; }
+.ef-slash-card::after { content: ""; position: absolute; inset: -12% -45%; width: 52%; background: var(--yellow); transform: translateX(-160%) skewX(-28deg); pointer-events: none; z-index: 4; }
+.ef-slash-card.is-slashing::after { animation: ef-slash-sweep .36s var(--mg-snap) forwards; }
+@keyframes ef-slash-sweep { 0% { transform: translateX(-120%) skewX(-28deg); } 100% { transform: translateX(310%) skewX(-28deg); } }
+
+/* ---------- 过场 3：三拍折线色带 + 大字擦除定格 + 像素解码（~980ms） ---------- */
+.ef-stage-fx { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; opacity: 0; }
+.ef-stage-fx.is-playing { opacity: 1; }
+
+.ef-stage-fx .fx-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--fx-bg, var(--dark));
+  background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .07) 0 1px, transparent 1px 12px);
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+}
+/* 3 条错拍 45° 折线大箭头色带（还原视频 2「方兴」三拍切入） */
+.ef-stage-fx .fx-chevrons { position: absolute; inset: 0; overflow: hidden; }
+.ef-stage-fx .fx-chevrons i {
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  width: 32%;
+  background: var(--yellow);
+  opacity: .26;
+  clip-path: polygon(0 0, 52% 0, 100% 50%, 52% 100%, 0 100%, 48% 50%);
+  transform: translateX(-140%);
+}
+.ef-stage-fx .fx-chevrons i:nth-child(2) { width: 22%; background: #ffffff; opacity: .18; }
+.ef-stage-fx .fx-chevrons i:nth-child(3) { width: 16%; background: var(--ink); opacity: .24; }
+
+.ef-stage-fx .fx-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 420px;
+  height: 420px;
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+.ef-stage-fx .fx-title-box {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 3;
+}
+.ef-stage-fx .fx-word {
+  font-family: var(--mono);
+  font-size: clamp(32px, 5vw, 66px);
+  font-weight: 900;
+  letter-spacing: .04em;
+  line-height: 1;
+  color: var(--fx-word-color, var(--yellow));
+  white-space: nowrap;
+  clip-path: inset(0 100% 0 0);
+}
+.ef-stage-fx .fx-sub {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  color: var(--fx-word-color, var(--yellow));
+  opacity: 0;
+}
+.ef-stage-fx .fx-pixels { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(3, 1fr); }
+.ef-stage-fx .fx-pixels span { opacity: 0; background: #1c1f25; }
+.ef-stage-fx .fx-pixels span:nth-child(4n) { background: #3b404c; }
+.ef-stage-fx .fx-pixels span:nth-child(7n+2) { background: var(--yellow); }
+
+.ef-stage-fx.is-playing .fx-backdrop { animation: fx-slash-pass .98s var(--mg-hard) forwards; }
+.ef-stage-fx.is-playing .fx-chevrons i:nth-child(1) { animation: fx-chev .82s var(--mg-snap) .04s forwards; }
+.ef-stage-fx.is-playing .fx-chevrons i:nth-child(2) { animation: fx-chev .82s var(--mg-snap) .11s forwards; }
+.ef-stage-fx.is-playing .fx-chevrons i:nth-child(3) { animation: fx-chev .82s var(--mg-snap) .18s forwards; }
+.ef-stage-fx.is-playing .fx-word { animation: fx-word-hold .96s var(--mg-snap) forwards; }
+.ef-stage-fx.is-playing .fx-sub { animation: fx-sub-hold .96s var(--mg-snap) forwards; }
+.ef-stage-fx.is-playing .fx-ring { animation: fx-ring-burst .48s var(--mg-snap) .54s forwards; }
+.ef-stage-fx.is-playing .fx-pixels span { animation: fx-pixel-blink .26s steps(1) var(--d, 560ms) forwards; }
+
+@keyframes fx-slash-pass {
+  0% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  22% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  66% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  100% { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); }
+}
+@keyframes fx-chev { 0% { transform: translateX(-140%); } 100% { transform: translateX(420%); } }
+@keyframes fx-word-hold {
+  0% { clip-path: inset(0 100% 0 0); opacity: 0; }
+  16% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  34% { clip-path: inset(0 0 0 0); opacity: 1; }
+  66% { clip-path: inset(0 0 0 0); opacity: 1; }
+  82% { clip-path: inset(0 0 0 100%); opacity: 0; }
+  100% { clip-path: inset(0 0 0 100%); opacity: 0; }
+}
+@keyframes fx-sub-hold {
+  0%, 26% { opacity: 0; transform: translateY(6px); }
+  38%, 64% { opacity: .9; transform: translateY(0); }
+  78%, 100% { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes fx-ring-burst { 0% { transform: translate(-50%, -50%) scale(.08); opacity: 1; } 75% { opacity: .85; } 100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; } }
+@keyframes fx-pixel-blink { 0% { opacity: .86; } 50% { opacity: .35; } 100% { opacity: 0; } }
+
+/* 滚动揭幕：仅在 JS 挂上 .ef-motion 后隐藏初始态。 */
+html.ef-motion [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .45s var(--mg-snap), transform .45s var(--mg-snap); transition-delay: var(--delay, 0ms); }
+html.ef-motion [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #ef-intro { display: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html.ef-motion [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
