@@ -24,10 +24,13 @@ function fetchText(rawUrl, { allowLocalHttp = false, redirects = 0 } = {}) {
   const parsed = validateRequestUrl(rawUrl, allowLocalHttp);
   const mod = parsed.protocol === 'https:' ? https : http;
   return new Promise((resolve, reject) => {
+    const acceptHeader = parsed.hostname === 'api.github.com'
+      ? 'application/vnd.github+json'
+      : 'application/json, text/plain, */*';
     const req = mod.get(parsed, {
       headers: {
         'User-Agent': 'FilamentVault-Desktop-Updater',
-        Accept: 'application/vnd.github+json',
+        Accept: acceptHeader,
       },
       timeout: REQUEST_TIMEOUT_MS,
     }, (res) => {

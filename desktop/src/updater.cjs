@@ -15,14 +15,33 @@ const {
 const { prepareMacUpdate, spawnMacApplyScript, spawnWinApplyScript } = require('./updater-apply.cjs');
 const { fetchText, downloadFile } = require('./updater-http.cjs');
 
+const DEFAULT_MANIFEST_URL = 'https://github.com/Jolly-J/FilamentVault/releases/latest/download/latest-release.json';
 const DEFAULT_API_URL = 'https://api.github.com/repos/Jolly-J/FilamentVault/releases/latest';
 const DEFAULT_RELEASE_PAGE = 'https://github.com/Jolly-J/FilamentVault/releases/latest';
 const SILENT_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
+/** 按顺序拉取更新元数据：优先静态直链避开匿名 API 限流，失败时自动降级到 GitHub REST API。 */
+async function fetchReleaseMetadata(urls, allowLocalHttp) {
+  let lastErr;
+  for (const url of urls) {
+    try {
+      const text = await fetchText(url, { allowLocalHttp });
+      return JSON.parse(text);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error('检查更新失败，请稍后重试');
+}
+
 /** 创建绑定当前 Electron 应用实例的自更新控制器。 */
 function createAppUpdater({ app, onStateChange, beforeQuit, execPath = process.execPath }) {
-  const apiUrl = process.env.FV_UPDATE_API_URL || DEFAULT_API_URL;
-  const allowLocalHttp = Boolean(process.env.FV_UPDATE_API_URL);
+  const customApiUrl = process.env.FV_UPDATE_API_URL;
+  const fallbackUrls = process.env.FV_UPDATE_FALLBACK_URL ? [process.env.FV_UPDATE_FALLBACK_URL] : [];
+  const metadataUrls = customApiUrl
+    ? [customApiUrl, ...fallbackUrls]
+    : [DEFAULT_MANIFEST_URL, DEFAULT_API_URL];
+  const allowLocalHttp = Boolean(customApiUrl);
   const currentVersion = app.getVersion();
   const updatesRoot = path.join(app.getPath('userData'), 'updates');
   const checkStateFile = path.join(updatesRoot, 'check-state.json');
@@ -85,8 +104,7 @@ function createAppUpdater({ app, onStateChange, beforeQuit, execPath = process.e
 
     if (!silent) emit({ status: 'checking', error: '' });
     try {
-      const text = await fetchText(apiUrl, { allowLocalHttp });
-      const data = JSON.parse(text);
+      const data = await fetchReleaseMetadata(metadataUrls, allowLocalHttp);
       const tag = String(data.tag_name || '').trim();
       const cmp = compareSemver(tag, currentVersion);
       if (cmp === null) throw new Error(`无效的远程版本号：${tag || '空'}`);

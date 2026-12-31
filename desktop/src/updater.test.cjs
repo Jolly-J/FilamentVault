@@ -187,3 +187,53 @@ test('createAppUpdater 对接 mock Release 校验 SHA-256 篡改失败', async (
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('createAppUpdater 主静态清单失败时自动回退备用 API', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fv-fallback-test-'));
+  const server = http.createServer((req, res) => {
+    if (req.url === '/manifest.json') {
+      res.writeHead(404);
+      res.end('not found');
+      return;
+    }
+    if (req.url === '/api-latest') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({
+        tag_name: 'v0.4.2',
+        published_at: '2027-01-01T00:00:00Z',
+        html_url: 'https://github.com/Jolly-J/FilamentVault/releases/tag/v0.4.2',
+        body: 'fallback ok',
+        assets: [],
+      }));
+      return;
+    }
+    res.writeHead(404);
+    res.end();
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const port = server.address().port;
+  const origApi = process.env.FV_UPDATE_API_URL;
+  const origFallback = process.env.FV_UPDATE_FALLBACK_URL;
+  process.env.FV_UPDATE_API_URL = `http://127.0.0.1:${port}/manifest.json`;
+  process.env.FV_UPDATE_FALLBACK_URL = `http://127.0.0.1:${port}/api-latest`;
+
+  try {
+    const updater = createAppUpdater({
+      app: { getVersion: () => '0.4.0', getPath: () => tmpDir, isPackaged: true, exit: () => {} },
+      onStateChange: () => {},
+      beforeQuit: async () => {},
+    });
+    const checked = await updater.check({ silent: false });
+    assert.equal(checked.status, 'available');
+    assert.equal(checked.latestVersion, '0.4.2');
+    assert.equal(checked.releaseNotes, 'fallback ok');
+  } finally {
+    if (origApi === undefined) delete process.env.FV_UPDATE_API_URL;
+    else process.env.FV_UPDATE_API_URL = origApi;
+    if (origFallback === undefined) delete process.env.FV_UPDATE_FALLBACK_URL;
+    else process.env.FV_UPDATE_FALLBACK_URL = origFallback;
+    server.close();
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

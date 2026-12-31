@@ -120,7 +120,9 @@ jobs:
           path: release-assets
           merge-multiple: true
 
-      - name: 汇总并合并 SHA256SUMS.txt
+      - name: 汇总并合并 SHA256SUMS.txt 与静态更新清单
+        env:
+          TAG_NAME: ${{ github.ref_name }}
         run: |
           cd release-assets
           # upload-artifact 会保留 v*/ 子目录层级，这里先将所有资产平铺到当前目录
@@ -128,10 +130,30 @@ jobs:
           find . -mindepth 1 -type d -empty -delete
           cat SHA256SUMS-*.txt | sort -k2 > SHA256SUMS.txt
           rm -f SHA256SUMS-*.txt
+          node -e '
+            const fs = require("node:fs");
+            const tag = process.env.TAG_NAME;
+            const repo = "https://github.com/Jolly-J/FilamentVault";
+            const files = fs.readdirSync(".").filter((n) => n !== "latest-release.json" && fs.statSync(n).isFile()).sort();
+            const manifest = {
+              tag_name: tag,
+              published_at: new Date().toISOString(),
+              html_url: `${repo}/releases/tag/${tag}`,
+              body: "",
+              assets: files.map((name) => ({
+                name,
+                size: fs.statSync(name).size,
+                browser_download_url: `${repo}/releases/download/${tag}/${name}`,
+              })),
+            };
+            fs.writeFileSync("latest-release.json", JSON.stringify(manifest, null, 2) + "\n", "utf8");
+          '
           echo "==> 发布清单:"
           ls -lh
           echo "==> SHA256SUMS.txt:"
           cat SHA256SUMS.txt
+          echo "==> latest-release.json:"
+          cat latest-release.json
 
       - name: 发布至 GitHub Release
         uses: softprops/action-gh-release@v2
@@ -144,3 +166,4 @@ jobs:
             release-assets/*-setup.exe
             release-assets/*-installer.zip
             release-assets/SHA256SUMS.txt
+            release-assets/latest-release.json
