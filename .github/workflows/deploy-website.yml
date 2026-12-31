@@ -157,6 +157,9 @@ jobs:
 
           mkdir -p "$SITE_DIR/manual" "$SITE_DIR/media" "$SITE_DIR/release"
 
+          # 在暂存目录（admin 所有）先统一可读权限，避免对既有 www 属主文件执行 chmod 报错。
+          chmod -R a+rX "$STAGE"
+
           # 先落盘新版本安装包目录，再切换网页入口，保证用户点击下载时文件已就绪。
           rm -rf "$SITE_DIR/release/$VER"
           mv "$STAGE/release/$VER" "$SITE_DIR/release/$VER"
@@ -167,12 +170,6 @@ jobs:
           # 覆盖手册与构建出的图片资源，保留线上既有的 demo.mp4 / portrait.mp4 / demo.vtt。
           cp -f "$STAGE"/manual/* "$SITE_DIR/manual/"
           cp -f "$STAGE"/media/* "$SITE_DIR/media/"
-
-          # 确保新写入文件对 Nginx 可读。
-          find "$STAGE" -maxdepth 1 -type f -printf '%f\n' | while IFS= read -r f; do
-            chmod a+r "$SITE_DIR/$f"
-          done
-          chmod -R a+rX "$SITE_DIR/manual" "$SITE_DIR/media" "$SITE_DIR/release/$VER"
 
           # 全部切换成功后，清理历史版本安装包目录。
           for entry in "$SITE_DIR/release"/*; do
