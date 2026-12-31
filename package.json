@@ -1,6 +1,6 @@
 {
   "name": "filament-vault",
-  "version": "0.4.0",
+  "version": "0.4.0-rc.2",
   "private": true,
   "description": "耗材库 · 个人 3D 打印耗材全栈管理应用",
   "scripts": {
