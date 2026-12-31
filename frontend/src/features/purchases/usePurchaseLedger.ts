@@ -16,11 +16,12 @@ const EMPTY_PURCHASE_FILTERS: PurchaseFilters = {
   channel: '',
 };
 
-export function usePurchaseLedger() {
+export function usePurchaseLedger(enabled = true) {
   const { data } = useVault();
   const [filters, setFilters] = useState<PurchaseFilters>(EMPTY_PURCHASE_FILTERS);
 
-  const rows = useMemo(() => {
+  const rows = useMemo<PurchaseRowItem[]>(() => {
+    if (!enabled) return [];
     const specMap = new Map(data.specs.map((s) => [s.id, s]));
     const kw = filters.keyword.trim().toLowerCase();
 
@@ -54,9 +55,10 @@ export function usePurchaseLedger() {
           a.batch.purchase_date || a.batch.created_at,
         ),
       );
-  }, [data.batches, data.specs, filters]);
+  }, [enabled, data.batches, data.specs, filters]);
 
   const summary = useMemo(() => {
+    if (!enabled) return { spools: 0, amount: 0, missingCount: 0 };
     let spools = 0;
     let amount = 0;
     let missingCount = 0;
@@ -66,7 +68,7 @@ export function usePurchaseLedger() {
       else amount += batch.quantity * batch.unit_price;
     }
     return { spools, amount, missingCount };
-  }, [rows]);
+  }, [enabled, rows]);
 
   const resetFilters = () => setFilters(EMPTY_PURCHASE_FILTERS);
 

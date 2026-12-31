@@ -16,9 +16,11 @@ import (
 	"time"
 
 	"filament-vault/backend/internal/aiconnect"
+	"filament-vault/backend/internal/version"
 )
 
-const usage = `fv ai connect     请求本机系统授权，批准后自动配置 API Key
+const usage = `fv version        输出当前构建版本信息
+fv ai connect     请求本机系统授权，批准后自动配置 API Key
 fv ai guide       读取本机操作技能
 fv ai <命令> [--input 文件或 -] [--id 编号] [--search 关键词]
 查询  status | filaments | accessories | purchases | catalog | stats | backup
@@ -38,6 +40,14 @@ type client struct {
 func main() {
 	if len(os.Args) < 2 || os.Args[1] == "help" || os.Args[1] == "--help" {
 		fmt.Print(usage)
+		return
+	}
+	if len(os.Args) == 2 && (os.Args[1] == "version" || os.Args[1] == "--version") {
+		_ = json.NewEncoder(os.Stdout).Encode(map[string]string{
+			"version":    version.Version,
+			"commit":     version.Commit,
+			"build_time": version.BuildTime,
+		})
 		return
 	}
 	result, err := run(os.Args[1:], os.Stdin)

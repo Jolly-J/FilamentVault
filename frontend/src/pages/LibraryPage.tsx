@@ -54,7 +54,7 @@ export function LibraryPage() {
     () => filterAndSortSummaries(summaries, filters, locale === 'zh-CN' ? 'zh-CN' : 'en-US'),
     [summaries, filters, locale],
   );
-  const ledger = usePurchaseLedger();
+  const ledger = usePurchaseLedger(libraryViewMode === 'purchases');
 
   const cards = libraryViewMode === 'cards';
   const tabStyle = 'md:px-2.5';

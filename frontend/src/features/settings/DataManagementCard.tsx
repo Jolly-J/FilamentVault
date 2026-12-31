@@ -12,14 +12,14 @@ import { useI18n } from '@/i18n/I18nContext';
 
 /** 导出包含整盒回执的完整业务数据。 */
 export function DataManagementCard() {
-  const { data, backendConnected, requestConfirm, resetAllToSeed } = useVault();
+  const { data, backendConnected, runtimeInfo, requestConfirm, resetAllToSeed } = useVault();
   const { data: accData, loadState, resetDemoAccessories } = useAccessories();
   const { t } = useI18n();
 
   const handleExport = () => {
     const payload = {
-      schema_version: 4,
-      app_version: '0.3.0',
+      schema_version: runtimeInfo?.schema_version ?? 4,
+      app_version: runtimeInfo?.app_version || __APP_VERSION__,
       exported_at: new Date().toISOString(),
       ...data,
       accessory_items: accData.items,

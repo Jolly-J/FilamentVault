@@ -18,11 +18,17 @@ jobs:
           - name: mac-arm64
             os: macos-latest
             script: package:mac
-            artifact_glob: desktop/release/*.dmg
+            artifact_glob: |
+              desktop/release/v*/*.dmg
+              desktop/release/v*/*-update.zip
+              desktop/release/v*/SHA256SUMS-*.txt
           - name: win-x64
             os: windows-latest
             script: package:win
-            artifact_glob: desktop/release/*.zip
+            artifact_glob: |
+              desktop/release/v*/*-setup.exe
+              desktop/release/v*/*-installer.zip
+              desktop/release/v*/SHA256SUMS-*.txt
 
     name: 构建桌面端 (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
@@ -42,6 +48,9 @@ jobs:
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.sum
 
+      - name: 运行桌面端单元测试
+        run: pnpm --dir desktop test
+
       - name: 安装依赖
         run: |
           pnpm --dir frontend install --frozen-lockfile
@@ -50,15 +59,81 @@ jobs:
       - name: 打包 ${{ matrix.name }}
         run: pnpm --dir desktop ${{ matrix.script }}
 
+      - name: Windows NSIS 静默安装与二次覆盖冒烟测试
+        if: matrix.name == 'win-x64'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = (Get-Content -Raw package.json | ConvertFrom-Json).version
+          $setup = Get-Item "desktop/release/v$version/FilamentVault-$version-win-x64-setup.exe"
+          $installerZip = Get-Item "desktop/release/v$version/FilamentVault-$version-win-x64-installer.zip"
+
+          Write-Host "==> 首次静默安装: $($setup.FullName)"
+          $p1 = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($p1.ExitCode -ne 0) { throw "首次静默安装失败，退出码: $($p1.ExitCode)" }
+
+          $appDir = Join-Path $env:LOCALAPPDATA "Programs\耗材库"
+          foreach ($rel in @("耗材库.exe", "resources\bin\filament-vault-server.exe", "resources\bin\fv.exe", "resources\guides\首次打开说明.pdf", "resources\guides\First-Open-Guide.pdf")) {
+            $full = Join-Path $appDir $rel
+            if (-not (Test-Path -LiteralPath $full)) { throw "安装目录缺少关键文件: $full" }
+          }
+
+          $fvOut = & (Join-Path $appDir "resources\bin\fv.exe") --version | Out-String
+          Write-Host "fv --version => $fvOut"
+          if ($fvOut -notmatch [regex]::Escape($version)) { throw "fv 版本不匹配，期望包含 $version" }
+
+          Write-Host "==> 二次静默覆盖安装冒烟"
+          $p2 = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($p2.ExitCode -ne 0) { throw "二次静默覆盖安装失败，退出码: $($p2.ExitCode)" }
+
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [System.IO.Compression.ZipFile]::OpenRead($installerZip.FullName)
+          try {
+            $names = $zip.Entries | ForEach-Object { $_.FullName }
+            Write-Host "首装 ZIP 内容: $($names -join ', ')"
+            if ($names -notcontains $setup.Name) { throw "首装 ZIP 缺少 $($setup.Name)" }
+            if ($names -notcontains "首次打开说明.pdf") { throw "首装 ZIP 缺少中文说明 PDF" }
+            if ($names -notcontains "First-Open-Guide.pdf") { throw "首装 ZIP 缺少英文说明 PDF" }
+          } finally {
+            $zip.Dispose()
+          }
+
       - name: 上传构建产物 (Actions Artifact)
         uses: actions/upload-artifact@v4
         with:
           name: filament-vault-${{ matrix.name }}
           path: ${{ matrix.artifact_glob }}
 
+  publish:
+    name: 汇总校验并发布 GitHub Release
+    needs: [build]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下载各平台构建产物
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: 合并 SHA256SUMS.txt
+        run: |
+          cd release-assets
+          cat SHA256SUMS-*.txt | sort -k2 > SHA256SUMS.txt
+          rm -f SHA256SUMS-*.txt
+          echo "==> 发布清单:"
+          ls -lh
+          echo "==> SHA256SUMS.txt:"
+          cat SHA256SUMS.txt
+
       - name: 发布至 GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          prerelease: ${{ contains(github.ref_name, '-') }}
           generate_release_notes: true
-          files: ${{ matrix.artifact_glob }}
+          files: |
+            release-assets/*.dmg
+            release-assets/*-update.zip
+            release-assets/*-setup.exe
+            release-assets/*-installer.zip
+            release-assets/SHA256SUMS.txt

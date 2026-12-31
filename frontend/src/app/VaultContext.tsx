@@ -1,12 +1,18 @@
 /**
  * 文件职责：集中管理耗材库状态（默认严格连接后端 SQLite API，彻底关闭启动期 Mock 自动注入）、色库与运行环境状态。
  * 所属模块：frontend/src/app
- * 依赖边界：编排 useVaultActions、catalogApi、runtimeApi 与 utils/formatters，向下游提供上下文。
+ * 依赖边界：编排 useVaultActions、catalogApi、runtimeApi 与 utils/formatters，向下游提供记忆化上下文。
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { useForegroundRefresh } from '@/app/useForegroundRefresh';
+import { useForegroundRefresh, type RefreshReason } from '@/app/useForegroundRefresh';
 import { useVaultActions } from '@/app/useVaultActions';
-import { fetchSnapshotWithRetry, getInitialNavState, TAB_STORAGE_KEY } from '@/app/vaultContextUtils';
+import {
+  catalogStateSignature,
+  fetchSnapshotWithRetry,
+  getInitialNavState,
+  TAB_STORAGE_KEY,
+  vaultSnapshotSignature,
+} from '@/app/vaultContextUtils';
 import { toast, type ToastType } from '@/components/ui/toast';
 import { useI18n } from '@/i18n/I18nContext';
 import { fetchCatalogState } from '@/services/catalogApi';
@@ -15,18 +21,8 @@ import { loadVaultData, saveVaultData } from '@/services/mockVaultStore';
 import { fetchRuntimeInfo } from '@/services/runtimeApi';
 import { fetchVaultSnapshot } from '@/services/vaultApi';
 import type {
-  AddBatchInput,
-  CreateFilamentInput,
-  CustomOption,
-  FilamentFilters,
-  FilamentSpecSummary,
-  LibraryViewMode,
-  NavTab,
-  OptionCategory,
-  UndoSnapshot,
-  UpdateBatchInput,
-  UpdateSpecInput,
-  VaultStats,
+  AddBatchInput, CreateFilamentInput, CustomOption, FilamentFilters, FilamentSpecSummary,
+  LibraryViewMode, NavTab, OptionCategory, UndoSnapshot, UpdateBatchInput, UpdateSpecInput, VaultStats,
 } from '@/types/api';
 import type { CatalogState, RuntimeInfo } from '@/types/catalog';
 import { buildSpecSummaries, computeVaultStats } from '@/utils/formatters';
@@ -45,65 +41,35 @@ export interface ConfirmRequest {
 }
 
 export const DEFAULT_FILTERS: FilamentFilters = {
-  keyword: '',
-  colorFamily: '',
-  material: '',
-  series: '',
-  brand: '',
-  stockStatus: 'all',
-  showDepleted: false,
-  sortBy: 'recent',
+  keyword: '', colorFamily: '', material: '', series: '', brand: '',
+  stockStatus: 'all', showDepleted: false, sortBy: 'recent',
 };
 
 const EMPTY_VAULT: VaultSnapshotData = { specs: [], batches: [], options: [] };
+const CATALOG_MIN_SYNC_INTERVAL_MS = 60_000;
 
 interface VaultContextValue {
-  isInitializing: boolean;
-  backendConnected: boolean;
-  backendError: string | null;
-  offlineDemoMode: boolean;
-  retryBackend: () => void;
-  enterOfflineDemo: () => void;
-  data: VaultSnapshotData;
-  catalogState: CatalogState | null;
+  isInitializing: boolean; backendConnected: boolean; backendError: string | null; offlineDemoMode: boolean;
+  retryBackend: () => void; enterOfflineDemo: () => void;
+  data: VaultSnapshotData; catalogState: CatalogState | null;
   setCatalogState: (next: CatalogState | null) => void;
-  reloadCatalog: () => Promise<void>;
-  reloadVault: () => Promise<void>;
-  runtimeInfo: RuntimeInfo | null;
-  setRuntimeInfo: (next: RuntimeInfo | null) => void;
-  summaries: FilamentSpecSummary[];
-  stats: VaultStats;
-  activeTab: NavTab;
-  setActiveTab: (tab: NavTab) => void;
-  libraryViewMode: LibraryViewMode;
-  setLibraryViewMode: (mode: LibraryViewMode) => void;
-  filters: FilamentFilters;
-  setFilters: React.Dispatch<React.SetStateAction<FilamentFilters>>;
-  resetFilters: () => void;
-  detailSpecId: number | null;
-  openDetail: (specId: number) => void;
-  closeDetail: () => void;
-  formState: FormModalState;
-  openCreateModal: () => void;
-  openEditSpecModal: (specId: number) => void;
-  openAddBatchModal: (specId: number) => void;
-  closeFormModal: () => void;
-  confirmRequest: ConfirmRequest | null;
-  requestConfirm: (req: ConfirmRequest) => void;
-  closeConfirm: () => void;
+  reloadCatalog: () => Promise<void>; reloadVault: () => Promise<void>;
+  runtimeInfo: RuntimeInfo | null; setRuntimeInfo: (next: RuntimeInfo | null) => void;
+  summaries: FilamentSpecSummary[]; stats: VaultStats;
+  activeTab: NavTab; setActiveTab: (tab: NavTab) => void;
+  libraryViewMode: LibraryViewMode; setLibraryViewMode: (mode: LibraryViewMode) => void;
+  filters: FilamentFilters; setFilters: React.Dispatch<React.SetStateAction<FilamentFilters>>; resetFilters: () => void;
+  detailSpecId: number | null; openDetail: (specId: number) => void; closeDetail: () => void;
+  formState: FormModalState; openCreateModal: () => void; openEditSpecModal: (specId: number) => void;
+  openAddBatchModal: (specId: number) => void; closeFormModal: () => void;
+  confirmRequest: ConfirmRequest | null; requestConfirm: (req: ConfirmRequest) => void; closeConfirm: () => void;
   showToast: (message: string, type?: ToastType) => void;
-  createFilament: (input: CreateFilamentInput) => number;
-  addBatch: (input: AddBatchInput) => void;
-  updateSpec: (specId: number, input: UpdateSpecInput) => void;
-  updateBatch: (batchId: number, input: UpdateBatchInput) => void;
-  deleteBatch: (batchId: number) => void;
-  openSpool: (specId: number) => void;
-  depleteSpool: (specId: number) => void;
-  markDepletedBatch: (specIds: number[]) => void;
-  deleteSpecs: (specIds: number[]) => void;
+  createFilament: (input: CreateFilamentInput) => number; addBatch: (input: AddBatchInput) => void;
+  updateSpec: (specId: number, input: UpdateSpecInput) => void; updateBatch: (batchId: number, input: UpdateBatchInput) => void;
+  deleteBatch: (batchId: number) => void; openSpool: (specId: number) => void; depleteSpool: (specId: number) => void;
+  markDepletedBatch: (specIds: number[]) => void; deleteSpecs: (specIds: number[]) => void;
   addOption: (category: OptionCategory, value: string, parentMaterial?: string) => void;
-  removeOption: (optionId: number) => void;
-  resetAllToSeed: () => void;
+  removeOption: (optionId: number) => void; resetAllToSeed: () => void;
   getOptionsByCategory: (category: OptionCategory, parentMaterial?: string) => CustomOption[];
 }
 
@@ -118,24 +84,38 @@ export function VaultProvider({ children }: { children: ReactNode }) {
   const [offlineDemoMode, setOfflineDemoMode] = useState(false);
   const [connectAttempt, setConnectAttempt] = useState(0);
   const [data, setData] = useState<VaultSnapshotData>(EMPTY_VAULT);
-  const [catalogState, setCatalogState] = useState<CatalogState | null>(null);
+  const [catalogState, setCatalogStateRaw] = useState<CatalogState | null>(null);
   const [runtimeInfo, setRuntimeInfo] = useState<RuntimeInfo | null>(null);
   const [activeTab, setActiveTabState] = useState<NavTab>(initialNav.tab);
   const [libraryViewMode, setLibraryViewMode] = useState<LibraryViewMode>(initialNav.libraryView);
+  const [filters, setFilters] = useState<FilamentFilters>(DEFAULT_FILTERS);
+  const [detailSpecId, setDetailSpecId] = useState<number | null>(null);
+  const [formState, setFormState] = useState<FormModalState>({ mode: 'closed' });
+  const [confirmRequest, setConfirmRequest] = useState<ConfirmRequest | null>(null);
+
+  const undoSnapshotRef = useRef<UndoSnapshot | null>(null);
+  const activeTabRef = useRef<NavTab>(activeTab);
+  const lastVaultSigRef = useRef('');
+  const lastCatalogSigRef = useRef('');
+  const lastCatalogSyncRef = useRef(0);
+  activeTabRef.current = activeTab;
+
+  const setCatalogState = useCallback((next: CatalogState | null) => {
+    lastCatalogSigRef.current = next ? catalogStateSignature(next) : '';
+    lastCatalogSyncRef.current = next ? Date.now() : 0;
+    setCatalogStateRaw(next);
+  }, []);
+
   const setActiveTab = useCallback((tab: NavTab) => {
     setActiveTabState(tab);
     window.localStorage.setItem(TAB_STORAGE_KEY, tab);
   }, []);
+
   useEffect(() => {
     // 流水旧链接仍可直接访问，离开流水后同步更新书签，避免刷新又跳回流水。
     const route = activeTab === 'library' && libraryViewMode === 'purchases' ? 'purchases' : activeTab;
     if (window.location.hash !== `#${route}`) window.history.replaceState(null, '', `#${route}`);
   }, [activeTab, libraryViewMode]);
-  const [filters, setFilters] = useState<FilamentFilters>(DEFAULT_FILTERS);
-  const [detailSpecId, setDetailSpecId] = useState<number | null>(null);
-  const [formState, setFormState] = useState<FormModalState>({ mode: 'closed' });
-  const [confirmRequest, setConfirmRequest] = useState<ConfirmRequest | null>(null);
-  const undoSnapshotRef = useRef<UndoSnapshot | null>(null);
 
   const reloadCatalog = useCallback(async () => {
     try {
@@ -143,27 +123,52 @@ export function VaultProvider({ children }: { children: ReactNode }) {
     } catch {
       // 忽略瞬时异常
     }
-  }, []);
+  }, [setCatalogState]);
 
   const reloadVault = useCallback(async () => {
     const snap = await fetchVaultSnapshot();
+    lastVaultSigRef.current = vaultSnapshotSignature(snap);
     setBackendConnected(true);
     setBackendError(null);
     setOfflineDemoMode(false);
     setData(snap);
   }, []);
 
-  // 窗口切回前台、切换主导航或可见态轮询时静默同步耗材与色库快照，仅在数据确实变化时更新状态避免无谓重渲染。
-  const silentSyncVault = useCallback(async () => {
-    const [vaultRes, catRes] = await Promise.allSettled([fetchVaultSnapshot(), fetchCatalogState()]);
-    if (vaultRes.status === 'fulfilled') {
-      const next = vaultRes.value;
-      setData((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+  // 按需静默同步：非设置页或未满 60 秒时不拉取 2,728 色库，并用轻量签名替代全量 JSON.stringify 对比。
+  const silentSyncVault = useCallback(async (reason: RefreshReason) => {
+    const tab = activeTabRef.current;
+    const syncVault = reason === 'focus' || tab !== 'accessories';
+    const syncCatalog =
+      tab === 'settings' ||
+      (reason !== 'poll' && Date.now() - lastCatalogSyncRef.current >= CATALOG_MIN_SYNC_INTERVAL_MS);
+
+    const tasks: Promise<void>[] = [];
+    if (syncVault) {
+      tasks.push(
+        fetchVaultSnapshot()
+          .then((next) => {
+            const sig = vaultSnapshotSignature(next);
+            if (sig === lastVaultSigRef.current) return;
+            lastVaultSigRef.current = sig;
+            setData(next);
+          })
+          .catch(() => {}),
+      );
     }
-    if (catRes.status === 'fulfilled') {
-      const next = catRes.value;
-      setCatalogState((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+    if (syncCatalog) {
+      lastCatalogSyncRef.current = Date.now();
+      tasks.push(
+        fetchCatalogState()
+          .then((next) => {
+            const sig = catalogStateSignature(next);
+            if (sig === lastCatalogSigRef.current) return;
+            lastCatalogSigRef.current = sig;
+            setCatalogStateRaw(next);
+          })
+          .catch(() => {}),
+      );
     }
+    if (tasks.length > 0) await Promise.all(tasks);
   }, []);
 
   useForegroundRefresh(backendConnected && !offlineDemoMode, activeTab, silentSyncVault);
@@ -176,6 +181,7 @@ export function VaultProvider({ children }: { children: ReactNode }) {
     void fetchSnapshotWithRetry()
       .then(async (snap) => {
         if (!active) return;
+        lastVaultSigRef.current = vaultSnapshotSignature(snap);
         setBackendConnected(true);
         setOfflineDemoMode(false);
         setBackendError(null);
@@ -193,12 +199,9 @@ export function VaultProvider({ children }: { children: ReactNode }) {
         setIsInitializing(false);
       });
 
-    return () => {
-      active = false;
-    };
-  }, [connectAttempt]);
+    return () => { active = false; };
+  }, [connectAttempt, setCatalogState, t]);
 
-  // 仅当用户主动点击进入离线演示模式时才写入 localStorage，绝不自动污染或闪烁 Mock 数据。
   useEffect(() => {
     if (offlineDemoMode && !backendConnected) saveVaultData(data);
   }, [offlineDemoMode, backendConnected, data]);
@@ -206,12 +209,8 @@ export function VaultProvider({ children }: { children: ReactNode }) {
   const summaries = useMemo(() => buildSpecSummaries(data.specs, data.batches), [data.specs, data.batches]);
   const stats = useMemo(() => computeVaultStats(summaries, data.batches), [summaries, data.batches]);
 
-  const clearUndo = useCallback(() => {
-    undoSnapshotRef.current = null;
-  }, []);
-  const showToast = useCallback((message: string, type: ToastType = 'info') => {
-    toast.add({ title: message, type });
-  }, []);
+  const clearUndo = useCallback(() => { undoSnapshotRef.current = null; }, []);
+  const showToast = useCallback((message: string, type: ToastType = 'info') => { toast.add({ title: message, type }); }, []);
 
   const triggerUndo = useCallback(() => {
     const snap = undoSnapshotRef.current;
@@ -232,34 +231,22 @@ export function VaultProvider({ children }: { children: ReactNode }) {
     setData(loadVaultData());
   }, []);
 
-  const commitLocal = useCallback(
-    (label: string, nextData: VaultSnapshotData, allowUndo = true) => {
-      undoSnapshotRef.current = allowUndo ? { label, ...data } : null;
-      setData(nextData);
-      const id = toast.add({
-        title: label,
-        type: 'success',
-        actionProps: allowUndo
-          ? {
-              children: t('btnUndo'),
-              onClick: () => {
-                toast.close(id);
-                triggerUndo();
-              },
-            }
-          : undefined,
-      });
-    },
-    [data, triggerUndo, t],
-  );
+  const commitLocal = useCallback((label: string, nextData: VaultSnapshotData, allowUndo = true) => {
+    undoSnapshotRef.current = allowUndo ? { label, ...data } : null;
+    setData(nextData);
+    const id = toast.add({
+      title: label,
+      type: 'success',
+      actionProps: allowUndo
+        ? { children: t('btnUndo'), onClick: () => { toast.close(id); triggerUndo(); } }
+        : undefined,
+    });
+  }, [data, triggerUndo, t]);
 
-  const onSpecsRemoved = useCallback(
-    (specIds: number[]) => {
-      const targetSet = new Set(specIds);
-      if (detailSpecId !== null && targetSet.has(detailSpecId)) setDetailSpecId(null);
-    },
-    [detailSpecId],
-  );
+  const onSpecsRemoved = useCallback((specIds: number[]) => {
+    const targetSet = new Set(specIds);
+    if (detailSpecId !== null && targetSet.has(detailSpecId)) setDetailSpecId(null);
+  }, [detailSpecId]);
 
   const onResetUI = useCallback(() => {
     setDetailSpecId(null);
@@ -267,69 +254,44 @@ export function VaultProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const actions = useVaultActions({
-    data,
-    backendConnected,
-    commitLocal,
-    setData,
-    clearUndo,
-    onSpecsRemoved,
-    onResetUI,
+    data, backendConnected, commitLocal, setData, clearUndo, onSpecsRemoved, onResetUI,
   });
 
   const getOptionsByCategory = useCallback(
     (category: OptionCategory, parentMaterial?: string) =>
       data.options.filter(
-        (opt) =>
-          opt.category === category &&
-          (parentMaterial === undefined || opt.parent_material === parentMaterial),
+        (opt) => opt.category === category && (parentMaterial === undefined || opt.parent_material === parentMaterial),
       ),
     [data.options],
   );
 
-  return (
-    <VaultContext.Provider
-      value={{
-        isInitializing,
-        backendConnected,
-        backendError,
-        offlineDemoMode,
-        retryBackend,
-        enterOfflineDemo,
-        data,
-        catalogState,
-        setCatalogState,
-        reloadCatalog,
-        reloadVault,
-        runtimeInfo,
-        setRuntimeInfo,
-        summaries,
-        stats,
-        activeTab,
-        setActiveTab,
-        libraryViewMode,
-        setLibraryViewMode,
-        filters,
-        setFilters,
-        resetFilters: () => setFilters(DEFAULT_FILTERS),
-        detailSpecId,
-        openDetail: (id) => setDetailSpecId(id),
-        closeDetail: () => setDetailSpecId(null),
-        formState,
-        openCreateModal: () => setFormState({ mode: 'create' }),
-        openEditSpecModal: (id) => setFormState({ mode: 'edit_spec', specId: id }),
-        openAddBatchModal: (id) => setFormState({ mode: 'add_batch', specId: id }),
-        closeFormModal: () => setFormState({ mode: 'closed' }),
-        confirmRequest,
-        requestConfirm: (req) => setConfirmRequest(req),
-        closeConfirm: () => setConfirmRequest(null),
-        showToast,
-        ...actions,
-        getOptionsByCategory,
-      }}
-    >
-      {children}
-    </VaultContext.Provider>
-  );
+  const resetFilters = useCallback(() => setFilters(DEFAULT_FILTERS), []);
+  const openDetail = useCallback((id: number) => setDetailSpecId(id), []);
+  const closeDetail = useCallback(() => setDetailSpecId(null), []);
+  const openCreateModal = useCallback(() => setFormState({ mode: 'create' }), []);
+  const openEditSpecModal = useCallback((id: number) => setFormState({ mode: 'edit_spec', specId: id }), []);
+  const openAddBatchModal = useCallback((id: number) => setFormState({ mode: 'add_batch', specId: id }), []);
+  const closeFormModal = useCallback(() => setFormState({ mode: 'closed' }), []);
+  const requestConfirm = useCallback((req: ConfirmRequest) => setConfirmRequest(req), []);
+  const closeConfirm = useCallback(() => setConfirmRequest(null), []);
+
+  const value = useMemo<VaultContextValue>(() => ({
+    isInitializing, backendConnected, backendError, offlineDemoMode, retryBackend, enterOfflineDemo,
+    data, catalogState, setCatalogState, reloadCatalog, reloadVault, runtimeInfo, setRuntimeInfo,
+    summaries, stats, activeTab, setActiveTab, libraryViewMode, setLibraryViewMode,
+    filters, setFilters, resetFilters, detailSpecId, openDetail, closeDetail,
+    formState, openCreateModal, openEditSpecModal, openAddBatchModal, closeFormModal,
+    confirmRequest, requestConfirm, closeConfirm, showToast, ...actions, getOptionsByCategory,
+  }), [
+    isInitializing, backendConnected, backendError, offlineDemoMode, retryBackend, enterOfflineDemo,
+    data, catalogState, setCatalogState, reloadCatalog, reloadVault, runtimeInfo,
+    summaries, stats, activeTab, setActiveTab, libraryViewMode,
+    filters, resetFilters, detailSpecId, openDetail, closeDetail,
+    formState, openCreateModal, openEditSpecModal, openAddBatchModal, closeFormModal,
+    confirmRequest, requestConfirm, closeConfirm, showToast, actions, getOptionsByCategory,
+  ]);
+
+  return <VaultContext.Provider value={value}>{children}</VaultContext.Provider>;
 }
 
 export function useVault(): VaultContextValue {

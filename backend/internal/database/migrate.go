@@ -8,10 +8,12 @@ import (
 	"database/sql"
 	"fmt"
 	"strings"
+
+	"filament-vault/backend/internal/version"
 )
 
 // currentSchemaVersion 表示当前后端支持的数据库结构版本（v1 为原线材库，v2 加入配件库，v3 加入整盒入库回执，v4 保存配件领用与盘点）。
-const currentSchemaVersion = 4
+const currentSchemaVersion = version.SchemaVersion
 
 // Migrate 执行核心表结构初始化、旧表结构升级与默认数据写入（完全幂等，重复启动安全）。
 func Migrate(db *sql.DB) error {

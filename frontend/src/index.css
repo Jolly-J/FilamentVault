@@ -168,6 +168,7 @@
 /* 磨砂玻璃统一材质类：仅用于导航、工具栏、浮层与少量统计容器，严禁在大量重复列表色卡上堆叠模糊。 */
 .glass-surface {
   isolation: isolate;
+  contain: layout style;
   background: var(--glass-bg);
   border: 1px solid var(--border);
   box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-border-highlight);
@@ -177,6 +178,7 @@
 
 .glass-surface-elevated {
   isolation: isolate;
+  contain: layout style;
   background: var(--glass-bg-elevated);
   border: 1px solid var(--border);
   box-shadow: 0 20px 48px rgba(28, 25, 23, 0.14), inset 0 1px 0 var(--glass-border-highlight);
@@ -193,6 +195,7 @@
 
 /* 高密度色卡/表格专用轻量半透卡片材质：无重型 backdrop-filter，避免 Edge/Chromium 长列表滚动触发 GPU 瓦片丢失白块。 */
 .card-surface {
+  contain: layout style;
   background: color-mix(in oklch, var(--card) 92%, transparent);
   border: 1px solid var(--border);
   box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-border-highlight);

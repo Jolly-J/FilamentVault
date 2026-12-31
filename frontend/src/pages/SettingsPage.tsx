@@ -3,6 +3,7 @@
  * 所属模块：frontend/src/pages
  * 依赖边界：薄层页面编排，复用 features/settings 下各独立设置卡片。
  */
+import { AboutUpdateCard } from '@/features/settings/AboutUpdateCard';
 import { AIConnectionCard } from '@/features/settings/AIConnectionCard';
 import { CatalogSyncCard } from '@/features/settings/CatalogSyncCard';
 import { DataManagementCard } from '@/features/settings/DataManagementCard';
@@ -31,6 +32,7 @@ export function SettingsPage() {
       <CatalogSyncCard />
       <HierarchyCatalogCard />
       <DataManagementCard />
+      <AboutUpdateCard />
     </div>
   );
 }

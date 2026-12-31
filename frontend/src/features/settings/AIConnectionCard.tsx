@@ -4,7 +4,7 @@
  * 依赖边界：调用 runtimeApi 和 VaultContext，不读取系统文件或在浏览器保存访问密钥。
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Bot, Check, Copy, ExternalLink } from 'lucide-react';
+import { AlertTriangle, Bot, Check, Copy, ExternalLink } from 'lucide-react';
 import { useVault } from '@/app/VaultContext';
 import { GlassSurface } from '@/components/GlassSurface';
 import { Badge } from '@/components/ui/badge';
@@ -186,9 +186,23 @@ export function AIConnectionCard() {
         <>
           <AIPermissionLevels mode={state.mode} busy={busy || stale}
             hasGrant={state.paired || state.pending} onChange={(mode) => void update(mode)} />
+          {state.needs_repair && !state.pending && !state.connected && (
+            <div
+              role="status"
+              className="flex items-start gap-2.5 rounded-2xl border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs text-amber-800 dark:text-amber-200"
+            >
+              <AlertTriangle className="mt-0.5 size-4 shrink-0" />
+              <div className="space-y-1">
+                <p className="font-medium">{t('aiNeedsRepairTitle')}</p>
+                <p className="leading-relaxed opacity-90">{t('aiNeedsRepairDesc')}</p>
+              </div>
+            </div>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted/50 p-3.5">
             <div className="flex-1 basis-52">
-              <p className="text-sm font-medium" aria-live="polite">{t(state.pending ? 'aiPending' : state.connected ? 'aiAccessReady' : state.paired ? 'aiPaired' : 'aiWaiting')}</p>
+              <p className="text-sm font-medium" aria-live="polite">
+                {t(state.pending ? 'aiPending' : state.needs_repair ? 'aiNeedsRepairStatus' : state.connected ? 'aiAccessReady' : state.paired ? 'aiPaired' : 'aiWaiting')}
+              </p>
               <p className="mt-1 text-xs text-muted-foreground">{t(state.pending ? 'aiPairHint' : state.connected ? 'aiReadyHint' : 'aiStep')}</p>
             </div>
             <Button onClick={() => void copyPrompt()} disabled={busy || !prompt}>

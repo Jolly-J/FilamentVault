@@ -24,17 +24,31 @@ export function AutoScrollLine({ measureKey, className, children }: AutoScrollLi
     const span = textRef.current;
     if (!wrap || !span) return;
 
+    let rafId = 0;
     const measure = () => {
-      const diff = Math.ceil(span.scrollWidth - wrap.clientWidth);
-      setOverflowPx(diff > 2 ? diff : 0);
+      if (rafId) cancelAnimationFrame(rafId);
+      // 合并到下一帧集中测量读写，避免批量卡片挂载时交错读取布局属性导致强制回流。
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const diff = Math.ceil(span.scrollWidth - wrap.clientWidth);
+        const next = diff > 2 ? diff : 0;
+        setOverflowPx((prev) => (prev === next ? prev : next));
+      });
     };
 
     measure();
-    if (typeof ResizeObserver === 'undefined') return;
+    if (typeof ResizeObserver === 'undefined') {
+      return () => {
+        if (rafId) cancelAnimationFrame(rafId);
+      };
+    }
     const observer = new ResizeObserver(measure);
     observer.observe(wrap);
     observer.observe(span);
-    return () => observer.disconnect();
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, [measureKey]);
 
   const isOverflow = overflowPx > 0;
@@ -49,23 +63,25 @@ export function AutoScrollLine({ measureKey, className, children }: AutoScrollLi
         className,
       )}
     >
-      <motion.span
-        ref={textRef}
-        className="inline-block whitespace-nowrap will-change-transform"
-        animate={isOverflow ? { x: [0, 0, -overflowPx, -overflowPx, 0] } : { x: 0 }}
-        transition={
-          isOverflow
-            ? {
-                duration,
-                times: [0, 0.18, 0.54, 0.76, 1],
-                ease: 'easeInOut',
-                repeat: Infinity,
-              }
-            : { duration: 0 }
-        }
-      >
-        {children}
-      </motion.span>
+      {isOverflow ? (
+        <motion.span
+          ref={textRef}
+          className="inline-block whitespace-nowrap will-change-transform"
+          animate={{ x: [0, 0, -overflowPx, -overflowPx, 0] }}
+          transition={{
+            duration,
+            times: [0, 0.18, 0.54, 0.76, 1],
+            ease: 'easeInOut',
+            repeat: Infinity,
+          }}
+        >
+          {children}
+        </motion.span>
+      ) : (
+        <span ref={textRef} className="inline-block whitespace-nowrap">
+          {children}
+        </span>
+      )}
     </div>
   );
 }

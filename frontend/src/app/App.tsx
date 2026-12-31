@@ -10,6 +10,7 @@ import { AccessoryProvider } from '@/app/AccessoryContext';
 import { AppShell } from '@/app/AppShell';
 import { I18nProvider, useI18n } from '@/i18n/I18nContext';
 import { ThemeProvider } from '@/app/ThemeContext';
+import { UpdateProvider } from '@/app/UpdateContext';
 import { useVault, VaultProvider } from '@/app/VaultContext';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { GlassSurface } from '@/components/GlassSurface';
@@ -81,7 +82,7 @@ function VaultWorkspace() {
   const direction = directionRef.current;
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' });
   }, [activeTab, libraryViewMode]);
 
   const isReady = backendConnected || offlineDemoMode;
@@ -127,6 +128,7 @@ function VaultWorkspace() {
                 initial="enter"
                 animate="center"
                 exit="exit"
+                style={{ willChange: 'transform, opacity' }}
               >
                 {activeTab === 'library' && <LibraryPage />}
                 {activeTab === 'accessories' && <AccessoriesPage />}
@@ -168,9 +170,11 @@ export function App() {
       <I18nProvider>
         <ThemeProvider>
           <VaultProvider>
-            <AccessoryProvider>
-              <VaultWorkspace />
-            </AccessoryProvider>
+            <UpdateProvider>
+              <AccessoryProvider>
+                <VaultWorkspace />
+              </AccessoryProvider>
+            </UpdateProvider>
           </VaultProvider>
         </ThemeProvider>
       </I18nProvider>

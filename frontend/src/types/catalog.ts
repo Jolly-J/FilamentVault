@@ -118,6 +118,10 @@ export interface RuntimeInfo {
   local_url: string;
   lan_urls: string[] | null;
   data_dir: string;
+  app_version?: string;
+  git_commit?: string;
+  build_time?: string;
+  schema_version?: number;
 }
 
 /** AI 专用接口的操作范围，不修改局域网网页访问模式。 */
@@ -128,6 +132,7 @@ export interface AIStatus {
   connected: boolean;
   paired: boolean;
   pending: boolean;
+  needs_repair?: boolean;
   available: boolean;
   mode: AIMode;
   cli?: string;

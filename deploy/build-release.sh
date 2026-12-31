@@ -6,9 +6,13 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-RELEASE_DIR="${ROOT_DIR}/deploy/release"
+APP_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "${ROOT_DIR}/package.json")"
+RELEASE_DIR="${ROOT_DIR}/deploy/release/v${APP_VERSION}"
 STAGE_DIR="${RELEASE_DIR}/_stage"
 WEBUI_DIST_DIR="${ROOT_DIR}/backend/internal/webui/dist"
+GIT_COMMIT="$(git -C "${ROOT_DIR}" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+BUILD_TIME="$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+GO_LDFLAGS="-s -w -X filament-vault/backend/internal/version.Version=${APP_VERSION} -X filament-vault/backend/internal/version.Commit=${GIT_COMMIT} -X filament-vault/backend/internal/version.BuildTime=${BUILD_TIME}"
 
 cleanup() {
   rm -rf "${STAGE_DIR}"
@@ -16,7 +20,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "==> 初始化发布目录: ${RELEASE_DIR}"
+echo "==> 初始化当前版本发布目录: ${RELEASE_DIR}"
 rm -rf "${RELEASE_DIR}"
 mkdir -p "${RELEASE_DIR}" "${STAGE_DIR}" "${ROOT_DIR}/backend/internal/catalogdata/brands"
 
@@ -41,9 +45,9 @@ build_zip() {
 
   echo "==> 编译 ${goos}/${goarch} 单文件可执行程序..."
   if [ "${goos}" = "windows" ]; then
-    (cd "${ROOT_DIR}/backend" && CGO_ENABLED=0 GOOS=windows GOARCH="${goarch}" go build -ldflags="-s -w" -o "${pkg_dir}/耗材库.exe" ./cmd/server)
+    (cd "${ROOT_DIR}/backend" && CGO_ENABLED=0 GOOS=windows GOARCH="${goarch}" go build -ldflags="${GO_LDFLAGS}" -o "${pkg_dir}/耗材库.exe" ./cmd/server)
   else
-    (cd "${ROOT_DIR}/backend" && CGO_ENABLED=0 GOOS="${goos}" GOARCH="${goarch}" go build -ldflags="-s -w" -o "${pkg_dir}/耗材库" ./cmd/server)
+    (cd "${ROOT_DIR}/backend" && CGO_ENABLED=0 GOOS="${goos}" GOARCH="${goarch}" go build -ldflags="${GO_LDFLAGS}" -o "${pkg_dir}/耗材库" ./cmd/server)
     chmod +x "${pkg_dir}/耗材库"
     cat > "${pkg_dir}/双击启动.command" <<'CMD'
 #!/usr/bin/env bash
@@ -55,7 +59,7 @@ CMD
 
   local cli="fv"
   if [ "${goos}" = "windows" ]; then cli="fv.exe"; fi
-  (cd "${ROOT_DIR}/backend" && CGO_ENABLED=0 GOOS="${goos}" GOARCH="${goarch}" go build -trimpath -ldflags="-s -w" -o "${pkg_dir}/${cli}" ./cmd/fv)
+  (cd "${ROOT_DIR}/backend" && CGO_ENABLED=0 GOOS="${goos}" GOARCH="${goarch}" go build -trimpath -ldflags="${GO_LDFLAGS}" -o "${pkg_dir}/${cli}" ./cmd/fv)
   mkdir -p "${pkg_dir}/filament-vault"
   cp "${ROOT_DIR}/skills/filament-vault/SKILL.md" "${pkg_dir}/filament-vault/"
 

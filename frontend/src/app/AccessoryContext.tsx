@@ -5,25 +5,17 @@
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useAccessoryActions } from '@/app/useAccessoryActions';
-import { useForegroundRefresh } from '@/app/useForegroundRefresh';
+import { useForegroundRefresh, type RefreshReason } from '@/app/useForegroundRefresh';
 import { useVault } from '@/app/VaultContext';
+import { accessorySnapshotSignature } from '@/app/vaultContextUtils';
 import { toast } from '@/components/ui/toast';
 import { useI18n } from '@/i18n/I18nContext';
 import { commitBoxApi, fetchAccessorySnapshot, previewBoxApi } from '@/services/accessoryApi';
 import { loadAccessoryDemoData, saveAccessoryDemoData } from '@/services/mockAccessorySeed';
 import type {
-  AccessoryBatch,
-  BoxPlan,
-  AccessoryFilters,
-  AccessoryItemSummary,
-  AccessorySnapshotData,
-  AccessoryStats,
-  AccessoryViewMode,
-  AddAccessoryBatchInput,
-  AdjustAccessoryStockInput,
-  CreateAccessoryInput,
-  UpdateAccessoryBatchInput,
-  UpdateAccessoryInput,
+  AccessoryBatch, BoxPlan, AccessoryFilters, AccessoryItemSummary, AccessorySnapshotData,
+  AccessoryStats, AccessoryViewMode, AddAccessoryBatchInput, AdjustAccessoryStockInput,
+  CreateAccessoryInput, UpdateAccessoryBatchInput, UpdateAccessoryInput,
 } from '@/types/accessory';
 import { buildAccessorySummaries, computeAccessoryStats, DEFAULT_ACCESSORY_VIEW } from '@/utils/accessoryHelpers';
 
@@ -33,44 +25,22 @@ export type AccessoryFormState =
   | { mode: 'edit'; itemId: number };
 
 export const DEFAULT_ACCESSORY_FILTERS: AccessoryFilters = {
-  keyword: '',
-  category: '',
-  location: '',
-  stockStatus: 'all',
-  sortBy: 'recent',
+  keyword: '', category: '', location: '', stockStatus: 'all', sortBy: 'recent',
 };
 
 const EMPTY_ACCESSORIES: AccessorySnapshotData = { items: [], batches: [] };
 
 interface AccessoryContextValue {
-  data: AccessorySnapshotData;
-  loadState: 'loading' | 'ready' | 'error';
-  retry: () => void;
-  previewBox: typeof previewBoxApi;
-  commitBox: (plan: BoxPlan) => Promise<void>;
-  summaries: AccessoryItemSummary[];
-  stats: AccessoryStats;
-  viewMode: AccessoryViewMode;
-  setViewMode: (mode: AccessoryViewMode) => void;
-  filters: AccessoryFilters;
-  setFilters: React.Dispatch<React.SetStateAction<AccessoryFilters>>;
-  resetFilters: () => void;
-  detailItemId: number | null;
-  openDetail: (itemId: number) => void;
-  closeDetail: () => void;
-  formState: AccessoryFormState;
-  openCreateModal: () => void;
-  openEditModal: (itemId: number) => void;
-  closeFormModal: () => void;
-  restockItemId: number | null;
-  openRestockModal: (itemId: number) => void;
-  closeRestockModal: () => void;
-  adjustItemId: number | null;
-  openAdjustModal: (itemId: number) => void;
-  closeAdjustModal: () => void;
-  editingBatch: AccessoryBatch | null;
-  openEditBatchModal: (batch: AccessoryBatch) => void;
-  closeEditBatchModal: () => void;
+  data: AccessorySnapshotData; loadState: 'loading' | 'ready' | 'error'; retry: () => void;
+  previewBox: typeof previewBoxApi; commitBox: (plan: BoxPlan) => Promise<void>;
+  summaries: AccessoryItemSummary[]; stats: AccessoryStats;
+  viewMode: AccessoryViewMode; setViewMode: (mode: AccessoryViewMode) => void;
+  filters: AccessoryFilters; setFilters: React.Dispatch<React.SetStateAction<AccessoryFilters>>; resetFilters: () => void;
+  detailItemId: number | null; openDetail: (itemId: number) => void; closeDetail: () => void;
+  formState: AccessoryFormState; openCreateModal: () => void; openEditModal: (itemId: number) => void; closeFormModal: () => void;
+  restockItemId: number | null; openRestockModal: (itemId: number) => void; closeRestockModal: () => void;
+  adjustItemId: number | null; openAdjustModal: (itemId: number) => void; closeAdjustModal: () => void;
+  editingBatch: AccessoryBatch | null; openEditBatchModal: (batch: AccessoryBatch) => void; closeEditBatchModal: () => void;
   createAccessory: (input: CreateAccessoryInput) => Promise<boolean>;
   updateAccessory: (itemId: number, input: UpdateAccessoryInput) => Promise<boolean>;
   undoStock: (id: number) => Promise<void>;
@@ -84,7 +54,7 @@ interface AccessoryContextValue {
 
 const AccessoryContext = createContext<AccessoryContextValue | null>(null);
 
-/** 区分加载中、接口失败与真实空库，统一更新配件快照。 */
+/** 区分加载中、接口失败与真实空库，统一更新记忆化配件快照上下文。 */
 export function AccessoryProvider({ children }: { children: ReactNode }) {
   const { backendConnected, offlineDemoMode, activeTab, showToast } = useVault();
   const { t } = useI18n();
@@ -99,7 +69,11 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
   const [restockItemId, setRestockItemId] = useState<number | null>(null);
   const [adjustItemId, setAdjustItemId] = useState<number | null>(null);
   const [editingBatch, setEditingBatch] = useState<AccessoryBatch | null>(null);
+
   const undoRef = useRef<AccessorySnapshotData | null>(null);
+  const activeTabRef = useRef(activeTab);
+  const lastSigRef = useRef('');
+  activeTabRef.current = activeTab;
 
   useEffect(() => {
     if (backendConnected) {
@@ -107,24 +81,24 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
       setLoadState('loading');
       void fetchAccessorySnapshot()
         .then((snap) => {
-          if (active) {
-            setData(snap);
-            setLoadState('ready');
-          }
+          if (!active) return;
+          lastSigRef.current = accessorySnapshotSignature(snap);
+          setData(snap);
+          setLoadState('ready');
         })
         .catch(() => {
-          // 请求失败不能当成零库存，也不能用空快照导出备份。
           if (active) setLoadState('error');
         });
-      return () => {
-        active = false;
-      };
+      return () => { active = false; };
     }
     if (offlineDemoMode) {
-      setData(loadAccessoryDemoData());
+      const demo = loadAccessoryDemoData();
+      lastSigRef.current = accessorySnapshotSignature(demo);
+      setData(demo);
       setLoadState('ready');
       return;
     }
+    lastSigRef.current = '';
     setLoadState('loading');
     setData(EMPTY_ACCESSORIES);
   }, [backendConnected, offlineDemoMode, attempt]);
@@ -133,12 +107,18 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
     if (offlineDemoMode && !backendConnected && loadState === 'ready') saveAccessoryDemoData(data);
   }, [offlineDemoMode, backendConnected, data, loadState]);
 
-  // 窗口切回前台、切换主导航或可见态轮询时静默同步配件库快照，仅在数据确实变化时更新状态，不触发全屏 loading 闪烁。
-  const silentSyncAccessories = useCallback(async () => {
+  // 仅在窗口获焦或当前位于配件/统计页时同步配件快照，并用轻量签名替代双倍 JSON.stringify。
+  const silentSyncAccessories = useCallback(async (reason: RefreshReason) => {
+    const tab = activeTabRef.current;
+    if (reason !== 'focus' && tab !== 'accessories' && tab !== 'stats') return;
     try {
       const snap = await fetchAccessorySnapshot();
-      setData((prev) => (JSON.stringify(prev) === JSON.stringify(snap) ? prev : snap));
-      setLoadState('ready');
+      const sig = accessorySnapshotSignature(snap);
+      if (sig !== lastSigRef.current) {
+        lastSigRef.current = sig;
+        setData(snap);
+      }
+      setLoadState((prev) => (prev === 'ready' ? prev : 'ready'));
     } catch {
       // 后台静默同步失败时保留当前界面数据，不误报断连
     }
@@ -149,43 +129,36 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
   const summaries = useMemo(() => buildAccessorySummaries(data.items, data.batches, data.boxes), [data]);
   const stats = useMemo(() => computeAccessoryStats(summaries, data.batches, data.boxes), [summaries, data]);
 
-  const commitOffline = useCallback(
-    (label: string, next: AccessorySnapshotData, allowUndo = true) => {
-      undoRef.current = allowUndo ? data : null;
-      // 离线数据同样在后续补货、编辑数量或删除后取消旧流水的撤销资格。
-      const stock_events = next.stock_events?.map((event) => {
-        const item = next.items.find((i) => i.id === event.item_id);
-        return event.can_undo && (item?.quantity !== event.after_qty || item.unit !== event.unit)
-          ? { ...event, can_undo: false } : event;
-      });
-      setData({ ...next, stock_events });
-      const id = toast.add({
-        title: label,
-        type: 'success',
-        actionProps: allowUndo
-          ? {
-              children: t('btnUndo'),
-              onClick: () => {
-                toast.close(id);
-                if (undoRef.current !== data) return;
-                setData(undoRef.current);
-                undoRef.current = null;
-                toast.add({ title: t('toastUndone'), type: 'info' });
-              },
-            }
-          : undefined,
-      });
-    },
-    [data, t],
-  );
+  const commitOffline = useCallback((label: string, next: AccessorySnapshotData, allowUndo = true) => {
+    undoRef.current = allowUndo ? data : null;
+    const stock_events = next.stock_events?.map((event) => {
+      const item = next.items.find((i) => i.id === event.item_id);
+      return event.can_undo && (item?.quantity !== event.after_qty || item.unit !== event.unit)
+        ? { ...event, can_undo: false } : event;
+    });
+    setData({ ...next, stock_events });
+    const id = toast.add({
+      title: label,
+      type: 'success',
+      actionProps: allowUndo
+        ? {
+            children: t('btnUndo'),
+            onClick: () => {
+              toast.close(id);
+              if (undoRef.current !== data) return;
+              setData(undoRef.current);
+              undoRef.current = null;
+              toast.add({ title: t('toastUndone'), type: 'info' });
+            },
+          }
+        : undefined,
+    });
+  }, [data, t]);
 
-  const onItemsRemoved = useCallback(
-    (ids: number[]) => {
-      const idSet = new Set(ids);
-      if (detailItemId !== null && idSet.has(detailItemId)) setDetailItemId(null);
-    },
-    [detailItemId],
-  );
+  const onItemsRemoved = useCallback((ids: number[]) => {
+    const idSet = new Set(ids);
+    if (detailItemId !== null && idSet.has(detailItemId)) setDetailItemId(null);
+  }, [detailItemId]);
 
   const onResetUI = useCallback(() => {
     setDetailItemId(null);
@@ -193,58 +166,46 @@ export function AccessoryProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const actions = useAccessoryActions({
-    data,
-    backendConnected,
-    setData,
-    commitOffline,
-    showToast,
-    onItemsRemoved,
-    onResetUI,
+    data, backendConnected, setData, commitOffline, showToast, onItemsRemoved, onResetUI,
   });
 
-  return (
-    <AccessoryContext.Provider
-      value={{
-        data,
-        loadState,
-        retry: () => setAttempt((n) => n + 1),
-        previewBox: previewBoxApi,
-        commitBox: async (plan) => {
-          const result = await commitBoxApi(plan);
-          setData(result.snapshot);
-          setFilters(DEFAULT_ACCESSORY_FILTERS);
-          setViewMode(DEFAULT_ACCESSORY_VIEW);
-          showToast(t('accBoxDone', { count: plan.rows.length, qty: plan.total_qty }), 'success');
-        },
-        summaries,
-        stats,
-        viewMode,
-        setViewMode,
-        filters,
-        setFilters,
-        resetFilters: () => setFilters(DEFAULT_ACCESSORY_FILTERS),
-        detailItemId,
-        openDetail: (id) => setDetailItemId(id),
-        closeDetail: () => setDetailItemId(null),
-        formState,
-        openCreateModal: () => setFormState({ mode: 'create' }),
-        openEditModal: (id) => setFormState({ mode: 'edit', itemId: id }),
-        closeFormModal: () => setFormState({ mode: 'closed' }),
-        restockItemId,
-        openRestockModal: (id) => setRestockItemId(id),
-        closeRestockModal: () => setRestockItemId(null),
-        adjustItemId,
-        openAdjustModal: (id) => setAdjustItemId(id),
-        closeAdjustModal: () => setAdjustItemId(null),
-        editingBatch,
-        openEditBatchModal: (batch) => setEditingBatch(batch),
-        closeEditBatchModal: () => setEditingBatch(null),
-        ...actions,
-      }}
-    >
-      {children}
-    </AccessoryContext.Provider>
-  );
+  const retry = useCallback(() => setAttempt((n) => n + 1), []);
+  const commitBox = useCallback(async (plan: BoxPlan) => {
+    const result = await commitBoxApi(plan);
+    lastSigRef.current = accessorySnapshotSignature(result.snapshot);
+    setData(result.snapshot);
+    setFilters(DEFAULT_ACCESSORY_FILTERS);
+    setViewMode(DEFAULT_ACCESSORY_VIEW);
+    showToast(t('accBoxDone', { count: plan.rows.length, qty: plan.total_qty }), 'success');
+  }, [showToast, t]);
+
+  const resetFilters = useCallback(() => setFilters(DEFAULT_ACCESSORY_FILTERS), []);
+  const openDetail = useCallback((id: number) => setDetailItemId(id), []);
+  const closeDetail = useCallback(() => setDetailItemId(null), []);
+  const openCreateModal = useCallback(() => setFormState({ mode: 'create' }), []);
+  const openEditModal = useCallback((id: number) => setFormState({ mode: 'edit', itemId: id }), []);
+  const closeFormModal = useCallback(() => setFormState({ mode: 'closed' }), []);
+  const openRestockModal = useCallback((id: number) => setRestockItemId(id), []);
+  const closeRestockModal = useCallback(() => setRestockItemId(null), []);
+  const openAdjustModal = useCallback((id: number) => setAdjustItemId(id), []);
+  const closeAdjustModal = useCallback(() => setAdjustItemId(null), []);
+  const openEditBatchModal = useCallback((batch: AccessoryBatch) => setEditingBatch(batch), []);
+  const closeEditBatchModal = useCallback(() => setEditingBatch(null), []);
+
+  const value = useMemo<AccessoryContextValue>(() => ({
+    data, loadState, retry, previewBox: previewBoxApi, commitBox, summaries, stats,
+    viewMode, setViewMode, filters, setFilters, resetFilters,
+    detailItemId, openDetail, closeDetail, formState, openCreateModal, openEditModal, closeFormModal,
+    restockItemId, openRestockModal, closeRestockModal, adjustItemId, openAdjustModal, closeAdjustModal,
+    editingBatch, openEditBatchModal, closeEditBatchModal, ...actions,
+  }), [
+    data, loadState, retry, commitBox, summaries, stats, viewMode, filters, resetFilters,
+    detailItemId, openDetail, closeDetail, formState, openCreateModal, openEditModal, closeFormModal,
+    restockItemId, openRestockModal, closeRestockModal, adjustItemId, openAdjustModal, closeAdjustModal,
+    editingBatch, openEditBatchModal, closeEditBatchModal, actions,
+  ]);
+
+  return <AccessoryContext.Provider value={value}>{children}</AccessoryContext.Provider>;
 }
 
 /** 获取配件数据及业务操作。 */

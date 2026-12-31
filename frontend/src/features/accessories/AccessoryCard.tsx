@@ -3,6 +3,7 @@
  * 所属模块：frontend/src/features/accessories
  * 依赖边界：复用 GlassSurface、AccessoryCategoryIcon、Badge、Button 与 useI18n。
  */
+import { memo } from 'react';
 import { MapPin, Minus, Plus, ClipboardList } from 'lucide-react';
 import { motion } from 'motion/react';
 import { GlassSurface } from '@/components/GlassSurface';
@@ -24,7 +25,7 @@ export interface AccessoryCardProps {
 }
 
 /** 网格中保留完整的品名与规格层级。 */
-export function AccessoryCard({
+export const AccessoryCard = memo(function AccessoryCard({
   summary,
   onSelect,
   onQuickMinus,
@@ -141,4 +142,4 @@ export function AccessoryCard({
       </GlassSurface>
     </motion.div>
   );
-}
+});

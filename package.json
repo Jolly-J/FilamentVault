@@ -1,8 +1,11 @@
 {
   "name": "filament-vault",
+  "version": "0.4.0-rc.1",
   "private": true,
   "description": "耗材库 · 个人 3D 打印耗材全栈管理应用",
   "scripts": {
+    "build:website": "node website/build.mjs",
+    "preview:website": "node website/preview.mjs",
     "dev": "node scripts/dev.mjs",
     "dev:web": "pnpm --dir frontend dev",
     "dev:api": "node scripts/dev.mjs --api-only",

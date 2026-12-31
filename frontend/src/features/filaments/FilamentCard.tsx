@@ -3,6 +3,7 @@
  * 所属模块：frontend/src/features/filaments
  * 依赖边界：复用 ColorSwatch、GlassSurface、Badge 与 MotionPrimitives。
  */
+import { memo } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { AutoScrollLine } from '@/components/AutoScrollLine';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -43,7 +44,7 @@ export interface FilamentCardProps {
 }
 
 /** 色样与在库卷数始终可见，手机把采购与库存明细留给详情弹窗。 */
-export function FilamentCard({ summary, onSelect }: FilamentCardProps) {
+export const FilamentCard = memo(function FilamentCard({ summary, onSelect }: FilamentCardProps) {
   const { t, formatPrice, labelColorName, labelMaterial, labelSeries } = useI18n();
   const { spec, in_stock_count, latest_unit_price, has_multiple_batches, status } = summary;
   const isDepleted = status === 'depleted';
@@ -143,4 +144,4 @@ export function FilamentCard({ summary, onSelect }: FilamentCardProps) {
       </GlassSurface>
     </motion.button>
   );
-}
+});

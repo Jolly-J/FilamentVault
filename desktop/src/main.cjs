@@ -1,18 +1,26 @@
 /**
- * 文件职责：Electron 桌面客户端主进程入口，负责单实例锁、窗口管理、原生菜单与内置 Go 后端生命周期协同。
+ * 文件职责：Electron 桌面客户端主进程入口，负责单实例锁、窗口管理、双平台原生菜单、安全 IPC 桥接与内置 Go 后端及自更新协同。
  * 所属模块：desktop/src
- * 依赖边界：仅编排窗口与 sidecar.cjs，所有界面与业务均由内置 Go 服务提供。
+ * 依赖边界：仅编排窗口、sidecar.cjs 与 updater.cjs，所有业务页面均由内置 Go 服务提供。
  */
-const { app, BrowserWindow, dialog, Menu, screen, shell } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, Menu, screen, shell } = require('electron');
+const fs = require('node:fs');
 const path = require('node:path');
 const { startBackendSidecar, stopBackendSidecar } = require('./sidecar.cjs');
+const { createAppUpdater } = require('./updater.cjs');
+const { isAllowedExternalUrl } = require('./updater-utils.cjs');
+
+const REPO_URL = 'https://github.com/Jolly-J/FilamentVault';
+const ISSUES_URL = `${REPO_URL}/issues`;
+const GUIDE_FALLBACK_URL = 'https://3d.charfloat.online/manual/#install';
 
 let mainWindow = null;
 let runtimeDataDir = '';
 let runtimeUrl = '';
 let isQuitting = false;
+let appUpdater = null;
 
-// 保持应用数据目录名稳定，确保跨语言与升级不丢失现有 SQLite 数据库
+// 保持应用数据目录名稳定，确保跨语言与便携版切换安装版时均不丢失 SQLite 数据库
 app.setName('耗材库');
 
 const isZhLocale = () => (app.getLocale() || '').toLowerCase().startsWith('zh');
@@ -22,10 +30,81 @@ if (!hasSingleLock) {
   app.quit();
 }
 
+/** 定位随包分发的离线「首次打开说明.pdf」路径。 */
+function resolveGuidePdfPath() {
+  const baseDir = app.isPackaged
+    ? path.join(process.resourcesPath, 'guides')
+    : path.join(__dirname, '..', 'guides');
+  const preferred = isZhLocale() ? '首次打开说明.pdf' : 'First-Open-Guide.pdf';
+  const fallback = isZhLocale() ? 'First-Open-Guide.pdf' : '首次打开说明.pdf';
+  for (const name of [preferred, fallback]) {
+    const candidate = path.join(baseDir, name);
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return '';
+}
+
+function openGuidePdf() {
+  const guidePath = resolveGuidePdfPath();
+  if (guidePath) {
+    void shell.openPath(guidePath);
+    return true;
+  }
+  void shell.openExternal(GUIDE_FALLBACK_URL);
+  return false;
+}
+
+/** 聚焦主窗口并向前端发送导航指令（例如从原生菜单跳到设置页「关于与更新」）。 */
+function navigateToAbout(action) {
+  const zh = isZhLocale();
+  if (!mainWindow || mainWindow.isDestroyed()) {
+    void dialog.showMessageBox({
+      type: 'info',
+      title: zh ? '关于 耗材库' : 'About FilamentVault',
+      message: zh ? '耗材库 (FilamentVault)' : 'FilamentVault',
+      detail: `${zh ? '当前版本' : 'Version'}: v${app.getVersion()}\nElectron: ${process.versions.electron}\n${zh ? '数据目录' : 'Data'}: ${runtimeDataDir || '-'}`,
+    });
+    return;
+  }
+  if (mainWindow.isMinimized()) mainWindow.restore();
+  mainWindow.show();
+  mainWindow.focus();
+  mainWindow.webContents.send('desktop:navigate', {
+    tab: 'settings',
+    section: 'about',
+    action,
+  });
+}
+
 function buildAppMenu() {
   const isMac = process.platform === 'darwin';
   const zh = isZhLocale();
   const appLabel = zh ? '耗材库' : 'FilamentVault';
+
+  const helpSubmenu = [
+    ...(!isMac
+      ? [
+          {
+            label: zh ? '关于 耗材库' : 'About FilamentVault',
+            click: () => navigateToAbout(),
+          },
+          {
+            label: zh ? '检查更新…' : 'Check for Updates…',
+            click: () => navigateToAbout('check-updates'),
+          },
+          { type: 'separator' },
+        ]
+      : []),
+    {
+      label: zh ? '首次打开说明' : 'First-Open Guide',
+      click: () => openGuidePdf(),
+    },
+    {
+      label: zh ? '问题反馈 (GitHub Issues)' : 'Report Issue (GitHub)',
+      click: () => void shell.openExternal(ISSUES_URL),
+    },
+  ];
+
   const template = [
     ...(isMac
       ? [
@@ -33,6 +112,10 @@ function buildAppMenu() {
             label: appLabel,
             submenu: [
               { label: zh ? '关于 耗材库' : 'About FilamentVault', role: 'about' },
+              {
+                label: zh ? '检查更新…' : 'Check for Updates…',
+                click: () => navigateToAbout('check-updates'),
+              },
               { type: 'separator' },
               {
                 label: zh ? '打开数据目录' : 'Open Data Folder',
@@ -89,8 +172,47 @@ function buildAppMenu() {
         { label: zh ? '切换全屏' : 'Toggle Full Screen', role: 'togglefullscreen' },
       ],
     },
+    {
+      label: zh ? '帮助' : 'Help',
+      submenu: helpSubmenu,
+    },
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+}
+
+function registerIpcHandlers() {
+  ipcMain.handle('desktop:get-meta', () => ({
+    appVersion: app.getVersion(),
+    electronVersion: process.versions.electron,
+    platform: process.platform,
+    arch: process.arch,
+    isPackaged: app.isPackaged,
+    dataDir: runtimeDataDir,
+    hasGuidePdf: Boolean(resolveGuidePdfPath()),
+  }));
+  ipcMain.handle('desktop:open-data-dir', () => {
+    if (!runtimeDataDir) return false;
+    void shell.openPath(runtimeDataDir);
+    return true;
+  });
+  ipcMain.handle('desktop:open-guide-pdf', () => openGuidePdf());
+  ipcMain.handle('desktop:open-external', (_event, rawUrl) => {
+    if (!isAllowedExternalUrl(rawUrl)) return false;
+    void shell.openExternal(rawUrl);
+    return true;
+  });
+
+  ipcMain.handle('updater:get-state', () => appUpdater.getState());
+  ipcMain.handle('updater:check', (_event, options) => appUpdater.check({ silent: Boolean(options?.silent) }));
+  ipcMain.handle('updater:download', () => appUpdater.download());
+  ipcMain.handle('updater:cancel-download', () => appUpdater.cancelDownload());
+  ipcMain.handle('updater:install-and-restart', () => appUpdater.installAndRestart());
+  ipcMain.handle('updater:open-download-dir', () => {
+    const dir = appUpdater.getState().downloadDir;
+    if (!dir || !fs.existsSync(dir)) return false;
+    void shell.openPath(dir);
+    return true;
+  });
 }
 
 function createMainWindow(targetUrl) {
@@ -119,6 +241,7 @@ function createMainWindow(targetUrl) {
         }
       : {}),
     webPreferences: {
+      preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
@@ -133,10 +256,13 @@ function createMainWindow(targetUrl) {
     return { action: 'deny' };
   });
 
-  win.once('ready-to-show', () => {
-    win.show();
+  win.once('ready-to-show', () => win.show());
+  win.webContents.once('did-finish-load', () => {
+    // 窗口稳定后延迟静默检查更新，不阻塞首屏启动且遵循 6 小时缓存间隔
+    setTimeout(() => {
+      void appUpdater?.check({ silent: true });
+    }, 5000);
   });
-
   win.on('closed', () => {
     mainWindow = null;
   });
@@ -152,7 +278,22 @@ app.on('second-instance', () => {
 });
 
 app.whenReady().then(async () => {
+  appUpdater = createAppUpdater({
+    app,
+    onStateChange: (nextState) => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('updater:state', nextState);
+      }
+    },
+    beforeQuit: () => {
+      isQuitting = true;
+      return stopBackendSidecar();
+    },
+  });
+
   buildAppMenu();
+  registerIpcHandlers();
+
   try {
     const info = await startBackendSidecar();
     runtimeUrl = info.url;

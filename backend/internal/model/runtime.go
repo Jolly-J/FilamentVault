@@ -10,7 +10,7 @@ const (
 	RuntimeModeDesktop = "desktop"
 )
 
-// RuntimeInfo 描述后端当前的运行环境、监听端口、局域网访问状态及可达地址列表。
+// RuntimeInfo 描述后端当前的运行环境、监听端口、局域网访问状态、可达地址及构建版本信息。
 type RuntimeInfo struct {
 	RuntimeMode      string   `json:"runtime_mode"`       // docker / desktop
 	LanAccessEnabled bool     `json:"lan_access_enabled"` // 仅 desktop 模式可热切换
@@ -18,6 +18,10 @@ type RuntimeInfo struct {
 	LocalURL         string   `json:"local_url"`          // 本机访问地址，如 http://127.0.0.1:8080
 	LanURLs          []string `json:"lan_urls"`           // 开启局域网访问时的本机局域网 URL 列表
 	DataDir          string   `json:"data_dir"`           // 当前 SQLite 数据所在目录
+	AppVersion       string   `json:"app_version"`        // 应用构建版本号
+	GitCommit        string   `json:"git_commit"`         // 构建提交短哈希
+	BuildTime        string   `json:"build_time"`         // UTC 构建时间
+	SchemaVersion    int      `json:"schema_version"`     // 当前 SQLite 数据库结构版本
 }
 
 // UpdateLanAccessRequest 切换桌面便携版局域网访问开关的请求体。

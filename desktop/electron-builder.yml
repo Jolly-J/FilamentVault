@@ -10,12 +10,16 @@ files:
   - src/**/*
   - package.json
 
-# 将预编译好的 Go 后端静态二进制放入 Resources/bin，不打进 asar 以便直接拉起执行
+# 将预编译好的 Go 后端静态二进制与双语首次打开说明放入 Resources，不打进 asar 以便直接拉起或调用系统打开
 extraResources:
   - from: resources/bin
     to: bin
     filter:
       - "**/*"
+  - from: guides
+    to: guides
+    filter:
+      - "*.pdf"
 
 afterPack: scripts/after-pack.cjs
 
@@ -27,6 +31,9 @@ mac:
   artifactName: FilamentVault-${version}-mac-${arch}.${ext}
   target:
     - target: dmg
+      arch:
+        - arm64
+    - target: zip
       arch:
         - arm64
 
@@ -59,14 +66,19 @@ win:
   icon: build/icon.ico
   # 无微软付费代码签名证书时跳过可触发签名的可执行文件修改
   signAndEditExecutable: false
-  artifactName: FilamentVault-${version}-win-${arch}.${ext}
-  # 将中英文首次打开说明直接放入 Windows ZIP 根目录，解压即见
-  extraFiles:
-    - from: guides
-      to: .
-      filter:
-        - "*.pdf"
+  artifactName: FilamentVault-${version}-win-${arch}-setup.${ext}
   target:
-    - target: zip
+    - target: nsis
       arch:
         - x64
+
+nsis:
+  # 用户级静默安装（%LOCALAPPDATA%\Programs\耗材库），无需 UAC 提权即可在应用内执行 /S 覆盖更新
+  oneClick: true
+  perMachine: false
+  allowToChangeInstallationDirectory: false
+  deleteAppDataOnUninstall: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 耗材库
+  artifactName: FilamentVault-${version}-win-${arch}-setup.${ext}

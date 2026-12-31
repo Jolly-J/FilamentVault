@@ -117,8 +117,25 @@ func (s *AIService) Stop() {
 	aiconnect.Remove(s.path, s.profile.Cert)
 }
 
+// needsRepairLocked 检测数据库已保存历史配对摘要但当前安装路径下缺少匹配密钥的场景（如从便携版切到安装版）。
+func (s *AIService) needsRepairLocked() bool {
+	if !s.available() || s.grant.Mode == "off" || len(s.grant.Hash) == 0 || s.cancel != nil || s.connected {
+		return false
+	}
+	key, err := aiconnect.LoadKey(s.path)
+	return err != nil || !s.validKey(key)
+}
+
 func (s *AIService) status() model.AIStatus {
-	state := model.AIStatus{Paired: len(s.grant.Hash) > 0, Pending: s.cancel != nil, Connected: s.connected, Mode: s.grant.Mode, Available: s.available(), Events: append([]model.AIEvent{}, s.events...)}
+	state := model.AIStatus{
+		Paired:      len(s.grant.Hash) > 0,
+		Pending:     s.cancel != nil,
+		Connected:   s.connected,
+		NeedsRepair: s.needsRepairLocked(),
+		Mode:        s.grant.Mode,
+		Available:   s.available(),
+		Events:      append([]model.AIEvent{}, s.events...),
+	}
 	if state.Available && state.Mode != "off" {
 		state.CLI = s.cli
 	}

@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface GlassSurfaceProps {
+  id?: string;
   children: ReactNode;
   className?: string;
   elevated?: boolean;
@@ -15,6 +16,7 @@ export interface GlassSurfaceProps {
 
 /** 统一圆角与容器质感：导航/工具栏/浮层用 glass/elevated，长列表色卡/表格用 card 防滚动合成白块。 */
 export function GlassSurface({
+  id,
   children,
   className,
   elevated = false,
@@ -28,5 +30,5 @@ export function GlassSurface({
         ? 'card-surface'
         : 'glass-surface';
 
-  return <div className={cn(surfaceClass, 'rounded-2xl', className)}>{children}</div>;
+  return <div id={id} className={cn(surfaceClass, 'rounded-2xl', className)}>{children}</div>;
 }

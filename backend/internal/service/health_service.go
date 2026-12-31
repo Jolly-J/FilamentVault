@@ -10,10 +10,8 @@ import (
 
 	"filament-vault/backend/internal/model"
 	"filament-vault/backend/internal/repository"
+	"filament-vault/backend/internal/version"
 )
-
-// AppVersion 为当前后端服务与 API 对外报告的语义化版本号。
-const AppVersion = "0.3.2"
 
 // HealthService 定义系统健康检查服务接口。
 type HealthService interface {
@@ -33,7 +31,7 @@ func NewHealthService(repo repository.HealthRepository) HealthService {
 func (s *healthService) Check(ctx context.Context) (model.HealthStatus, error) {
 	status := model.HealthStatus{
 		AppName:   "耗材库",
-		Version:   AppVersion,
+		Version:   version.Version,
 		Status:    "ok",
 		Database:  "connected",
 		Timestamp: time.Now().Format(time.RFC3339),

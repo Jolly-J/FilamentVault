@@ -10,6 +10,7 @@ import { BoxDraft } from '@/features/accessories/BoxEntry';
 import { BarChart3, Layers, Plus, Settings, Wrench } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useAccessories } from '@/app/AccessoryContext';
+import { useAppUpdate } from '@/app/UpdateContext';
 import { useVault } from '@/app/VaultContext';
 import { SpringNumber } from '@/components/MotionPrimitives';
 import { Button } from '@/components/ui/button';
@@ -40,6 +41,7 @@ const isMacDesktop =
 /** 布局导航、库存摘要及移动端新增入口。 */
 export function AppShell({ children }: { children: ReactNode }) {
   const { activeTab, setActiveTab, stats, openCreateModal, backendConnected } = useVault();
+  const { hasAvailableUpdate } = useAppUpdate();
   const compact = useCompactLayout();
   const [addition, setAddition] = useState<'choose' | 'box' | null>(null);
   const { stats: accStats, loadState, openCreateModal: openCreateAccessoryModal } = useAccessories();
@@ -96,6 +98,12 @@ export function AppShell({ children }: { children: ReactNode }) {
                   )}
                   <Icon className={cn('h-4.5 w-4.5 shrink-0', active && 'text-primary')} />
                   <span>{t(item.labelKey)}</span>
+                  {item.id === 'settings' && hasAvailableUpdate && (
+                    <span
+                      aria-label={t('aboutNewBadge')}
+                      className="ml-auto h-2 w-2 rounded-full bg-primary"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -211,6 +219,12 @@ export function AppShell({ children }: { children: ReactNode }) {
                 />
               )}
               <Icon className="h-4.5 w-4.5" />
+              {item.id === 'settings' && hasAvailableUpdate && (
+                <span
+                  aria-label={t('aboutNewBadge')}
+                  className="absolute top-1.5 right-3 h-2 w-2 rounded-full bg-primary"
+                />
+              )}
               <span>{t(item.labelKey)}</span>
             </button>
           );

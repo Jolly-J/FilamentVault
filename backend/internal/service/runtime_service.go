@@ -14,6 +14,7 @@ import (
 	"filament-vault/backend/internal/model"
 	"filament-vault/backend/internal/repository"
 	"filament-vault/backend/internal/runtime"
+	"filament-vault/backend/internal/version"
 )
 
 var ErrDockerLanUnsupported = errors.New("Docker / NAS 容器模式下请通过容器端口映射管理网络访问")
@@ -77,5 +78,9 @@ func (s *runtimeService) buildInfo(mode string, lanEnabled bool, port int) model
 		LocalURL:         fmt.Sprintf("http://127.0.0.1:%d", port),
 		LanURLs:          lanURLs,
 		DataDir:          filepath.Dir(s.cfg.DBPath),
+		AppVersion:       version.Version,
+		GitCommit:        version.Commit,
+		BuildTime:        version.BuildTime,
+		SchemaVersion:    version.SchemaVersion,
 	}
 }

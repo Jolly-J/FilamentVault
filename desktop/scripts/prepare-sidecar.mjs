@@ -1,7 +1,7 @@
 /**
- * 文件职责：复用 frontend/ 与 backend/ 唯一源码，自动构建前端并编译内嵌前端产物的 Go 桌面侧车二进制。
+ * 文件职责：复用 frontend/ 与 backend/ 唯一源码，校验统一版本号后构建前端并编译注入版本元信息的 Go 桌面侧车二进制。
  * 所属模块：desktop/scripts
- * 依赖边界：仅调用现有 pnpm/go 工具链；无论构建成功或失败都会恢复 backend/internal/webui/dist 为干净态，不影响 Docker 与本地开发。
+ * 依赖边界：仅调用现有 pnpm/go/git 工具链；无论成功或失败都会恢复 backend/internal/webui/dist 为干净态。
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -21,6 +21,23 @@ const TARGET_MAP = {
   'mac-x64': { goos: 'darwin', goarch: 'amd64', ext: '' },
   'win-x64': { goos: 'windows', goarch: 'amd64', ext: '.exe' },
 };
+
+function readVersion(filePath) {
+  return JSON.parse(fs.readFileSync(filePath, 'utf8')).version;
+}
+
+function resolveBuildMetadata() {
+  const rootVer = readVersion(path.join(rootDir, 'package.json'));
+  const frontVer = readVersion(path.join(frontendDir, 'package.json'));
+  const desktopVer = readVersion(path.join(desktopDir, 'package.json'));
+  if (!rootVer || rootVer !== frontVer || rootVer !== desktopVer) {
+    throw new Error(`版本号不一致：root=${rootVer}, frontend=${frontVer}, desktop=${desktopVer}`);
+  }
+  const gitRes = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: rootDir, encoding: 'utf8' });
+  const commit = gitRes.status === 0 ? gitRes.stdout.trim() || 'unknown' : 'unknown';
+  const buildTime = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+  return { version: rootVer, commit, buildTime };
+}
 
 function resolveTarget() {
   const arg = process.argv.find((item) => item.startsWith('--target='));
@@ -50,7 +67,15 @@ function resetEmbedDist() {
 }
 
 const target = resolveTarget();
-console.log(`[desktop] 准备构建侧车后端（目标平台: ${target.key}）...`);
+const meta = resolveBuildMetadata();
+const ldflags = [
+  '-s -w',
+  `-X filament-vault/backend/internal/version.Version=${meta.version}`,
+  `-X filament-vault/backend/internal/version.Commit=${meta.commit}`,
+  `-X filament-vault/backend/internal/version.BuildTime=${meta.buildTime}`,
+].join(' ');
+
+console.log(`[desktop] 准备构建侧车后端（平台: ${target.key}, 版本: ${meta.version}, 提交: ${meta.commit}）...`);
 
 // 1. 构建唯一前端源码（Windows 下 pnpm 为 .cmd 批处理，需通过 shell 调用；后续 go 为原生二进制，不可开 shell 以免拆分 -ldflags 参数）
 run('pnpm', ['build'], { cwd: frontendDir, shell: process.platform === 'win32' });
@@ -65,7 +90,7 @@ try {
   fs.mkdirSync(outBinDir, { recursive: true });
 
   const outBinary = path.join(outBinDir, `filament-vault-server${target.ext}`);
-  run('go', ['build', '-trimpath', '-ldflags=-s -w', '-o', outBinary, './cmd/server'], {
+  run('go', ['build', '-trimpath', `-ldflags=${ldflags}`, '-o', outBinary, './cmd/server'], {
     cwd: backendDir,
     env: {
       ...process.env,
@@ -77,7 +102,7 @@ try {
 
   // 与侧车一同分发，不改系统 PATH 或用户的 AI 客户端配置。
   const cli = path.join(outBinDir, `fv${target.ext}`);
-  run('go', ['build', '-trimpath', '-ldflags=-s -w', '-o', cli, './cmd/fv'], {
+  run('go', ['build', '-trimpath', `-ldflags=${ldflags}`, '-o', cli, './cmd/fv'], {
     cwd: backendDir,
     env: { ...process.env, CGO_ENABLED: '0', GOOS: target.goos, GOARCH: target.goarch },
   });
