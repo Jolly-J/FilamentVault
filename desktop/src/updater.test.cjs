@@ -106,7 +106,7 @@ test('updater 脚本生成包含回滚与静默参数', () => {
     cleanupDir: 'C:\\Users\\demo\\cleanup',
   });
   assert.match(winScript, /ArgumentList "\/S" -Wait -PassThru/);
-  assert.match(winScript, /Programs\\耗材库\\耗材库\.exe/);
+  assert.match(winScript, /Programs\\filament-vault-desktop\\耗材库\.exe/);
 });
 
 test('createAppUpdater 对接 mock Release 校验 SHA-256 篡改失败', async () => {

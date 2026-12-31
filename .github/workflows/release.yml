@@ -72,7 +72,11 @@ jobs:
           $p1 = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait -PassThru
           if ($p1.ExitCode -ne 0) { throw "首次静默安装失败，退出码: $($p1.ExitCode)" }
 
-          $appDir = Join-Path $env:LOCALAPPDATA "Programs\耗材库"
+          $appDir = Join-Path $env:LOCALAPPDATA "Programs\filament-vault-desktop"
+          Write-Host "==> 实际安装目录: $appDir"
+          if (Test-Path -LiteralPath $appDir) {
+            Get-ChildItem -LiteralPath $appDir | Select-Object -ExpandProperty Name | Write-Host
+          }
           foreach ($rel in @("耗材库.exe", "resources\bin\filament-vault-server.exe", "resources\bin\fv.exe", "resources\guides\首次打开说明.pdf", "resources\guides\First-Open-Guide.pdf")) {
             $full = Join-Path $appDir $rel
             if (-not (Test-Path -LiteralPath $full)) { throw "安装目录缺少关键文件: $full" }
