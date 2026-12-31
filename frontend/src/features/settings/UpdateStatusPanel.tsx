@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useAppUpdate } from '@/app/UpdateContext';
 import { Button } from '@/components/ui/button';
+import { ReleaseNotesView } from '@/features/settings/ReleaseNotesView';
 import { useI18n } from '@/i18n/I18nContext';
 
 function formatBytes(bytes: number): string {
@@ -28,8 +29,19 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+/** 将 GitHub UTC 时间按用户本机时区格式化为日期，避免东八区早间显示成前一天。 */
+function formatReleaseDate(iso: string, locale: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso.slice(0, 10);
+  return new Intl.DateTimeFormat(locale, {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(date).replaceAll('/', '-');
+}
+
 export function UpdateStatusPanel() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const {
     isDesktop,
     updateState,
@@ -88,7 +100,9 @@ export function UpdateStatusPanel() {
                 {t('aboutNewVersionFound', { version: latestVersion })}
               </span>
               {publishedAt && (
-                <span className="ml-2 text-muted-foreground">{publishedAt.slice(0, 10)}</span>
+                <span className="ml-2 text-muted-foreground tabular-nums">
+                  {formatReleaseDate(publishedAt, locale)}
+                </span>
               )}
               {assetSize > 0 && (
                 <span className="ml-2 text-muted-foreground">({formatBytes(assetSize)})</span>
@@ -115,19 +129,33 @@ export function UpdateStatusPanel() {
           )}
 
           {releaseNotes && (
-            <div>
-              <button
-                type="button"
-                className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground"
-                onClick={() => setNotesOpen((v) => !v)}
-              >
-                {notesOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-                {notesOpen ? t('aboutHideNotes') : t('aboutShowNotes')}
-              </button>
+            <div className="pt-0.5">
+              <div className="flex items-center justify-between gap-2">
+                <Button
+                  type="button"
+                  size="xs"
+                  variant="ghost"
+                  className="-ml-2 text-muted-foreground hover:text-foreground"
+                  onClick={() => setNotesOpen((v) => !v)}
+                >
+                  {notesOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                  {notesOpen ? t('aboutHideNotes') : t('aboutShowNotes')}
+                </Button>
+                <Button
+                  type="button"
+                  size="xs"
+                  variant="ghost"
+                  className="text-muted-foreground hover:text-foreground"
+                  onClick={() => openExternal(releaseUrl)}
+                >
+                  <ExternalLink className="h-3 w-3" />
+                  GitHub
+                </Button>
+              </div>
               {notesOpen && (
-                <pre className="mt-2 max-h-48 overflow-auto whitespace-pre-wrap rounded-lg border border-border/60 bg-background/80 p-2.5 font-sans text-xs leading-relaxed text-foreground/90">
-                  {releaseNotes}
-                </pre>
+                <div className="mt-2 max-h-64 overflow-auto rounded-xl border border-border/60 bg-background/85 p-3.5">
+                  <ReleaseNotesView content={releaseNotes} onOpenLink={openExternal} />
+                </div>
               )}
             </div>
           )}
