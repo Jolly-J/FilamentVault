@@ -16,7 +16,7 @@
 Find filament by color, parts by size and past prices by item.<br>
 Your data stays on your device. No account or printer connection required.
 
-[macOS ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-mac-arm64.dmg) · [Windows ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-win-x64.zip) · [Docker](#docker) · [简体中文](README.md)
+[Download ↓](https://github.com/Jolly-J/FilamentVault/releases/latest) · [Website](https://3d.charfloat.online/) · [Docker](#docker) · [简体中文](README.md)
 
 </div>
 
@@ -105,18 +105,18 @@ You can also send a parts list and ask, “What am I missing, and how many more 
 
 ## Download and get started
 
-[Latest release and full changelogs](https://github.com/Jolly-J/FilamentVault/releases) · [Report an issue or request a brand](https://github.com/Jolly-J/FilamentVault/issues)
+[Website & guide](https://3d.charfloat.online/) · [Latest release and changelogs](https://github.com/Jolly-J/FilamentVault/releases/latest) · [Report an issue or request a brand](https://github.com/Jolly-J/FilamentVault/issues)
 
 <details>
 <summary>Downloads and installation</summary>
 
 | Platform | Installation |
 | --- | --- |
-| [macOS · Apple Silicon](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-mac-arm64.dmg) | Open the DMG and drag the app to Applications. |
-| [Windows · x64](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-win-x64.zip) | Extract the entire ZIP, then run `耗材库.exe` from the extracted folder. |
+| [macOS · Apple Silicon](https://github.com/Jolly-J/FilamentVault/releases/latest) | Download the `.dmg`, open it and drag the app to Applications. Check for updates from About. |
+| [Windows · x64](https://github.com/Jolly-J/FilamentVault/releases/latest) | Download `-installer.zip`, extract it, read the first-open guide and run `setup.exe` (no admin rights required; existing portable data is preserved). |
 | [Docker / NAS](#docker) | Deploy with Docker Compose and connect from a desktop or mobile browser. |
 
-Both desktop packages include first-open guides in English and Chinese. The macOS build is ad-hoc signed and has not been notarized by Apple. The Windows build is unsigned and has not been fully tested on physical Windows hardware.
+Users in mainland China can also download the latest stable release directly from the [website](https://3d.charfloat.online/). Both desktop packages include first-open guides in English and Chinese. The macOS build is ad-hoc signed and has not been notarized by Apple. The Windows build is unsigned and has not been fully tested on physical Windows hardware.
 
 </details>
 
@@ -184,7 +184,7 @@ Open `http://<host-lan-ip>:18080`. The default deployment persists data in the `
 
 1. Open **Settings → AI access** on the computer running FilamentVault. Access starts as read-only. Choose **Add and restock** for purchases or **Manage stock** for usage and stock counts.
 2. Copy the connection instructions to an assistant that can run local commands on that computer. Keep FilamentVault open and review the system approval dialog. You don’t need to paste a key.
-3. Send order screenshots to an assistant that can read images. Hide personal details first. Refresh any open inventory page after the assistant saves changes.
+3. Send order screenshots to an assistant that can read images. Hide personal details first. Switch back to the inventory window for automatic sync, or refresh manually after the assistant saves changes.
 
 The dedicated AI channel runs on the host computer only. LAN users can browse examples. Docker and NAS deployments do not support remote pairing. No AI permission level allows deletion through this channel. Changing permissions, revoking access or turning off the connection invalidates the key.
 
@@ -215,6 +215,7 @@ The development UI runs at `http://localhost:5173`. The API defaults to port `80
 | [frontend](frontend/) | React 19, TypeScript, Tailwind CSS and shadcn/ui |
 | [backend](backend/) | Go, Gin, SQLite and the local `fv` CLI |
 | [desktop](desktop/) | Electron shell, build scripts and first-open guides |
+| [website](website/) | Standalone Chinese website and user guide (auto-deployed on release) |
 | [catalog](catalog/) | Swatch manifest and brand data |
 | [deploy](deploy/) | Containers, reverse proxy and portable builds |
 | [skills](skills/) | Instructions for AI assistants |

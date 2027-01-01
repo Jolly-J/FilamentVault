@@ -16,7 +16,7 @@
 按颜色找线材，按规格找配件，补货前查价。<br>
 数据保存在本机，无需注册或连接打印机。
 
-[macOS ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-mac-arm64.dmg) · [Windows ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-win-x64.zip) · [Docker](#docker) · [English](README.en.md)
+[下载最新版 ↓](https://github.com/Jolly-J/FilamentVault/releases/latest) · [官网](https://3d.charfloat.online/) · [Docker](#docker) · [English](README.en.md)
 
 </div>
 
@@ -105,18 +105,18 @@
 
 ## 下载与开始使用
 
-[最新版与全部更新日志](https://github.com/Jolly-J/FilamentVault/releases) · [反馈问题或建议新品牌](https://github.com/Jolly-J/FilamentVault/issues)
+[官网与使用手册（国内直链）](https://3d.charfloat.online/) · [GitHub 最新版与更新日志](https://github.com/Jolly-J/FilamentVault/releases/latest) · [反馈问题或建议新品牌](https://github.com/Jolly-J/FilamentVault/issues)
 
 <details>
 <summary>下载与安装说明</summary>
 
 | 平台 | 安装方式 |
 | --- | --- |
-| [macOS · Apple Silicon](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-mac-arm64.dmg) | 打开 DMG，将「耗材库」拖入「应用程序」。 |
-| [Windows · x64](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-win-x64.zip) | 完整解压 ZIP，再运行目录里的 `耗材库.exe`。 |
+| [macOS · Apple Silicon](https://github.com/Jolly-J/FilamentVault/releases/latest) | 下载 `.dmg` 打开并将「耗材库」拖入「应用程序」；后续可在「关于」页检查更新。 |
+| [Windows · x64](https://github.com/Jolly-J/FilamentVault/releases/latest) | 下载首装压缩包（`-installer.zip`），解压后先看首次打开说明，再运行 `setup.exe` 安装（无需管理员权限，自动保留旧便携版数据）。 |
 | [Docker / NAS](#docker) | 用 Docker Compose 部署，支持电脑和手机浏览器访问。 |
 
-桌面安装包附中英文首次打开说明。macOS 版使用本地签名，未经 Apple 公证。Windows 版未使用商业代码签名，尚未在 Windows 实机上完整验证。
+国内用户也可直接通过[官网](https://3d.charfloat.online/)下载最新正式版。桌面安装包附中英文首次打开说明。macOS 版使用本地签名，未经 Apple 公证。Windows 版未使用商业代码签名，尚未在 Windows 实机上完整验证。
 
 </details>
 
@@ -184,7 +184,7 @@ docker compose up -d --build
 
 1. 在运行耗材库的电脑上打开「设置 → AI 接入」。首次启用默认只读。录入订单选「录入与补货」，领用或盘点选「库存管理」。
 2. 将「复制接入指令」得到的内容发给同机、能运行本地命令的助手。保持耗材库运行，在系统弹窗里核对权限后授权，无需手填密钥。
-3. 订单截图发给支持看图的助手，建议先遮住收件信息。助手写入后刷新已打开的库存页面，即可看到变更。
+3. 订单截图发给支持看图的助手，建议先遮住收件信息。助手写入后切回库存窗口会自动静默同步，也可手动刷新查看变更。
 
 专用通道仅在本机开放。局域网页面可以看示例，Docker / NAS 版不支持远程配对。三个权限等级都不允许通过 AI 专用接口删除数据。切换权限、撤销授权或关闭接入会使原密钥失效。
 
@@ -215,6 +215,7 @@ npm run dev
 | [frontend](frontend/) | React 19、TypeScript、Tailwind CSS 和 shadcn/ui |
 | [backend](backend/) | Go、Gin、SQLite，含本机命令行工具 `fv` |
 | [desktop](desktop/) | Electron 桌面客户端、打包脚本和首次打开说明 |
+| [website](website/) | 独立中文宣传官网与使用手册（正式版发布自动同步） |
 | [catalog](catalog/) | 色库清单与各品牌颜色数据 |
 | [deploy](deploy/) | 容器编排、反向代理与便携版构建 |
 | [skills](skills/) | AI 助手操作说明 |
